@@ -1,0 +1,214 @@
+<div class="card">
+        <h3>3.1 Windows — CMD</h3>
+        <pre data-lang="cmd"><code class="language-dos">:: Listar arquivos
+dir
+
+:: Mudar de diretorio
+cd C:\Users\Aluno\Desktop
+
+:: Criar pasta
+mkdir nova_pasta
+
+:: Ver IP
+ipconfig
+
+:: Testar conectividade
+ping google.com
+
+:: Ver conexoes ativas
+netstat -an
+
+:: Ver usuarios do sistema
+net user
+
+:: Ver processos
+tasklist
+
+:: Matar processo
+taskkill /PID 1234 /F</code></pre>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Comando</th><th>O que faz</th></tr></thead>
+            <tbody>
+              <tr><td><code>dir</code></td><td>Lista arquivos e pastas do diretório atual (equivalente ao <code>ls</code> do Linux)</td></tr>
+              <tr><td><code>cd &lt;caminho&gt;</code></td><td>Muda o diretório de trabalho para o caminho informado</td></tr>
+              <tr><td><code>mkdir &lt;nome&gt;</code></td><td>Cria uma nova pasta com o nome informado</td></tr>
+              <tr><td><code>ipconfig</code></td><td>Mostra os adaptadores de rede, IP local, máscara de sub-rede e gateway da máquina</td></tr>
+              <tr><td><code>ping &lt;host&gt;</code></td><td>Envia pacotes ICMP para testar se o host responde e medir a latência</td></tr>
+              <tr><td><code>netstat -an</code></td><td>Lista todas (<code>-a</code>) as conexões de rede ativas mostrando endereços numéricos (<code>-n</code>), útil para achar portas abertas ou conexões suspeitas</td></tr>
+              <tr><td><code>net user</code></td><td>Lista as contas de usuário cadastradas no sistema (relevante para auditoria de contas)</td></tr>
+              <tr><td><code>tasklist</code></td><td>Lista todos os processos em execução com seus PIDs (Process IDs)</td></tr>
+              <tr><td><code>taskkill /PID &lt;id&gt; /F</code></td><td>Encerra à força (<code>/F</code>) o processo com o PID informado — use com cuidado, sem confirmação</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+<div class="card">
+        <h3>3.1 Windows — PowerShell</h3>
+        <pre data-lang="powershell"><code class="language-powershell"># Listar processos
+Get-Process
+
+# Listar servicos
+Get-Service
+
+# Ver informacoes de rede
+Get-NetIPAddress
+
+# Testar conexao
+Test-Connection -ComputerName google.com -Count 4
+
+# Listar arquivos
+Get-ChildItem -Path C:\Users
+
+# Filtrar processos por nome
+Get-Process | Where-Object {$_.ProcessName -like "chrome*"}
+
+# Ver historico de comandos
+Get-History</code></pre>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Comando</th><th>O que faz</th></tr></thead>
+            <tbody>
+              <tr><td><code>Get-Process</code></td><td>Lista todos os processos em execução com uso de CPU e memória (equivalente ao <code>ps aux</code> do Linux)</td></tr>
+              <tr><td><code>Get-Service</code></td><td>Lista os serviços do Windows e seu status (Running/Stopped) — útil para identificar serviços indevidamente ativos</td></tr>
+              <tr><td><code>Get-NetIPAddress</code></td><td>Mostra os endereços IP configurados em cada interface de rede</td></tr>
+              <tr><td><code>Test-Connection -ComputerName &lt;host&gt; -Count 4</code></td><td>Equivalente ao <code>ping</code>; <code>-ComputerName</code> define o alvo e <code>-Count</code> quantos pacotes ICMP enviar</td></tr>
+              <tr><td><code>Get-ChildItem -Path &lt;caminho&gt;</code></td><td>Lista arquivos e pastas do caminho informado (alias: <code>ls</code>, <code>dir</code> também funcionam no PowerShell)</td></tr>
+              <tr><td><code>Get-Process | Where-Object {...}</code></td><td>O pipe (<code>|</code>) envia a saída de <code>Get-Process</code> para <code>Where-Object</code>, que filtra usando a condição entre chaves — aqui, processos cujo nome comece com "chrome"</td></tr>
+              <tr><td><code>Get-History</code></td><td>Mostra os últimos comandos executados na sessão atual — útil em investigação forense de uma máquina comprometida</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+<div class="card">
+        <h3>3.2 Linux — Estrutura de Diretorios</h3>
+        <pre data-lang="bash"><code class="language-bash">/           -&gt; Raiz do sistema
+/bin        -&gt; Binarios essenciais
+/boot       -&gt; Arquivos de inicializacao
+/dev        -&gt; Dispositivos de hardware
+/etc        -&gt; Arquivos de configuracao
+/home       -&gt; Diretorios dos usuarios
+/lib        -&gt; Bibliotecas compartilhadas
+/media      -&gt; Midias removiveis
+/mnt        -&gt; Pontos de montagem
+/opt        -&gt; Softwares opcionais
+/proc       -&gt; Informacoes de processos
+/root       -&gt; Home do usuario root
+/sbin       -&gt; Binarios do sistema
+/tmp        -&gt; Arquivos temporarios
+/usr        -&gt; Programas do usuario
+/var        -&gt; Dados variaveis (logs, etc.)</code></pre>
+      </div>
+
+<div class="card">
+        <h3>3.2 Linux — Comandos Essenciais</h3>
+        <pre data-lang="bash"><code class="language-bash"># ============================================
+# NAVEGACAO
+# ============================================
+pwd              # "print working directory": exibe o caminho absoluto de onde voce esta
+ls -la           # -l = formato longo (permissoes, dono, tamanho, data)
+                 # -a = mostra tambem arquivos ocultos (que comecam com ".")
+cd /var/log      # muda o diretorio de trabalho; "cd .." sobe um nivel, "cd ~" vai para o home
+
+# ============================================
+# MANIPULACAO DE ARQUIVOS
+# ============================================
+touch arquivo.txt     # cria um arquivo vazio (ou atualiza a data de modificacao se ja existir)
+mkdir pasta           # cria um diretorio novo; use "mkdir -p a/b/c" para criar toda a arvore de uma vez
+cp origem destino     # copia arquivo/pasta; use "-r" para copiar diretorios recursivamente
+mv origem destino     # move OU renomeia (no Linux, renomear = mover para o mesmo lugar com outro nome)
+rm arquivo.txt        # remove um arquivo (sem lixeira — e definitivo)
+rm -rf pasta/         # -r = recursivo (entra em subpastas), -f = forca sem pedir confirmacao (CUIDADO!)
+cat arquivo.txt       # concatena e imprime o conteudo inteiro do arquivo na tela
+head -n 10 arquivo    # -n 10 = mostra apenas as 10 primeiras linhas (padrao seria 10 mesmo sem -n)
+tail -n 20 arquivo    # mostra as 20 ultimas linhas; "tail -f arquivo" acompanha o arquivo em tempo real
+grep "erro" log.txt   # busca a palavra "erro" dentro do arquivo e imprime as linhas que combinam
+
+# ============================================
+# PERMISSOES
+# ============================================
+chmod 755 script.sh   # altera as permissoes do arquivo para o valor octal informado (ver tabela abaixo)
+chown user:group file # troca o dono (user) e o grupo (group) do arquivo/pasta
+ls -la                # a primeira coluna do "ls -la" mostra as permissoes no formato rwxrwxrwx
+
+# r = read (4), w = write (2), x = execute (1) — os valores se somam por bloco
+# 755 = rwxr-xr-x (dono: le+escreve+executa=7, grupo: le+executa=5, outros: le+executa=5)
+
+# ============================================
+# PROCESSOS
+# ============================================
+ps aux                # a = todos os processos, u = formato com usuario dono, x = inclui processos sem terminal
+top                   # monitor interativo em tempo real de CPU/memoria por processo (pressione "q" para sair)
+kill -9 PID           # -9 = sinal SIGKILL, forca o encerramento imediato do processo pelo numero de PID
+systemctl status ssh  # mostra se o servico "ssh" esta ativo (active/running), parado ou com erro
+
+# ============================================
+# REDE
+# ============================================
+ip addr               # lista interfaces de rede e seus enderecos IP (substitui o antigo "ifconfig")
+ping -c 4 google.com  # -c 4 = envia exatamente 4 pacotes ICMP e para (sem isso, o ping roda para sempre)
+netstat -tulpn        # t=TCP, u=UDP, l=apenas portas em escuta (listening), p=mostra o PID/programa, n=numerico (sem resolver DNS)
+ss -tulpn             # mesma ideia do netstat, porem mais rapido e moderno (usa a mesma sintaxe de flags)
+curl -I https://site.com  # -I = pede apenas os headers HTTP (HEAD request), sem baixar o corpo da pagina
+wget https://site.com/arquivo.zip  # baixa o arquivo da URL e salva no diretorio atual
+ssh user@192.168.1.10  # abre uma sessao de terminal remota autenticando como "user" no host informado
+
+# ============================================
+# LOGS E SISTEMA
+# ============================================
+journalctl -xe        # -x = adiciona contexto explicativo aos eventos, -e = pula direto para o final do log
+cat /var/log/syslog   # exibe o log geral do sistema (em distros baseadas em systemd, prefira "journalctl")
+df -h                 # "disk free": espaco em disco por particao; -h = valores legiveis (GB/MB em vez de blocos)
+free -h               # memoria RAM total, usada e livre; -h = valores legiveis (GB/MB)
+du -sh /pasta         # "disk usage": -s = resume em um total (nao lista cada arquivo), -h = valores legiveis</code></pre>
+      </div>
+
+<div class="card">
+        <h3>3.2 Linux — Bash Scripting Basico</h3>
+        <pre data-lang="bash"><code class="language-bash">#!/bin/bash
+# A linha acima e o "shebang": diz ao sistema qual interpretador usar para rodar o script
+
+echo "=== Scanner de Ping ==="
+
+# $1 e o primeiro argumento passado na linha de comando (ex: ./script.sh 8.8.8.8 -&gt; $1 = "8.8.8.8")
+# -z "$1" testa se a string esta vazia (ou seja, se nenhum argumento foi passado)
+if [ -z "$1" ]; then
+    echo "Uso: $0 &lt;IP&gt;"   # $0 e o nome do proprio script
+    exit 1                # encerra o script com codigo de erro 1 (qualquer valor != 0 = falha)
+fi
+
+IP="$1"   # guarda o argumento numa variavel com nome mais claro
+
+# -c 1  = envia apenas 1 pacote ICMP
+# -W 2  = espera no maximo 2 segundos por resposta antes de desistir
+# &gt; /dev/null 2&gt;&amp;1  = descarta toda a saida (stdout e stderr), so nos interessa se o comando teve sucesso
+# O "if" aqui testa o CODIGO DE SAIDA do ping: 0 = sucesso (respondeu), != 0 = falhou
+if ping -c 1 -W 2 "$IP" &gt; /dev/null 2&gt;&amp;1; then
+    echo "[ONLINE] $IP esta respondendo"
+else
+    echo "[OFFLINE] $IP nao responde"
+fi</code></pre>
+        <pre data-lang="bash"><code class="language-bash">#!/bin/bash
+# Script de backup automatizado
+
+DATA=$(date +%Y%m%d_%H%M%S)   # $(...) executa o comando "date" e guarda a saida formatada na variavel
+ORIGEM="/home/usuario/documentos"
+DESTINO="/backup/documentos_$DATA.tar.gz"   # interpolacao: o valor de $DATA entra no meio da string
+
+echo "Iniciando backup em $DATA..."
+
+# tar cria um arquivo compactado a partir da pasta de ORIGEM
+# c = create (criar novo arquivo), z = compress com gzip, f = f de "file" (nome do arquivo de saida vem a seguir)
+# 2&gt;/dev/null descarta apenas mensagens de erro (stderr), mantendo a saida normal visivel
+tar -czf "$DESTINO" "$ORIGEM" 2&gt;/dev/null
+
+# $? guarda o codigo de saida do ULTIMO comando executado (aqui, o tar)
+# -eq 0 verifica se esse codigo e igual a 0 (sucesso)
+if [ $? -eq 0 ]; then
+    echo "Backup concluido: $DESTINO"
+else
+    echo "Erro no backup!"
+fi</code></pre>
+      </div>

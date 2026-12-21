@@ -1,0 +1,69 @@
+<div class="card">
+        <h3>12.1 Conceitos Fundamentais</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Conceito</th><th>Descricao</th><th>Uso</th></tr></thead>
+            <tbody>
+              <tr><td>Hash</td><td>Funcao unidirecional (nao reversivel)</td><td>Armazenar senhas, verificar integridade</td></tr>
+              <tr><td>Criptografia Simetrica</td><td>Mesma chave para criptografar e descriptografar</td><td>AES, ChaCha20 — dados em repouso</td></tr>
+              <tr><td>Criptografia Assimetrica</td><td>Par de chaves (publica/privada)</td><td>RSA, ECC — TLS, assinaturas digitais</td></tr>
+              <tr><td>Assinatura Digital</td><td>Prova de autenticidade e nao-repudio</td><td>Documentos, certificados</td></tr>
+              <tr><td>PKI</td><td>Infraestrutura de Chaves Publicas</td><td>Certificados SSL/TLS</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+<div class="card">
+        <h3>12.2 Algoritmos e Protocolos</h3>
+        <pre data-lang="plain"><code>Hashing:
+  MD5     -&gt; 128 bits (QUEBRADO, nao use para seguranca)
+  SHA-1   -&gt; 160 bits (DEPRECADO)
+  SHA-256 -&gt; 256 bits (padrao atual)
+  SHA-3   -&gt; Familia Keccak (futuro)
+  bcrypt  -&gt; Para senhas (adaptativo, lento por design)
+  Argon2  -&gt; Vencedor do Password Hashing Competition
+
+Criptografia Simetrica:
+  AES-128/256 -&gt; Padrao mundial (modos: GCM, CBC, CTR)
+  ChaCha20    -&gt; Alternativa moderna, resistente a timing attacks
+
+Criptografia Assimetrica:
+  RSA-2048/4096 -&gt; Fatoracao de primos
+  ECC (P-256)   -&gt; Curvas elipticas, chaves menores, mesmo nivel de seguranca
+  Diffie-Hellman -&gt; Troca segura de chaves em canal inseguro
+
+Protocolos:
+  TLS 1.3 -&gt; Sucessor do SSL, protege HTTPS
+  IPsec   -&gt; VPNs site-to-site
+  SSH     -&gt; Acesso remoto criptografado
+  PGP/GPG -&gt; E-mail e arquivos</code></pre>
+      </div>
+
+<div class="card">
+        <h3>12.3 TLS/SSL na Pratica</h3>
+        <pre data-lang="bash"><code class="language-bash"># Verificar certificado de um site
+openssl s_client -connect google.com:443 -servername google.com
+
+# Gerar chave privada e CSR (Certificate Signing Request)
+openssl genrsa -out server.key 2048
+openssl req -new -key server.key -out server.csr -subj "/C=BR/ST=SP/L=Sao Paulo/O=Empresa/CN=site.com"
+
+# Gerar certificado auto-assinado (apenas para testes!)
+openssl x509 -req -days 365 -in server.csr -signkey server.key -out server.crt
+
+# Verificar configuracao TLS do servidor
+nmap --script ssl-enum-ciphers -p 443 site.com</code></pre>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Comando</th><th>O que faz</th></tr></thead>
+            <tbody>
+              <tr><td><code>openssl s_client -connect &lt;host&gt;:443 -servername &lt;host&gt;</code></td><td>Abre uma conexão TLS manual com o servidor e exibe o certificado apresentado, a cadeia de confiança e os detalhes do handshake; <code>-servername</code> envia o SNI (necessário quando um IP hospeda vários domínios)</td></tr>
+              <tr><td><code>openssl genrsa -out server.key 2048</code></td><td>Gera uma chave privada RSA de 2048 bits e salva no arquivo <code>server.key</code> — a base de qualquer certificado</td></tr>
+              <tr><td><code>openssl req -new -key server.key -out server.csr -subj "..."</code></td><td>Cria uma CSR (Certificate Signing Request) a partir da chave privada; a CSR é o que você envia a uma autoridade certificadora (CA) para obter um certificado assinado; <code>-subj</code> preenche os dados da organização sem prompt interativo</td></tr>
+              <tr><td><code>openssl x509 -req -days 365 -in server.csr -signkey server.key -out server.crt</code></td><td>Gera um certificado auto-assinado válido por 365 dias a partir da CSR — útil apenas para testes locais, pois navegadores não confiam nele por padrão</td></tr>
+              <tr><td><code>nmap --script ssl-enum-ciphers -p 443 &lt;host&gt;</code></td><td>Lista todas as cifras (algoritmos de criptografia) que o servidor aceita na porta 443, sinalizando quais são fracas/obsoletas e devem ser desativadas</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>

@@ -1,0 +1,328 @@
+<div class="card">
+        <h3>6.1 Fundamentos de Python</h3>
+        <pre data-lang="python"><code class="language-python"># ============================================
+# VARIAVEIS E TIPOS DE DADOS
+# ============================================
+
+nome = "Ana Silva"          # string
+idade = 25                  # int
+altura = 1.68               # float
+ativo = True                # bool
+lista_ips = ["192.168.1.1", "10.0.0.1"]   # list
+dados = {"ip": "192.168.1.1", "porta": 80} # dict
+
+# ============================================
+# CONDICOES
+# ============================================
+
+senha = input("Digite a senha: ")
+
+if len(senha) &gt;= 12:
+    print("Senha forte!")
+elif len(senha) &gt;= 8:
+    print("Senha media. Adicione simbolos.")
+else:
+    print("Senha fraca! Minimo 8 caracteres.")
+
+# ============================================
+# LACOS
+# ============================================
+
+# For - iterar sobre lista
+portas_comuns = [21, 22, 23, 25, 80, 443, 3306, 8080]
+for porta in portas_comuns:
+    print(f"Verificando porta {porta}")
+
+# While - repetir ate condicao
+contador = 0
+while contador &lt; 3:
+    print(f"Tentativa {contador + 1}")
+    contador += 1
+
+# ============================================
+# FUNCOES
+# ============================================
+
+def verificar_forca_senha(senha):
+    """Avalia a forca de uma senha."""
+    pontos = 0
+    if len(senha) &gt;= 12: pontos += 1
+    if any(c.isupper() for c in senha): pontos += 1
+    if any(c.islower() for c in senha): pontos += 1
+    if any(c.isdigit() for c in senha): pontos += 1
+    if any(c in "!@#$%^&amp;*" for c in senha): pontos += 1
+
+    niveis = {0: "Muito Fraca", 1: "Fraca", 2: "Media",
+              3: "Boa", 4: "Forte", 5: "Muito Forte"}
+    return niveis.get(pontos, "Fraca")
+
+print(verificar_forca_senha("P@ssw0rd123!"))
+
+# ============================================
+# LISTAS E DICIONARIOS
+# ============================================
+
+# Lista de logs
+logs = ["192.168.1.1 - GET /admin", "10.0.0.5 - POST /login"]
+logs.append("172.16.0.1 - GET /config")
+
+# Dicionario de configuracao
+config = {
+    "host": "192.168.1.1",
+    "portas": [22, 80, 443],
+    "timeout": 5,
+    "verbose": True
+}
+print(config["host"])
+
+# ============================================
+# MANIPULACAO DE ARQUIVOS
+# ============================================
+
+# Ler arquivo
+with open("senhas.txt", "r") as f:
+    linhas = f.readlines()
+    for linha in linhas:
+        print(linha.strip())
+
+# Escrever arquivo (log)
+with open("scan_result.txt", "w") as f:
+    f.write("Porta 80: ABERTA\n")
+    f.write("Porta 443: ABERTA\n")
+
+# JSON
+import json
+with open("config.json", "w") as f:
+    json.dump(config, f, indent=4)
+
+# CSV
+import csv
+with open("relatorio.csv", "w", newline="") as f:
+    writer = csv.writer(f)
+    writer.writerow(["IP", "Porta", "Status"])
+    writer.writerow(["192.168.1.1", 80, "Aberta"])</code></pre>
+      </div>
+
+<div class="card">
+        <h3>6.2 Python para Redes e Sockets</h3>
+        <pre data-lang="python"><code class="language-python">import socket
+
+# ============================================
+# RESOLVER NOME PARA IP (DNS)
+# ============================================
+
+def resolver_dns(dominio):
+    try:
+        ip = socket.gethostbyname(dominio)
+        print(f"{dominio} -&gt; {ip}")
+        return ip
+    except socket.gaierror:
+        print(f"Nao foi possivel resolver {dominio}")
+        return None
+
+resolver_dns("google.com")
+
+# ============================================
+# SCANNER DE PORTAS SIMPLES
+# ============================================
+
+def scan_porta(ip, porta):
+    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    s.settimeout(1)
+    resultado = s.connect_ex((ip, porta))
+    s.close()
+    return resultado == 0
+
+# Scan de portas comuns
+alvo = "127.0.0.1"
+portas = [21, 22, 23, 25, 53, 80, 110, 143, 443, 3306, 3389, 8080]
+
+print(f"Scanning {alvo}...")
+for porta in portas:
+    if scan_porta(alvo, porta):
+        print(f"[ABERTA] Porta {porta}")
+    else:
+        print(f"[FECHADA] Porta {porta}")
+
+# ============================================
+# SCANNER DE PORTAS COMPLETO (1-1024)
+# ============================================
+
+def scan_completo(ip, inicio=1, fim=1024):
+    abertas = []
+    print(f"Iniciando scan em {ip} (portas {inicio}-{fim})...")
+
+    for porta in range(inicio, fim + 1):
+        s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        s.settimeout(0.5)
+        resultado = s.connect_ex((ip, porta))
+        s.close()
+
+        if resultado == 0:
+            abertas.append(porta)
+            print(f"[+] Porta {porta} ABERTA")
+
+    return abertas
+
+# Descomente para executar:
+# scan_completo("192.168.1.1")</code></pre>
+      </div>
+
+<div class="card">
+        <h3>6.3 Python para Criptografia</h3>
+        <pre data-lang="python"><code class="language-python">import hashlib
+import secrets
+import string
+from cryptography.fernet import Fernet
+
+# ============================================
+# HASHES (Unidirecional)
+# ============================================
+
+def gerar_hash(texto, algoritmo="sha256"):
+    """Gera hash de um texto."""
+    if algoritmo == "md5":
+        return hashlib.md5(texto.encode()).hexdigest()
+    elif algoritmo == "sha1":
+        return hashlib.sha1(texto.encode()).hexdigest()
+    elif algoritmo == "sha256":
+        return hashlib.sha256(texto.encode()).hexdigest()
+    elif algoritmo == "sha512":
+        return hashlib.sha512(texto.encode()).hexdigest()
+
+senha = "MinhaSenhaSegura123!"
+print(f"MD5:    {gerar_hash(senha, 'md5')}")
+print(f"SHA256: {gerar_hash(senha, 'sha256')}")
+print(f"SHA512: {gerar_hash(senha, 'sha512')}")
+
+# ============================================
+# GERADOR DE SENHAS SEGURAS
+# ============================================
+
+def gerar_senha(tamanho=20):
+    """Gera senha forte usando secrets (criptograficamente seguro)."""
+    caracteres = string.ascii_letters + string.digits + "!@#$%^&amp;*()_+-=[]{}|;:,.&lt;&gt;?"
+    return "".join(secrets.choice(caracteres) for _ in range(tamanho))
+
+print(f"Senha gerada: {gerar_senha(20)}")
+
+# ============================================
+# CRIPTOGRAFIA SIMETRICA (AES via Fernet)
+# ============================================
+
+# Gerar chave
+chave = Fernet.generate_key()
+fernet = Fernet(chave)
+
+mensagem = "Dados confidenciais do cliente".encode()
+
+# Criptografar
+mensagem_cifrada = fernet.encrypt(mensagem)
+print(f"Cifrado: {mensagem_cifrada}")
+
+# Descriptografar
+mensagem_decifrada = fernet.decrypt(mensagem_cifrada)
+print(f"Decifrado: {mensagem_decifrada.decode()}")
+
+# Salvar chave
+with open("chave_secreta.key", "wb") as f:
+    f.write(chave)</code></pre>
+      </div>
+
+<div class="card">
+        <h3>6.4 Python para Web e APIs</h3>
+        <pre data-lang="python"><code class="language-python">import requests
+import json
+
+# ============================================
+# CONSUMINDO API (GET)
+# ============================================
+
+resposta = requests.get("https://api.github.com")
+print(f"Status: {resposta.status_code}")
+print(json.dumps(resposta.json(), indent=2))
+
+# ============================================
+# VERIFICAR HEADERS DE SEGURANCA
+# ============================================
+
+def verificar_headers_seguranca(url):
+    """Verifica headers de seguranca de um site."""
+    try:
+        r = requests.get(url, timeout=5)
+        headers = r.headers
+
+        checks = {
+            "Strict-Transport-Security": headers.get("Strict-Transport-Security", "AUSENTE"),
+            "Content-Security-Policy": headers.get("Content-Security-Policy", "AUSENTE"),
+            "X-Frame-Options": headers.get("X-Frame-Options", "AUSENTE"),
+            "X-Content-Type-Options": headers.get("X-Content-Type-Options", "AUSENTE"),
+            "Referrer-Policy": headers.get("Referrer-Policy", "AUSENTE"),
+        }
+
+        print(f"\nAnalise de Headers: {url}\n")
+        for header, valor in checks.items():
+            status = "OK" if valor != "AUSENTE" else "FALTA"
+            print(f"{status} | {header}: {valor}")
+
+    except requests.RequestException as e:
+        print(f"Erro: {e}")
+
+verificar_headers_seguranca("https://google.com")
+
+# ============================================
+# WEB SCRAPING BASICO
+# ============================================
+
+from bs4 import BeautifulSoup
+
+r = requests.get("https://quotes.toscrape.com/")
+soup = BeautifulSoup(r.text, "html.parser")
+
+citacoes = soup.find_all("span", class_="text")
+for i, c in enumerate(citacoes[:5], 1):
+    print(f"{i}. {c.text}")</code></pre>
+      </div>
+
+<div class="card">
+        <h3>6.5 Python para Automacao e Threads</h3>
+        <pre data-lang="python"><code class="language-python">import threading
+import time
+import socket
+
+# ============================================
+# SCANNER DE PORTAS COM THREADS (MAIS RAPIDO)
+# ============================================
+
+resultados = []
+lock = threading.Lock()
+
+def scan_thread(ip, porta):
+    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    s.settimeout(1)
+    resultado = s.connect_ex((ip, porta))
+    s.close()
+
+    if resultado == 0:
+        with lock:
+            resultados.append(porta)
+            print(f"[+] Porta {porta} ABERTA")
+
+def scan_multi_thread(ip, portas, max_threads=100):
+    threads = []
+    for porta in portas:
+        while threading.active_count() &gt; max_threads:
+            time.sleep(0.1)
+        t = threading.Thread(target=scan_thread, args=(ip, porta))
+        t.start()
+        threads.append(t)
+
+    for t in threads:
+        t.join()
+
+    return sorted(resultados)
+
+# Uso:
+# portas = range(1, 1025)
+# abertas = scan_multi_thread("192.168.1.1", portas)</code></pre>
+      </div>

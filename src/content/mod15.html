@@ -1,0 +1,38 @@
+<div class="card">
+        <h3>15.1 Diferença Pentest vs Red Team</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th></th><th>Pentest</th><th>Red Team</th></tr></thead>
+            <tbody>
+              <tr><td>Escopo</td><td>Definido, limitado</td><td>Amplo, organização inteira</td></tr>
+              <tr><td>Tempo</td><td>Dias/semanas</td><td>Meses</td></tr>
+              <tr><td>Objetivo</td><td>Encontrar vulns técnicas</td><td>Testar detecção e resposta da organização</td></tr>
+              <tr><td>Aviso</td><td>Geralmente conhecido</td><td>Stealth, poucos sabem</td></tr>
+              <tr><td>Foco</td><td>Exploração técnica</td><td>Simulação de adversário real</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+<div class="card">
+        <h3>15.2 Técnicas de Evasão (conceitos, para fins de detecção defensiva)</h3>
+        <pre data-lang="powershell"><code class="language-powershell"># Estes exemplos ilustram por que Defenders monitoram
+# ofuscacao e encoding — use para reconhecer e detectar, nao para atacar sistemas sem autorizacao.
+
+# Encoding de comandos (o que um SOC deve saber identificar em logs)
+$encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes("whoami"))
+# powershell -enc <base64> costuma ser sinalizado por EDRs modernos
+
+# Living Off The Land (LOLBins) — binarios legitimos usados de forma maliciosa
+# Defensores devem monitorar uso anomalo de: certutil, bitsadmin, mshta, regsvr32</base64></code></pre>
+      </div>
+
+<div class="card">
+        <h3>15.3 C2 (Command and Control) — Conceitos</h3>
+        <ul class="content-list">
+          <li><strong>Beaconing:</strong> Comunicação periódica da vítima com servidor de atacante</li>
+          <li><strong>Domain Fronting:</strong> Usar CDN de empresas legítimas para ocultar C2</li>
+          <li><strong>DNS Tunneling:</strong> Exfiltrar dados via queries DNS</li>
+          <li><strong>HTTPS C2:</strong> Tráfego criptografado que se mistura com tráfego legítimo</li>
+        </ul>
+      </div>
