@@ -272,7 +272,8 @@ DOOM-PROTOCOL
 ├── index.html          # estrutura e conteúdo dos 17 módulos
 │
 ├── css/
-│   └── style.css       # todo o visual e animações
+│   ├── style.css       # estrutura visual e animações
+│   └── doom-theme.css  # camada do Doctor Doom (máscara, ouro, aço); carrega depois
 │
 ├── js/
 │   ├── quiz-data.js    # perguntas dos quizzes (carrega primeiro)
