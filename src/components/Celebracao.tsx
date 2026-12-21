@@ -5,10 +5,10 @@ export default function Celebracao() {
   const { celebrando, fecharCelebracao } = useProgresso();
   return (
     <div className={'celebration-banner' + (celebrando ? ' shown' : '')} role="status">
-      <span className="celebration-banner-icon">🏆</span>
+      <span className="celebration-banner-icon" aria-hidden="true">◈</span>
       <div className="celebration-banner-text">
-        <strong>O REINO O RECONHECE</strong>
-        Todos os {TOTAL_MODULOS} módulos concluídos. Título concedido: MESTRE DE LATVÉRIA.
+        <strong>O reino o reconhece</strong>
+        Todos os {TOTAL_MODULOS} módulos concluídos. Título concedido: Mestre de Latvéria.
       </div>
       <button className="celebration-close" aria-label="Fechar" onClick={fecharCelebracao}>✕</button>
     </div>

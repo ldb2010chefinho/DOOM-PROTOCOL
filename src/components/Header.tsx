@@ -48,7 +48,7 @@ export default function Header({ menuAberto, onAlternarMenu, onAbrirBusca }: Pro
           <kbd>Ctrl K</kbd>
         </button>
         <div key={rank.label} className={'status-badge' + (animarRank ? ' rank-updated' : '')}>
-          ● NÍVEL: {rank.label}
+          Nível: {rank.label}
         </div>
       </div>
     </header>

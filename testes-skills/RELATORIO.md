@@ -89,3 +89,57 @@ Arquivos: `anatomy/handshake-tcp.html` (escuro), `anatomy/handshake-tcp-light.ht
 2. **dimensional-drawing** — sim, para documentar componentes e achar inconsistências (achou o padding fora da grade e o toque pequeno em minutos).
 3. **anatomy** — sim para 1 ou 2 figuras-chave (handshake TCP, talvez DNS ou OSI); é caro em tempo e vira um artefato à parte.
 4. **impeccable, pixelcore** — não dá para dizer: reinstalar e repetir os testes 2 e 4.
+
+---
+
+# Rodada de melhorias (branch `melhorias`)
+
+Base: `main` atualizada. Só a **unslop** foi usada; a **impeccable não está instalada** (`Unknown skill`), então
+não houve crítica dela. Não mexi no conteúdo das aulas (`src/content/`) nem em `.github/`.
+Prints: `shots/melhorias/antes-*.png` e `depois-*.png` (PC 1440 px e celular 390 px, Home e Módulo 04).
+
+Direção: severo, exato, cerimonial · mundo: armadura e sala do trono (aço, ouro velho, verde-capuz) ·
+acento único: ouro; verde só para estado (ok, concluído) · assinatura: losango dourado ◈.
+
+## O que mudou, na ordem da auditoria
+
+1. **Home, ação principal** — o hero ganhou "Começar pelo Módulo 01" (botão ouro) e "Ver os 17 protocolos".
+   Hero em duas colunas (texto à esquerda, máscara à direita); citação e aviso legal vão para uma faixa abaixo.
+   Removi a sequência de "boot" animada, que empurrava o aviso legal para fora da primeira tela.
+2. **Tipografia** — 22 tamanhos de fonte viraram 6 (12, 14, 16, 18, 20, 28 px); nenhum texto abaixo de 12 px.
+   Caixa alta com tracking largo saiu de menus, tags, tabelas, títulos de seção e rótulos; títulos de módulo
+   em caixa normal (e acentos do título corrigidos: Programação, Segurança, Avançado, Práticos).
+   Citação sem itálico.
+3. **Brilho e cor** — sem `text-shadow`, `drop-shadow`, halos, raio de luz, scanlines, gradiente no título
+   nem rebite radial nos cards. Título em aço sólido. Ouro virou o acento; barra de progresso ouro.
+4. **Movimento** — fim do flutuar da máscara, olhos pulsando, status pulsando, brilho na barra, tilt 3D e
+   brilho que seguia o mouse nos cards. Hover agora é só troca de borda/fundo (0,2 s). Entrada dos cards
+   com 12 px em vez de 28.
+5. **Espaçamento** — escala de 4 px; cards de módulo com padding 20 (antes 20/20/18), barra lateral com
+   linhas de 36 px e coluna de rótulos alinhada à direita.
+6. **Ícones e copy** — emoji (⚡ 🛡️ 🎯 🏆 ✓) trocados por ícone de linha ou ◈. "Do Zero ao Profissional |
+   Teoria + Código + Projetos" virou "Do zero ao profissional: teoria, código e projetos".
+   "Classificado" virou "17 protocolos". Busca: placeholder curto. Rótulos de nível e títulos de rank em
+   caixa normal.
+7. **Acessibilidade** — foco visível dourado; check do card com área de toque de 44 px (achado do desenho
+   dimensional); no celular o cabeçalho esconde o subtítulo, o badge de nível e o atalho Ctrl K (antes
+   estourava a largura); cards com menos padding; blocos de código e `code` inline não alargam mais a página
+   (corrigido no módulo 07).
+8. **Outras telas** (Módulo, Quiz, Busca, Barra lateral, Pager, Celebração) receberam o mesmo passe via
+   `src/styles/refino.css` (camada nova, carregada por último) e pequenos ajustes de TSX.
+
+## Pendente para você decidir
+
+- **"Certificações"** estava como selo no hero e não há certificado emitido no projeto: removi (afirmação
+  não verificável). Diga se existe de fato.
+- **"15 projetos"** mantido porque o README já cita; confirme o número.
+- O tom verde-neon ainda domina bordas e links por herança do `style.css`; uma segunda rodada poderia
+  trocar para aço e deixar o verde só nos estados.
+- Os textos sem acento **dentro das aulas** (ex.: "Aplicacao", "Funcao") não foram tocados, por regra.
+
+## Conferência
+
+- `npm run build`: passou.
+- **Não existe e2e no projeto.** Rodei uma checagem de fumaça com Playwright (não commitada): 18 rotas × 2
+  larguras (390 e 1440 px), sem erro de console, sem overflow horizontal, aviso de fã presente no rodapé e
+  sem emoji na interface. Passou depois de corrigir o overflow do módulo 07.

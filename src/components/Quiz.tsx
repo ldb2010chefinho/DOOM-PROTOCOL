@@ -27,7 +27,7 @@ export default function Quiz({ mod }: { mod: string }) {
 
   return (
     <div className="card quiz-card reveal in-view">
-      <h3>🎯 Checkpoint — Teste seus conhecimentos</h3>
+      <h3>Checkpoint: teste seus conhecimentos</h3>
       <div className="quiz-container">
         {perguntas.map((p, qi) => (
           <div key={qi} className="quiz-question" role="radiogroup" aria-label={`${qi + 1}. ${p.q}`}>
@@ -72,7 +72,7 @@ export default function Quiz({ mod }: { mod: string }) {
             <>
               <span>
                 {acertos}/{perguntas.length} respostas corretas —{' '}
-                {passou ? 'Acesso liberado ✓' : `Tente novamente (mínimo ${Math.round(APROVACAO_MINIMA * 100)}%)`}
+                {passou ? 'Acesso liberado' : `Tente novamente (mínimo ${Math.round(APROVACAO_MINIMA * 100)}%)`}
               </span>
               {!passou && (
                 <button type="button" className="quiz-retry-btn" onClick={refazer}>Refazer quiz</button>

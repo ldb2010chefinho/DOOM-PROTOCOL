@@ -60,7 +60,7 @@ body {
 .hero-kicker {
   position: relative; z-index: 1;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.35em;
   text-transform: uppercase;
   color: var(--doom-gold);
@@ -154,7 +154,7 @@ body {
 }
 
 /* ---------- Rodapé: aviso de projeto de fã ---------- */
-.fan-note { font-size: 0.7rem; opacity: 0.6; margin-top: 8px; letter-spacing: 0.04em; }
+.fan-note { font-size: 0.75rem; opacity: 0.6; margin-top: 8px; letter-spacing: 0.04em; }
 
 /* ---------- Navegação entre módulos (páginas separadas) ---------- */
 .pager { display: flex; gap: 16px; margin: 48px 0 24px; }
@@ -168,10 +168,10 @@ body {
   color: var(--doom-text-primary);
   text-decoration: none;
   font-family: 'Orbitron', sans-serif;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
 }
-.pager-link small { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--doom-gold); letter-spacing: 0.1em; text-transform: uppercase; }
+.pager-link small { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--doom-gold); letter-spacing: 0.1em; text-transform: uppercase; }
 .pager-link.next { text-align: right; }
 .pager-link:hover { border-color: var(--doom-gold-soft); box-shadow: 0 0 20px rgba(46, 204, 64, 0.1); transform: translateY(-2px); }
 @media (max-width: 640px) { .pager { flex-direction: column; } }

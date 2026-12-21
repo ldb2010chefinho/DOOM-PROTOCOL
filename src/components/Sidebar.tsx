@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router-dom';
 import { MODULOS, TOTAL_MODULOS } from '../data/modulos';
 import { useProgresso } from '../hooks/useProgresso';
+import { IconeCheck } from './Icones';
 
 export default function Sidebar({ aberta }: { aberta: boolean }) {
   const { progresso, concluidos, fracao, rank, salvoVisivel, alternarModulo, resetarTudo } = useProgresso();
@@ -13,7 +14,7 @@ export default function Sidebar({ aberta }: { aberta: boolean }) {
   return (
     <aside className={'sidebar' + (aberta ? ' open' : '')} id="sidebar">
       <div className="clearance-panel">
-        <div className="clearance-label">Nível de Acesso</div>
+        <div className="clearance-label">Nível de acesso</div>
         <div className="clearance-rank">{rank.label}</div>
       </div>
 
@@ -27,7 +28,7 @@ export default function Sidebar({ aberta }: { aberta: boolean }) {
         </div>
       </div>
 
-      <div className="sidebar-title">Índice de Acesso</div>
+      <div className="sidebar-title">Índice de acesso</div>
       <ul className="sidebar-nav">
         <li>
           <NavLink to="/" end className={({ isActive }) => (isActive ? 'active' : '')}>Terminal Central</NavLink>
@@ -50,7 +51,7 @@ export default function Sidebar({ aberta }: { aberta: boolean }) {
                     }
                   }}
                 >
-                  {feito ? '✓' : ''}
+                  {feito ? <IconeCheck /> : null}
                 </span>{' '}
                 Módulo {m.num} <span className="mod-number">{m.rotulo}</span>
               </NavLink>

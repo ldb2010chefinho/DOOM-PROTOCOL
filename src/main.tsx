@@ -6,6 +6,7 @@ import { HashRouter } from 'react-router-dom';
 import 'highlight.js/styles/base16/eighties.css';
 import './styles/style.css';
 import './styles/doom-theme.css';
+import './styles/refino.css';
 
 import App from './App';
 
