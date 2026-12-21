@@ -27,7 +27,7 @@ export default function Header({ menuAberto, onAlternarMenu, onAbrirBusca }: Pro
           </svg>
         </button>
         <div className="logo">
-          <Emblema className="logo-emblem" />
+          <Emblema className="logo-emblem" mini />
           DOOM PROTOCOL <span>| Instituto de Treinamento Latveriano</span>
         </div>
       </div>
