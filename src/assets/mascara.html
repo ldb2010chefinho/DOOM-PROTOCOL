@@ -1,115 +1,129 @@
-<!-- Máscara do Doom: definida uma vez, reutilizada com <use href="#doom-mask"> -->
+<!-- Máscara do Doom: definida uma vez, reutilizada com <use href="#doom-mask">
+     Medidas-base (estimadas): placa 18 x 25 cm -> rosto 100 x 138 no viewBox 200 x 240 -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
     <linearGradient id="dm-hood" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#2a8a30"/><stop offset=".5" stop-color="#14501a"/><stop offset="1" stop-color="#051608"/>
+      <stop offset="0" stop-color="#1f6a26"/><stop offset=".5" stop-color="#0f3a15"/><stop offset="1" stop-color="#041208"/>
     </linearGradient>
     <linearGradient id="dm-fold" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="dm-steel" x1="0" y1="0" x2="1" y2=".8">
-      <stop offset="0" stop-color="#f1f5f8"/><stop offset=".3" stop-color="#b3bec9"/><stop offset=".65" stop-color="#707c8a"/><stop offset="1" stop-color="#2b333d"/>
+    <!-- ferro cinza-escuro, fosco -->
+    <linearGradient id="dm-steel" x1="0" y1="0" x2="1" y2=".9">
+      <stop offset="0" stop-color="#8d98a4"/><stop offset=".35" stop-color="#66717d"/><stop offset=".7" stop-color="#444d58"/><stop offset="1" stop-color="#252c34"/>
     </linearGradient>
     <linearGradient id="dm-steel-dark" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#7a8693"/><stop offset=".5" stop-color="#47515c"/><stop offset="1" stop-color="#1c232b"/>
+      <stop offset="0" stop-color="#5d6874"/><stop offset=".5" stop-color="#39424c"/><stop offset="1" stop-color="#171d24"/>
     </linearGradient>
     <linearGradient id="dm-gold" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#f7df8a"/><stop offset=".5" stop-color="#c9a227"/><stop offset="1" stop-color="#6b5214"/>
     </linearGradient>
-    <radialGradient id="dm-vig" cx=".5" cy=".42" r=".62">
-      <stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/>
+    <radialGradient id="dm-vig" cx=".5" cy=".45" r=".62">
+      <stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/>
     </radialGradient>
     <radialGradient id="dm-eye" cx=".5" cy=".5" r=".5">
-      <stop offset="0" stop-color="#f2fff1"/><stop offset=".3" stop-color="#4dff63"/><stop offset=".65" stop-color="#1fae35" stop-opacity=".5"/><stop offset="1" stop-color="#1fae35" stop-opacity="0"/>
+      <stop offset="0" stop-color="#f2fff1"/><stop offset=".3" stop-color="#4dff63"/><stop offset=".65" stop-color="#1fae35" stop-opacity=".45"/><stop offset="1" stop-color="#1fae35" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="dm-rivet" cx=".35" cy=".3" r=".8">
-      <stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#9aa6b2"/><stop offset="1" stop-color="#2b333d"/>
+      <stop offset="0" stop-color="#e6edf3"/><stop offset=".45" stop-color="#8a95a1"/><stop offset="1" stop-color="#2b333d"/>
     </radialGradient>
     <filter id="dm-blur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.2"/></filter>
+    <filter id="dm-blur-s" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="1.1"/></filter>
 
-    <path id="dm-face" d="M100 40 L126 45 L143 66 L146 96 L140 122 L128 142 L118 160 L111 176 L100 181 L89 176 L82 160 L72 142 L60 122 L54 96 L57 66 L74 45 Z"/>
+    <!-- placa facial: 100 x 138, testa larga, bochechas anguladas, queixo quadrado -->
+    <path id="dm-face" d="M100 44 L128 47 L146 62 L150 88 L149 108 L143 130 L134 150 L124 168 L116 182 L84 182 L76 168 L66 150 L57 130 L51 108 L50 88 L54 62 L72 47 Z"/>
     <clipPath id="dm-face-clip"><use href="#dm-face"/></clipPath>
-    <path id="dm-open" d="M100 26 C70 26 52 46 50 74 L48 110 C48 130 58 150 70 164 L84 192 L116 192 L130 164 C142 150 152 130 152 110 L150 74 C148 46 130 26 100 26 Z"/>
+    <path id="dm-open" d="M100 36 C68 36 40 58 38 90 L38 114 C38 136 50 156 64 170 L78 194 L122 194 L136 170 C150 156 162 136 162 114 L162 90 C160 58 132 36 100 36 Z"/>
 
     <!-- ombreira de armadura (lado esquerdo; o direito é o espelho) -->
     <g id="dm-pauld">
-      <path d="M3 180 C3 156 22 146 48 150 L68 176 L60 208 L3 214 Z" fill="url(#dm-steel-dark)" stroke="#0b1015" stroke-width="1.6" stroke-linejoin="round"/>
-      <path d="M8 178 C10 160 24 152 46 155" fill="none" stroke="#e1e9f0" stroke-opacity=".5" stroke-width="1.2" stroke-linecap="round"/>
-      <path d="M14 196 L56 190" stroke="#0b1015" stroke-opacity=".5" stroke-width="1.4"/>
-      <circle cx="18" cy="184" r="2.6" fill="url(#dm-rivet)" stroke="#10151b" stroke-width=".7"/>
-      <circle cx="40" cy="170" r="2.6" fill="url(#dm-rivet)" stroke="#10151b" stroke-width=".7"/>
+      <path d="M3 184 C3 160 22 150 50 154 L72 180 L62 212 L3 218 Z" fill="url(#dm-steel-dark)" stroke="#0b1015" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M8 182 C10 164 24 156 48 159" fill="none" stroke="#c9d3dc" stroke-opacity=".4" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M14 200 L56 194" stroke="#0b1015" stroke-opacity=".5" stroke-width="1.4"/>
+      <circle cx="18" cy="188" r="2.6" fill="url(#dm-rivet)" stroke="#10151b" stroke-width=".7"/>
+      <circle cx="40" cy="174" r="2.6" fill="url(#dm-rivet)" stroke="#10151b" stroke-width=".7"/>
     </g>
 
     <!-- detalhes do rosto (lado esquerdo; o direito é o espelho) -->
     <g id="dm-side">
-      <!-- planos da face -->
-      <path d="M57 104 L76 118 L82 150 L72 142 L60 122 Z" fill="#fff" opacity=".13"/>
-      <path d="M62 66 L100 54" fill="none" stroke="#1b222b" stroke-opacity=".45" stroke-width="1.2"/>
-      <path d="M62 67.5 L100 55.5" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/>
-      <path d="M74 146 L90 169" fill="none" stroke="#1b222b" stroke-opacity=".5" stroke-width="1.2"/>
-      <path d="M62 126 L78 118" fill="none" stroke="#1b222b" stroke-opacity=".35" stroke-width="1"/>
-      <!-- sobrancelha em V -->
-      <path d="M55 78 L99 93 L99 104 L57 91 Z" fill="url(#dm-steel-dark)" stroke="#10151b" stroke-width="1.4" stroke-linejoin="round"/>
-      <path d="M56 78.8 L98 93.6" stroke="#e1e9f0" stroke-opacity=".65" stroke-width=".9"/>
-      <!-- órbita e olho -->
-      <path d="M60 93 L99 105 L99 117 L66 109 Z" fill="#04080a"/>
-      <circle class="doom-eye" cx="82" cy="107" r="17" fill="url(#dm-eye)"/>
-      <path d="M65 98.5 L97 108 L97 113 L69 106 Z" fill="#b8ffbf"/>
-      <path d="M67 99.8 L95 108.4 L95 110.6 L70 104.4 Z" fill="#fff" opacity=".85"/>
-      <!-- rebites -->
+      <!-- planos das bochechas e linhas de junção entre as chapas -->
+      <path d="M51 104 L70 126 L90 150 L70 152 L58 132 Z" fill="#fff" opacity=".1"/>
+      <path d="M56 112 L90 146" fill="none" stroke="#10151b" stroke-opacity=".55" stroke-width="1.3"/>
+      <path d="M57 113.4 L91 147.4" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width=".8"/>
+      <path d="M89 140 L76 168" fill="none" stroke="#10151b" stroke-opacity=".5" stroke-width="1.2"/>
+      <path d="M64 60 Q82 54 100 53" fill="none" stroke="#10151b" stroke-opacity=".3" stroke-width="1"/>
+
+      <!-- sombra sob a sobrancelha -->
+      <path d="M52 94 L99 110 L99 120 L56 104 Z" fill="#000" opacity=".5" filter="url(#dm-blur-s)"/>
+      <!-- sobrancelha: ressalto grosso em V aberto -->
+      <path d="M50 80 L99 97 L99 110 L52 94 Z" fill="url(#dm-steel-dark)" stroke="#0b1015" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M51 80.9 L98 97.6" stroke="#dfe7ee" stroke-opacity=".55" stroke-width="1"/>
+      <!-- órbita na sombra e olho anguloso (cerca de 22 x 9) -->
+      <path d="M67 102 L98 111 L98 125 L71 119 Z" fill="#04080a"/>
+      <circle class="doom-eye" cx="83" cy="113" r="12" fill="url(#dm-eye)"/>
+      <path d="M72 106.5 L94 113 L93 120 L74 114.5 Z" fill="#b8ffbf"/>
+      <path d="M75 109 L91 113.8 L90.6 116 L76 111.8 Z" fill="#fff" opacity=".9"/>
+
+      <!-- rebites (sombra + metal) -->
       <g stroke="#10151b" stroke-width=".7">
-        <circle cx="66" cy="68" r="2.4" fill="url(#dm-rivet)"/>
-        <circle cx="59" cy="114" r="2.4" fill="url(#dm-rivet)"/>
-        <circle cx="68" cy="132" r="2.4" fill="url(#dm-rivet)"/>
-        <circle cx="79" cy="150" r="2.4" fill="url(#dm-rivet)"/>
+        <circle cx="75.2" cy="56.5" r="2.5" fill="#000" opacity=".45" stroke="none"/><circle cx="74" cy="55" r="2.5" fill="url(#dm-rivet)"/>
+        <circle cx="59.2" cy="71.5" r="2.5" fill="#000" opacity=".45" stroke="none"/><circle cx="58" cy="70" r="2.5" fill="url(#dm-rivet)"/>
+        <circle cx="55.2" cy="107.5" r="2.5" fill="#000" opacity=".45" stroke="none"/><circle cx="54" cy="106" r="2.5" fill="url(#dm-rivet)"/>
+        <circle cx="65.2" cy="143.5" r="2.5" fill="#000" opacity=".45" stroke="none"/><circle cx="64" cy="142" r="2.5" fill="url(#dm-rivet)"/>
+        <circle cx="79.2" cy="163.5" r="2.5" fill="#000" opacity=".45" stroke="none"/><circle cx="78" cy="162" r="2.5" fill="url(#dm-rivet)"/>
       </g>
+      <!-- arranhões discretos -->
+      <path d="M66 74 l7 2 M60 118 l5 3 M70 132 l6 1" stroke="#fff" stroke-opacity=".18" stroke-width=".7" stroke-linecap="round"/>
     </g>
   </defs>
 
   <symbol id="doom-mask" viewBox="0 0 200 240">
-    <!-- capuz e capa -->
-    <path d="M100 10 C64 10 40 34 38 70 C36 98 30 124 18 148 L2 178 L2 238 L198 238 L198 178 L182 148 C170 124 164 98 162 70 C160 34 136 10 100 10 Z" fill="url(#dm-hood)" stroke="#030d05" stroke-width="2"/>
-    <path d="M34 100 C40 140 32 196 24 238 L46 238 C46 190 54 146 44 104 Z" fill="url(#dm-fold)"/>
-    <g transform="translate(200 0) scale(-1 1)"><path d="M34 100 C40 140 32 196 24 238 L46 238 C46 190 54 146 44 104 Z" fill="url(#dm-fold)"/></g>
-    <path d="M100 12 C66 12 44 34 41 68" fill="none" stroke="#7bea88" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"/>
+    <!-- capuz e capa (verde-escuro) -->
+    <path d="M100 24 C60 24 32 48 26 90 C21 122 16 152 6 182 L2 238 L198 238 L194 182 C184 152 179 122 174 90 C168 48 140 24 100 24 Z" fill="url(#dm-hood)" stroke="#030d05" stroke-width="2"/>
+    <path d="M30 100 C36 140 28 196 20 238 L44 238 C44 190 52 146 42 104 Z" fill="url(#dm-fold)"/>
+    <g transform="translate(200 0) scale(-1 1)"><path d="M30 100 C36 140 28 196 20 238 L44 238 C44 190 52 146 42 104 Z" fill="url(#dm-fold)"/></g>
+    <path d="M100 26 C64 26 38 48 30 88" fill="none" stroke="#5fc86c" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"/>
     <!-- abertura sombria do capuz -->
     <use href="#dm-open" fill="#020805"/>
-    <use href="#dm-open" fill="none" stroke="#3ddc52" stroke-opacity=".55" stroke-width="1.4"/>
-    <use href="#dm-open" fill="none" stroke="#3ddc52" stroke-opacity=".5" stroke-width="3" filter="url(#dm-blur)"/>
+    <use href="#dm-open" fill="none" stroke="#3ddc52" stroke-opacity=".4" stroke-width="1.3"/>
+    <use href="#dm-open" fill="none" stroke="#3ddc52" stroke-opacity=".35" stroke-width="3" filter="url(#dm-blur)"/>
 
     <!-- ombreiras e gorjal -->
     <use href="#dm-pauld"/>
     <use href="#dm-pauld" transform="translate(200 0) scale(-1 1)"/>
-    <path d="M66 170 L134 170 L152 214 L48 214 Z" fill="url(#dm-steel-dark)" stroke="#0b1015" stroke-width="1.6" stroke-linejoin="round"/>
-    <path d="M80 178 L120 178 L100 208 Z" fill="#06100a" stroke="#0b1015" stroke-width="1.2" stroke-linejoin="round"/>
-    <path d="M58 196 L80 190 M142 196 L120 190" stroke="#0b1015" stroke-opacity=".55" stroke-width="1.4"/>
+    <path d="M60 176 L140 176 L158 216 L42 216 Z" fill="url(#dm-steel-dark)" stroke="#0b1015" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M78 186 L122 186 L100 214 Z" fill="#06100a" stroke="#0b1015" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M54 200 L78 194 M146 200 L122 194" stroke="#0b1015" stroke-opacity=".55" stroke-width="1.4"/>
 
-    <!-- placa facial -->
+    <!-- placa facial: ferro fosco, brilho só nas quinas -->
     <use href="#dm-face" fill="url(#dm-steel)" stroke="#0b1015" stroke-width="1.8" stroke-linejoin="round"/>
     <g clip-path="url(#dm-face-clip)">
-      <rect x="40" y="30" width="120" height="160" fill="url(#dm-vig)"/>
-      <ellipse cx="86" cy="64" rx="16" ry="20" fill="#fff" opacity=".16" filter="url(#dm-blur)"/>
-      <path d="M100 40 V92" stroke="#1b222b" stroke-opacity=".45" stroke-width="1.2"/>
-      <path d="M101.2 40 V92" stroke="#fff" stroke-opacity=".3" stroke-width=".8"/>
+      <rect x="36" y="40" width="128" height="150" fill="url(#dm-vig)"/>
+      <use href="#dm-face" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="2.6" transform="translate(1.3 1.5)"/>
+      <ellipse cx="84" cy="66" rx="22" ry="12" fill="#fff" opacity=".07" filter="url(#dm-blur)"/>
     </g>
     <use href="#dm-side"/>
     <use href="#dm-side" transform="translate(200 0) scale(-1 1)"/>
 
-    <!-- nariz -->
-    <path d="M100 104 L95.5 143 L100 151 L104.5 143 Z" fill="#7a8694" stroke="#10151b" stroke-width="1.2" stroke-linejoin="round"/>
-    <path d="M100 106 L97 142 L100 148 Z" fill="#e3eaf0" opacity=".6"/>
-    <path d="M100 106 L103 142 L100 148 Z" fill="#1b222b" opacity=".6"/>
-    <path d="M96 148.5 L92.5 153 M104 148.5 L107.5 153" stroke="#080c10" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- nariz: triangular, reto, com facetas duras (cerca de 33 de altura, 19 de base) -->
+    <path d="M100 106 L90 137 L100 141 L110 137 Z" fill="#5a6672" stroke="#10151b" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M100 108 L91.6 136 L100 139 Z" fill="#c7d1da" opacity=".5"/>
+    <path d="M100 108 L108.4 136 L100 139 Z" fill="#161c23" opacity=".6"/>
+    <path d="M95 139 L92.4 143 M105 139 L107.6 143" stroke="#080c10" stroke-width="2.2" stroke-linecap="round"/>
 
-    <!-- boca -->
-    <rect x="88" y="159" width="24" height="8.5" rx="2.5" fill="#080c10" stroke="#1b222b" stroke-width="1"/>
-    <path d="M92.5 160.5 V166 M96.3 160.5 V166 M100 160.5 V166 M103.7 160.5 V166 M107.5 160.5 V166" stroke="#8795a3" stroke-width="1.4" stroke-linecap="round"/>
-    <path d="M90 174 L100 178 L110 174" fill="none" stroke="#10151b" stroke-opacity=".5" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- boca: grade de 5 barras, cantos puxados para baixo (cerca de 39 x 12) -->
+    <path d="M79 151 Q100 145.5 121 151 L119 162 Q100 157 81 162 Z" fill="#070b0f" stroke="#1b222b" stroke-width="1" stroke-linejoin="round"/>
+    <path d="M88 151.6 V159.6 M94 149.8 V159 M100 149.4 V158.4 M106 149.8 V159 M112 151.6 V159.6" stroke="#8795a3" stroke-width="2.2" stroke-linecap="butt"/>
+
+    <!-- queixo quadrado e pesado -->
+    <path d="M81 162 L85 180 M119 162 L115 180" fill="none" stroke="#10151b" stroke-opacity=".55" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M86 175 H114" fill="none" stroke="#10151b" stroke-opacity=".5" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M86.4 176.3 H113.6" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width=".7" stroke-linecap="round"/>
 
     <!-- broche dourado -->
-    <path d="M100 196 L113 211 L100 226 L87 211 Z" fill="url(#dm-gold)" stroke="#4a3a0c" stroke-width="1.3" stroke-linejoin="round"/>
-    <circle cx="100" cy="211" r="4.6" fill="#14501a" stroke="#4a3a0c" stroke-width=".8"/>
-    <circle cx="100" cy="211" r="3" fill="#4dff63"/>
-    <circle cx="99" cy="210" r="1" fill="#fff"/>
+    <path d="M100 198 L113 212 L100 226 L87 212 Z" fill="url(#dm-gold)" stroke="#4a3a0c" stroke-width="1.3" stroke-linejoin="round"/>
+    <circle cx="100" cy="212" r="4.6" fill="#14501a" stroke="#4a3a0c" stroke-width=".8"/>
+    <circle cx="100" cy="212" r="3" fill="#4dff63"/>
+    <circle cx="99" cy="211" r="1" fill="#fff"/>
   </symbol>
 </svg>
