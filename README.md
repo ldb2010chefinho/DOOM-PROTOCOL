@@ -159,7 +159,8 @@ Incluem:
 - Interface temática baseada no universo do Doutor Destino;
 - Design responsivo;
 - Organização por módulos;
-- Sistema de progresso;
+- Sistema de progresso (salvo no navegador);
+- Quiz de checkpoint por módulo;
 - Conteúdos separados por níveis;
 - Exemplos de código;
 - Navegação dinâmica;
@@ -257,7 +258,6 @@ Planejamento para futuras versões:
 - Banco de dados de progresso;
 - Certificados;
 - Laboratórios interativos;
-- Quizzes;
 - Desafios práticos;
 - Simulações de segurança;
 - Área de projetos.
@@ -269,20 +269,20 @@ Planejamento para futuras versões:
 ```text
 DOOM-PROTOCOL
 │
-├── index.html
+├── index.html          # estrutura e conteúdo dos 17 módulos
 │
 ├── css/
-│   └── estilos da interface
+│   └── style.css       # todo o visual e animações
 │
 ├── js/
-│   └── scripts e funcionalidades
-│
-├── assets/
-│   ├── imagens
-│   └── recursos visuais
+│   ├── quiz-data.js    # perguntas dos quizzes (carrega primeiro)
+│   └── app.js          # navegação, progresso, busca, quiz
 │
 └── README.md
 ```
+
+> A ordem dos `<script>` no `index.html` importa: `quiz-data.js` define o
+> `quizData` que o `app.js` usa.
 
 ---
 
