@@ -271,21 +271,32 @@ Planejamento para futuras versões:
 ```text
 DOOM-PROTOCOL
 │
-├── index.html          # estrutura e conteúdo dos 17 módulos
+├── index.html              # hub: hero, índice e módulos ainda não separados
+│
+├── modulos/
+│   └── modulo-01.html      # módulo 01 como página própria (piloto)
 │
 ├── css/
-│   ├── style.css       # estrutura visual e animações
-│   └── doom-theme.css  # camada do Doctor Doom (máscara, ouro, aço); carrega depois
+│   ├── style.css           # estrutura visual e animações
+│   └── doom-theme.css      # camada do Doctor Doom (máscara, ouro, aço)
 │
 ├── js/
-│   ├── quiz-data.js    # perguntas dos quizzes (carrega primeiro)
-│   └── app.js          # navegação, progresso, busca, quiz
+│   ├── modulos-data.js     # lista dos 17 módulos (fonte única)
+│   ├── layout.js           # monta header, menu, busca e rodapé em toda página
+│   ├── quiz-data.js        # perguntas dos quizzes
+│   └── app.js              # navegação, progresso, busca, quiz
 │
 └── README.md
 ```
 
-> A ordem dos `<script>` no `index.html` importa: `quiz-data.js` define o
-> `quizData` que o `app.js` usa.
+> **Ordem dos `<script>`:** `modulos-data.js` → `layout.js` → `quiz-data.js` → `app.js`.
+>
+> **Rodando localmente:** a busca entre páginas usa `fetch`, que não funciona
+> abrindo o arquivo direto (`file://`). Use um servidor local:
+> `python3 -m http.server` e abra `http://localhost:8000`.
+>
+> **Novo módulo em página própria:** copie `modulos/modulo-01.html`, ajuste
+> `data-modulo`, e preencha o campo `pagina` do módulo em `js/modulos-data.js`.
 
 ---
 

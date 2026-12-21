@@ -50,8 +50,12 @@ window.addEventListener('scroll', () => {
   });
 
   navLinks.forEach(link => {
+    const href = link.getAttribute('href');
+    // Links para outras páginas (ex.: modulos/modulo-01.html) não são âncoras: não mexe neles
+    const ehAncora = href.startsWith('#') || href.includes('index.html#');
+    if (!ehAncora) return;
     link.classList.remove('active');
-    if (link.getAttribute('href') === '#' + current) {
+    if (href.endsWith('#' + current)) {
       link.classList.add('active');
     }
   });
@@ -418,29 +422,60 @@ function normalizar(str) {
   return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 }
 
-// Monta o indice de busca a partir de cada card de conteudo da pagina
+// Monta o indice de busca a partir de cada card de conteudo.
+// - Paginas ja abertas: le o DOM (o resultado leva ate o card).
+// - Outras paginas (ex.: modulos/modulo-01.html): baixa o HTML e indexa;
+//   o resultado abre aquela pagina (campo `href`).
 const searchIndex = [];
-document.querySelectorAll('main .section').forEach(section => {
-  const moduleTitleEl = section.querySelector('.section-header h2');
-  const moduleTitle = moduleTitleEl ? moduleTitleEl.textContent.trim() : '';
+const RAIZ = document.body.dataset.raiz || '';
+const MODULO_ATUAL = document.body.dataset.modulo || '';
+const PAGINA_ATUAL = MODULO_ATUAL
+  ? MODULOS.find(m => m.num === MODULO_ATUAL).pagina
+  : 'index.html';
 
-  section.querySelectorAll('.card').forEach(card => {
-    const titleEl = card.querySelector('h3');
-    const title = titleEl ? titleEl.textContent.trim() : moduleTitle;
-    // Remove o texto do titulo do corpo para nao duplicar no snippet
-    const fullText = card.textContent.replace(title, '').replace(/\s+/g, ' ').trim();
+function indexarSecoes(raizDoc, pagina) {
+  raizDoc.querySelectorAll('main .section').forEach(section => {
+    const moduleTitleEl = section.querySelector('.section-header h2');
+    const moduleTitle = moduleTitleEl ? moduleTitleEl.textContent.trim() : '';
 
-    searchIndex.push({
-      element: card,
-      title: title,
-      moduleTitle: moduleTitle,
-      text: fullText,
-      normTitle: normalizar(title),
-      normModule: normalizar(moduleTitle),
-      normText: normalizar(fullText)
+    section.querySelectorAll('.card').forEach(card => {
+      const titleEl = card.querySelector('h3');
+      const title = titleEl ? titleEl.textContent.trim() : moduleTitle;
+      // Remove o texto do titulo do corpo para nao duplicar no snippet
+      const fullText = card.textContent.replace(title, '').replace(/\s+/g, ' ').trim();
+
+      searchIndex.push({
+        element: pagina ? null : card,
+        href: pagina ? pagina + '#' + section.id : null,
+        title: title,
+        moduleTitle: moduleTitle,
+        text: fullText,
+        normTitle: normalizar(title),
+        normModule: normalizar(moduleTitle),
+        normText: normalizar(fullText)
+      });
     });
   });
-});
+}
+
+indexarSecoes(document, null);
+
+async function indexarOutrasPaginas() {
+  const paginas = new Set(['index.html', ...MODULOS.filter(m => m.pagina).map(m => m.pagina)]);
+  paginas.delete(PAGINA_ATUAL);
+  for (const pagina of paginas) {
+    try {
+      const resposta = await fetch(RAIZ + pagina);
+      if (!resposta.ok) continue;
+      const doc = new DOMParser().parseFromString(await resposta.text(), 'text/html');
+      indexarSecoes(doc, pagina);
+    } catch (erro) {
+      // Sem servidor (abrindo o arquivo direto, file://) o fetch falha: a busca
+      // continua funcionando so para a pagina atual.
+    }
+  }
+}
+indexarOutrasPaginas();
 
 function highlightMatch(text, query) {
   if (!query) return text;
@@ -556,7 +591,13 @@ function renderSearchResults(rawQuery) {
 function jumpToResult(idx) {
   const matches = window.__currentSearchMatches;
   if (!matches || !matches[idx]) return;
-  const target = matches[idx].item.element;
+  const item = matches[idx].item;
+  if (item.href) {
+    closeSearch();
+    window.location.href = RAIZ + item.href;
+    return;
+  }
+  const target = item.element;
   closeSearch();
   setTimeout(() => {
     target.scrollIntoView({ behavior: 'smooth', block: 'center' });
