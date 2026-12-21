@@ -1,0 +1,122 @@
+<div class="card">
+        <h3>9.1 Comandos Avancados</h3>
+        <pre data-lang="bash"><code class="language-bash"># ============================================
+# BUSCA E FILTRO
+# ============================================
+
+# Encontrar arquivos
+find / -name "*.conf" 2&gt;/dev/null
+find /var/log -name "*.log" -mtime -7  # Ultimos 7 dias
+find / -perm -4000 2&gt;/dev/null        # Arquivos SUID (privesc)
+
+# Busca em arquivos
+grep -r "password" /etc/ 2&gt;/dev/null
+grep -i "error" /var/log/syslog
+grep -E "(error|fail|denied)" /var/log/auth.log
+
+# ============================================
+# PERMISSOES ESPECIAIS
+# ============================================
+
+# SUID - executa como dono do arquivo
+chmod u+s /usr/bin/programa
+
+# SGID - executa como grupo do arquivo
+chmod g+s /usr/bin/programa
+
+# Sticky Bit - apenas dono pode deletar
+chmod +t /diretorio_compartilhado
+
+# ============================================
+# REDIRECIONAMENTO
+# ============================================
+
+comando &gt; arquivo.txt     # Saida para arquivo (sobrescreve)
+comando &gt;&gt; arquivo.txt    # Saida para arquivo (append)
+comando 2&gt; erro.log       # Erros para arquivo
+comando &amp;&gt; tudo.log       # Saida + erros
+comando | grep "ok"       # Pipe: saida como entrada
+
+# ============================================
+# CRON (AGENDAMENTO)
+# ============================================
+
+# Editar crontab
+crontab -e
+
+# Formato: minuto hora dia_mes mes dia_semana comando
+# Backup diario as 2h da manha
+0 2 * * * /home/usuario/backup.sh
+
+# Scan de seguranca toda segunda as 9h
+0 9 * * 1 /home/usuario/security_scan.sh
+
+# Ver crontabs de todos usuarios
+for user in $(cut -f1 -d: /etc/passwd); do
+    echo "=== $user ==="
+    crontab -u $user -l 2&gt;/dev/null
+done
+
+# ============================================
+# REDE AVANCADA
+# ============================================
+
+# Capturar pacotes (tcpdump)
+sudo tcpdump -i eth0 -w captura.pcap
+tcpdump -i any port 80
+tcpdump -i any host 192.168.1.1
+
+# Monitorar conexoes em tempo real
+watch -n 1 'ss -tulpn'
+
+# Rastrear rota
+traceroute google.com
+mtr google.com  # Combina ping + traceroute
+
+# Ver tabela ARP
+arp -a
+ip neigh</code></pre>
+      </div>
+
+<div class="card">
+        <h3>9.2 Shell Scripting para Seguranca</h3>
+        <pre data-lang="bash"><code class="language-bash">#!/bin/bash
+# ============================================
+# SCRIPT: Verificador de Integridade de Arquivos
+# ============================================
+
+DIRETORIO="/etc"
+ARQUIVO_HASH="/var/log/integrity_hashes.txt"
+
+if [ "$1" == "--init" ]; then
+    echo "Gerando hashes baseline..."
+    find "$DIRETORIO" -type f -exec md5sum {} + &gt; "$ARQUIVO_HASH"
+    echo "Baseline salvo em $ARQUIVO_HASH"
+
+elif [ "$1" == "--check" ]; then
+    echo "Verificando integridade..."
+    md5sum -c "$ARQUIVO_HASH" 2&gt;/dev/null | grep -v "OK$"
+
+else
+    echo "Uso: $0 --init | --check"
+fi</code></pre>
+        <pre data-lang="bash"><code class="language-bash">#!/bin/bash
+# ============================================
+# SCRIPT: Monitor de Tentativas de Login Falhas
+# ============================================
+
+LIMITE=5
+LOG="/var/log/auth.log"
+
+# Contar falhas por IP
+mapfile -t IPS &lt; &lt;(grep "Failed password" "$LOG" | awk '{print $(NF-3)}' | sort | uniq -c | sort -rn | awk -v lim="$LIMITE" '$1 &gt;= lim {print $2}')
+
+echo "=== IPs com $LIMITE+ tentativas falhas ==="
+for ip in "${IPS[@]}"; do
+    tentativas=$(grep -c "Failed password.*$ip" "$LOG")
+    echo "$ip -&gt; $tentativas tentativas"
+
+    # Opcional: bloquear com iptables
+    # iptables -A INPUT -s "$ip" -j DROP
+done</code></pre>
+      </div>

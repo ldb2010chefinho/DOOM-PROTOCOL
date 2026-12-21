@@ -1,0 +1,546 @@
+<div class="card">
+        <h3>10.1 Projeto 1: Scanner de Portas Avancado</h3>
+        <pre data-lang="python"><code class="language-python">#!/usr/bin/env python3
+"""
+Scanner de Portas Avancado
+Uso: python scanner.py &lt;IP&gt; [porta_inicial] [porta_final]
+"""
+
+import socket
+import sys
+import threading
+from datetime import datetime
+
+class PortScanner:
+    def __init__(self, alvo, inicio=1, fim=1024, threads=100):
+        self.alvo = alvo
+        self.inicio = inicio
+        self.fim = fim
+        self.threads = threads
+        self.abertas = []
+        self.lock = threading.Lock()
+
+        # Mapeamento de portas conhecidas
+        self.servicos = {
+            21: "FTP", 22: "SSH", 23: "Telnet", 25: "SMTP",
+            53: "DNS", 80: "HTTP", 110: "POP3", 143: "IMAP",
+            443: "HTTPS", 3306: "MySQL", 3389: "RDP",
+            5432: "PostgreSQL", 8080: "HTTP-Proxy", 8443: "HTTPS-Alt"
+        }
+
+    def scan_porta(self, porta):
+        try:
+            s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+            s.settimeout(0.5)
+            resultado = s.connect_ex((self.alvo, porta))
+            s.close()
+
+            if resultado == 0:
+                servico = self.servicos.get(porta, "Desconhecido")
+                with self.lock:
+                    self.abertas.append((porta, servico))
+                    print(f"  [+] Porta {porta}/tcp ABERTA -&gt; {servico}")
+        except Exception:
+            pass
+
+    def executar(self):
+        print(f"\n{'='*50}")
+        print(f"Scanner de Portas")
+        print(f"Alvo: {self.alvo}")
+        print(f"Portas: {self.inicio}-{self.fim}")
+        print(f"Inicio: {datetime.now().strftime('%H:%M:%S')}")
+        print(f"{'='*50}\n")
+
+        threads_list = []
+        for porta in range(self.inicio, self.fim + 1):
+            while threading.active_count() &gt; self.threads + 10:
+                pass
+
+            t = threading.Thread(target=self.scan_porta, args=(porta,))
+            t.start()
+            threads_list.append(t)
+
+        for t in threads_list:
+            t.join()
+
+        print(f"\n{'='*50}")
+        print(f"Scan concluido!")
+        print(f"Portas abertas encontradas: {len(self.abertas)}")
+        print(f"Fim: {datetime.now().strftime('%H:%M:%S')}")
+        print(f"{'='*50}")
+
+        return self.abertas
+
+if __name__ == "__main__":
+    if len(sys.argv) &lt; 2:
+        print("Uso: python scanner.py &lt;IP&gt; [inicio] [fim]")
+        sys.exit(1)
+
+    alvo = sys.argv[1]
+    inicio = int(sys.argv[2]) if len(sys.argv) &gt; 2 else 1
+    fim = int(sys.argv[3]) if len(sys.argv) &gt; 3 else 1024
+
+    scanner = PortScanner(alvo, inicio, fim)
+    scanner.executar()</code></pre>
+      </div>
+
+<div class="card">
+        <h3>10.2 Projeto 2: Gerenciador de Senhas (CLI)</h3>
+        <pre data-lang="python"><code class="language-python">#!/usr/bin/env python3
+"""
+Password Manager Seguro
+Armazena senhas criptografadas com AES
+"""
+
+import json
+import os
+import getpass
+import hashlib
+from cryptography.fernet import Fernet
+from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
+import base64
+
+class PasswordManager:
+    def __init__(self, arquivo="senhas_vault.json"):
+        self.arquivo = arquivo
+        self.dados = {}
+        self.fernet = None
+
+    def _derivar_chave(self, senha_mestre, salt=None):
+        if salt is None:
+            salt = os.urandom(16)
+
+        kdf = PBKDF2HMAC(
+            algorithm=hashes.SHA256(),
+            length=32,
+            salt=salt,
+            iterations=480000,
+        )
+        chave = base64.urlsafe_b64encode(kdf.derive(senha_mestre.encode()))
+        return chave, salt
+
+    def criar_vault(self, senha_mestre):
+        chave, salt = self._derivar_chave(senha_mestre)
+        self.fernet = Fernet(chave)
+
+        with open(".vault_salt", "wb") as f:
+            f.write(salt)
+
+        self._salvar()
+        print("Vault criado com sucesso!")
+
+    def abrir_vault(self, senha_mestre):
+        if not os.path.exists(".vault_salt"):
+            print("Vault nao encontrado. Crie um novo.")
+            return False
+
+        with open(".vault_salt", "rb") as f:
+            salt = f.read()
+
+        chave, _ = self._derivar_chave(senha_mestre, salt)
+        self.fernet = Fernet(chave)
+
+        try:
+            self._carregar()
+            print("Vault aberto!")
+            return True
+        except Exception:
+            print("Senha mestre incorreta!")
+            return False
+
+    def adicionar(self, servico, usuario, senha):
+        senha_cifrada = self.fernet.encrypt(senha.encode()).decode()
+        self.dados[servico] = {"usuario": usuario, "senha": senha_cifrada}
+        self._salvar()
+        print(f"Senha de '{servico}' salva.")
+
+    def recuperar(self, servico):
+        if servico not in self.dados:
+            print(f"Servico '{servico}' nao encontrado.")
+            return
+
+        entrada = self.dados[servico]
+        senha = self.fernet.decrypt(entrada["senha"].encode()).decode()
+        print(f"\n{servico}")
+        print(f"   Usuario: {entrada['usuario']}")
+        print(f"   Senha: {senha}")
+
+    def listar(self):
+        if not self.dados:
+            print("Vault vazio.")
+            return
+        print("\nServicos armazenados:")
+        for servico in self.dados:
+            print(f"   - {servico}")
+
+    def _salvar(self):
+        with open(self.arquivo, "w") as f:
+            json.dump(self.dados, f, indent=2)
+
+    def _carregar(self):
+        if os.path.exists(self.arquivo):
+            with open(self.arquivo, "r") as f:
+                conteudo = f.read()
+                if conteudo:
+                    self.dados = json.loads(conteudo)
+
+def main():
+    pm = PasswordManager()
+
+    print("="*40)
+    print("PASSWORD MANAGER SEGURO")
+    print("="*40)
+
+    if not os.path.exists(".vault_salt"):
+        print("\nCriando novo vault...")
+        senha = getpass.getpass("Crie uma senha mestre forte: ")
+        pm.criar_vault(senha)
+    else:
+        senha = getpass.getpass("Digite a senha mestre: ")
+        if not pm.abrir_vault(senha):
+            return
+
+    while True:
+        print("\n[1] Adicionar senha")
+        print("[2] Recuperar senha")
+        print("[3] Listar servicos")
+        print("[4] Sair")
+        opcao = input("\nEscolha: ")
+
+        if opcao == "1":
+            servico = input("Servico: ")
+            usuario = input("Usuario: ")
+            senha = getpass.getpass("Senha: ")
+            pm.adicionar(servico, usuario, senha)
+        elif opcao == "2":
+            servico = input("Servico: ")
+            pm.recuperar(servico)
+        elif opcao == "3":
+            pm.listar()
+        elif opcao == "4":
+            print("Ate logo!")
+            break
+
+if __name__ == "__main__":
+    main()</code></pre>
+      </div>
+
+<div class="card">
+        <h3>10.3 Projeto 3: Sistema de Login com Hash e JWT</h3>
+        <pre data-lang="python"><code class="language-python">#!/usr/bin/env python3
+"""
+Sistema de Login Seguro
+- Senhas com PBKDF2
+- Tokens JWT simples (educacional)
+"""
+
+import hashlib
+import hmac
+import base64
+import json
+import time
+import os
+from getpass import getpass
+
+USUARIOS_DB = "usuarios_db.json"
+SECRET_KEY = os.urandom(32)  # Em producao, use variavel de ambiente
+
+class SistemaLogin:
+    def __init__(self):
+        self.usuarios = self._carregar_db()
+
+    def _carregar_db(self):
+        if os.path.exists(USUARIOS_DB):
+            with open(USUARIOS_DB, "r") as f:
+                return json.load(f)
+        return {}
+
+    def _salvar_db(self):
+        with open(USUARIOS_DB, "w") as f:
+            json.dump(self.usuarios, f, indent=2)
+
+    def _hash_senha(self, senha, salt=None):
+        if salt is None:
+            salt = os.urandom(16)
+        hash_bytes = hashlib.pbkdf2_hmac('sha256', senha.encode(), salt, 100000)
+        return base64.b64encode(salt + hash_bytes).decode()
+
+    def _verificar_senha(self, senha, hash_armazenado):
+        dados = base64.b64decode(hash_armazenado.encode())
+        salt = dados[:16]
+        hash_novo = self._hash_senha(senha, salt)
+        return hmac.compare_digest(hash_armazenado, hash_novo)
+
+    def registrar(self, usuario, senha):
+        if usuario in self.usuarios:
+            print("Usuario ja existe!")
+            return False
+
+        if len(senha) &lt; 8:
+            print("Senha deve ter no minimo 8 caracteres!")
+            return False
+
+        hash_senha = self._hash_senha(senha)
+        self.usuarios[usuario] = {
+            "hash": hash_senha,
+            "criado_em": time.strftime("%Y-%m-%d %H:%M:%S")
+        }
+        self._salvar_db()
+        print(f"Usuario '{usuario}' registrado!")
+        return True
+
+    def login(self, usuario, senha):
+        if usuario not in self.usuarios:
+            print("Usuario nao encontrado!")
+            return None
+
+        if not self._verificar_senha(senha, self.usuarios[usuario]["hash"]):
+            print("Senha incorreta!")
+            return None
+
+        token = self._gerar_jwt(usuario)
+        print(f"Login bem-sucedido! Token gerado.")
+        return token
+
+    def _gerar_jwt(self, usuario):
+        header = base64.urlsafe_b64encode(json.dumps({"alg": "HS256", "typ": "JWT"}).encode()).decode().rstrip("=")
+        payload = base64.urlsafe_b64encode(json.dumps({
+            "sub": usuario,
+            "iat": int(time.time()),
+            "exp": int(time.time()) + 3600
+        }).encode()).decode().rstrip("=")
+
+        assinatura = hmac.new(SECRET_KEY, f"{header}.{payload}".encode(), hashlib.sha256).digest()
+        assinatura_b64 = base64.urlsafe_b64encode(assinatura).decode().rstrip("=")
+
+        return f"{header}.{payload}.{assinatura_b64}"
+
+    def verificar_token(self, token):
+        try:
+            partes = token.split(".")
+            if len(partes) != 3:
+                return False
+
+            payload_json = base64.urlsafe_b64decode(partes[1] + "==").decode()
+            payload = json.loads(payload_json)
+
+            if payload.get("exp", 0) &lt; time.time():
+                print("Token expirado!")
+                return False
+
+            assinatura_esperada = hmac.new(SECRET_KEY, f"{partes[0]}.{partes[1]}".encode(), hashlib.sha256).digest()
+            assinatura_recebida = base64.urlsafe_b64decode(partes[2] + "==")
+
+            if hmac.compare_digest(assinatura_esperada, assinatura_recebida):
+                print(f"Token valido! Usuario: {payload['sub']}")
+                return True
+            return False
+        except Exception as e:
+            print(f"Token invalido: {e}")
+            return False
+
+def main():
+    sistema = SistemaLogin()
+
+    print("="*40)
+    print("SISTEMA DE LOGIN SEGURO")
+    print("="*40)
+
+    while True:
+        print("\n[1] Registrar")
+        print("[2] Login")
+        print("[3] Verificar Token")
+        print("[4] Sair")
+        opcao = input("\nEscolha: ")
+
+        if opcao == "1":
+            usuario = input("Usuario: ")
+            senha = getpass("Senha: ")
+            sistema.registrar(usuario, senha)
+        elif opcao == "2":
+            usuario = input("Usuario: ")
+            senha = getpass("Senha: ")
+            token = sistema.login(usuario, senha)
+            if token:
+                print(f"\nSeu token: {token[:50]}...")
+        elif opcao == "3":
+            token = input("Cole o token: ")
+            sistema.verificar_token(token)
+        elif opcao == "4":
+            print("Ate logo!")
+            break
+
+if __name__ == "__main__":
+    main()</code></pre>
+      </div>
+
+<div class="card">
+        <h3>10.4 Projeto 4: Firewall Simples (Python + iptables)</h3>
+        <pre data-lang="python"><code class="language-python">#!/usr/bin/env python3
+"""
+Firewall Simples
+Bloqueia IPs suspeitos baseado em tentativas de conexao
+REQUER ROOT para executar comandos iptables
+"""
+
+import os
+import re
+import time
+import subprocess
+from collections import defaultdict
+from datetime import datetime
+
+class FirewallSimples:
+    def __init__(self):
+        self.tentativas = defaultdict(int)
+        self.bloqueados = set()
+        self.limite = 5
+        self.janela = 60
+        self.log_file = "/var/log/auth.log"
+
+    def analisar_logs(self):
+        try:
+            with open(self.log_file, "r") as f:
+                linhas = f.readlines()
+
+            for linha in linhas[-1000:]:
+                match = re.search(r"Failed password.*from\s+(\d+\.\d+\.\d+\.\d+)", linha)
+                if match:
+                    ip = match.group(1)
+                    self.tentativas[ip] += 1
+
+            return self.tentativas
+        except FileNotFoundError:
+            print(f"Arquivo {self.log_file} nao encontrado.")
+            return {}
+
+    def bloquear_ip(self, ip):
+        if ip in self.bloqueados:
+            return
+
+        try:
+            subprocess.run(
+                ["iptables", "-A", "INPUT", "-s", ip, "-j", "DROP"],
+                check=True, capture_output=True
+            )
+            self.bloqueados.add(ip)
+            print(f"IP {ip} bloqueado! ({self.tentativas[ip]} tentativas)")
+        except subprocess.CalledProcessError as e:
+            print(f"Erro ao bloquear {ip}: {e}")
+
+    def monitorar(self):
+        print(f"Firewall ativo - Limite: {self.limite} tentativas")
+        print("Pressione Ctrl+C para parar\n")
+
+        try:
+            while True:
+                self.tentativas.clear()
+                self.analisar_logs()
+
+                for ip, count in self.tentativas.items():
+                    if count &gt;= self.limite and ip not in self.bloqueados:
+                        self.bloquear_ip(ip)
+
+                time.sleep(self.janela)
+        except KeyboardInterrupt:
+            print("\nFirewall desativado.")
+
+    def listar_regras(self):
+        result = subprocess.run(["iptables", "-L", "INPUT", "-n", "--line-numbers"],
+                            capture_output=True, text=True)
+        print(result.stdout)
+
+    def limpar_regras(self):
+        subprocess.run(["iptables", "-F", "INPUT"], check=True)
+        self.bloqueados.clear()
+        print("Regras limpas!")
+
+if __name__ == "__main__":
+    import sys
+    fw = FirewallSimples()
+
+    if len(sys.argv) &gt; 1:
+        if sys.argv[1] == "monitor":
+            fw.monitorar()
+        elif sys.argv[1] == "list":
+            fw.listar_regras()
+        elif sys.argv[1] == "clear":
+            fw.limpar_regras()
+    else:
+        print("Uso: sudo python firewall.py [monitor|list|clear]")</code></pre>
+      </div>
+
+<div class="card">
+        <h3>10.5 Projeto 5: Packet Sniffer Simples</h3>
+        <pre data-lang="python"><code class="language-python">#!/usr/bin/env python3
+"""
+Packet Sniffer Educacional
+Captura pacotes TCP e exibe informacoes basicas
+REQUER ROOT (raw sockets)
+"""
+
+import socket
+import struct
+import textwrap
+
+class PacketSniffer:
+    def __init__(self):
+        self.sock = socket.socket(socket.AF_PACKET, socket.SOCK_RAW, socket.ntohs(3))
+
+    def formatar_multi_linhas(self, prefixo, string, tamanho=80):
+        tamanho -= len(prefixo)
+        if isinstance(string, bytes):
+            string = ''.join(r'\x{:02x}'.format(byte) for byte in string)
+            if tamanho % 2:
+                tamanho -= 1
+        return '\n'.join([prefixo + line for line in textwrap.wrap(string, tamanho)])
+
+    def analisar_ethernet(self, dados):
+        destino, origem, protocolo = struct.unpack('! 6s 6s H', dados[:14])
+        return self.bytes_para_mac(destino), self.bytes_para_mac(origem), socket.htons(protocolo), dados[14:]
+
+    def bytes_para_mac(self, bytes_mac):
+        return ':'.join(f'{b:02x}' for b in bytes_mac).upper()
+
+    def analisar_ipv4(self, dados):
+        versao_header = dados[0]
+        versao = versao_header &gt;&gt; 4
+        header_len = (versao_header &amp; 15) * 4
+        ttl, protocolo, origem, destino = struct.unpack('! 8x B B 2x 4s 4s', dados[:20])
+        return versao, header_len, ttl, protocolo, self.ipv4_para_str(origem), self.ipv4_para_str(destino), dados[header_len:]
+
+    def ipv4_para_str(self, addr):
+        return '.'.join(map(str, addr))
+
+    def analisar_tcp(self, dados):
+        origem_porta, destino_porta, sequencia, acknowledge, offset_flags = struct.unpack('! H H L L H', dados[:14])
+        offset = (offset_flags &gt;&gt; 12) * 4
+        flag_urg = (offset_flags &amp; 32) &gt;&gt; 5
+        flag_ack = (offset_flags &amp; 16) &gt;&gt; 4
+        flag_psh = (offset_flags &amp; 8) &gt;&gt; 3
+        flag_rst = (offset_flags &amp; 4) &gt;&gt; 2
+        flag_syn = (offset_flags &amp; 2) &gt;&gt; 1
+        flag_fin = offset_flags &amp; 1
+        return origem_porta, destino_porta, sequencia, acknowledge, flag_urg, flag_ack, flag_psh, flag_rst, flag_syn, flag_fin, dados[offset:]
+
+    def capturar(self):
+        print("Sniffer iniciado. Pressione Ctrl+C para parar.\n")
+        try:
+            while True:
+                dados_brutos, addr = self.sock.recvfrom(65535)
+                mac_dest, mac_orig, eth_proto, dados = self.analisar_ethernet(dados_brutos)
+
+                if eth_proto == 8:  # IPv4
+                    versao, header_len, ttl, protocolo, origem, destino, dados = self.analisar_ipv4(dados)
+
+                    if protocolo == 6:  # TCP
+                        porta_orig, porta_dest, seq, ack, urg, ack_flag, psh, rst, syn, fin, dados = self.analisar_tcp(dados)
+                        print(f"[TCP] {origem}:{porta_orig} -&gt; {destino}:{porta_dest} | SYN={syn} ACK={ack_flag} FIN={fin}")
+        except KeyboardInterrupt:
+            print("\nSniffer encerrado.")
+
+if __name__ == "__main__":
+    sniffer = PacketSniffer()
+    sniffer.capturar()</code></pre>
+      </div>

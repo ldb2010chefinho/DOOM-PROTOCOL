@@ -1,0 +1,56 @@
+import { useEffect } from 'react';
+import { Navigate, useLocation, useParams } from 'react-router-dom';
+import { MODULOS } from '../data/modulos';
+import { obterConteudo } from '../lib/conteudo';
+import { useProgresso } from '../hooks/useProgresso';
+import ConteudoHtml from '../components/ConteudoHtml';
+import Quiz from '../components/Quiz';
+import Pager from '../components/Pager';
+
+export default function ModuloPage() {
+  const { num } = useParams();
+  const location = useLocation();
+  const { progresso, alternarModulo } = useProgresso();
+  const modulo = MODULOS.find((m) => m.num === num);
+
+  useEffect(() => {
+    if (!modulo) return;
+    document.title = `${modulo.tituloCompleto} | DOOM PROTOCOL`;
+    return () => { document.title = 'DOOM PROTOCOL | Instituto de Cibersegurança de Latvéria'; };
+  }, [modulo]);
+
+  if (!modulo) return <Navigate to="/" replace />;
+
+  const feito = !!progresso[modulo.num];
+  const card = (location.state as { card?: number } | null)?.card;
+
+  return (
+    <>
+      <section className="section" id={`mod${modulo.num}`}>
+        <div className="section-header">
+          <h2>{modulo.tituloCompleto}</h2>
+          <span className={`section-tag ${modulo.classe}`.trim()}>{modulo.nivel}</span>
+          <span className="est-time">{modulo.tempo}</span>
+          <div className="section-progress">
+            <button
+              className={'mark-complete-btn' + (feito ? ' done' : '')}
+              onClick={() => alternarModulo(modulo.num)}
+            >
+              {feito ? 'Concluído ✓' : 'Marcar concluído'}
+            </button>
+          </div>
+        </div>
+
+        {/* key: ao trocar de módulo o conteúdo é remontado do zero */}
+        <ConteudoHtml
+          key={modulo.num}
+          html={obterConteudo('mod' + modulo.num)}
+          destacarCard={card}
+          chaveNavegacao={location.key}
+        />
+        <Quiz key={'quiz' + modulo.num} mod={modulo.num} />
+      </section>
+      <Pager num={modulo.num} />
+    </>
+  );
+}

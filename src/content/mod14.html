@@ -1,0 +1,50 @@
+<div class="card">
+        <h3>14.1 Funções do Blue Team</h3>
+        <ul class="content-list">
+          <li>Monitoramento contínuo de redes, endpoints e logs</li>
+          <li>Detecção de intrusões (IDS/IPS)</li>
+          <li>Resposta a incidentes (contenção, erradicação, recuperação)</li>
+          <li>Análise forense digital</li>
+          <li>Threat Intelligence (inteligência contra ameaças)</li>
+          <li>Hardening e remediação de vulnerabilidades</li>
+        </ul>
+      </div>
+
+<div class="card">
+        <h3>14.2 SIEM — Security Information and Event Management</h3>
+        <p>Ferramentas populares: Splunk, Elastic Stack (ELK), QRadar, Sentinel, Wazuh</p>
+        <p><strong>Logs essenciais para correlacionar:</strong></p>
+        <pre data-lang="plain"><code>- Firewall (conexões bloqueadas/permitidas)
+- IDS/IPS (alertas de assinaturas)
+- Windows Event Log (Event IDs: 4625=falha login, 4688=novo processo)
+- Sysmon (Event ID 1=process creation, 3=network connection, 10=process access)
+- Proxy/Web (URLs acessadas, downloads)
+- DNS (resoluções de nomes suspeitas)
+- DHCP (atribuições de IP)</code></pre>
+      </div>
+
+<div class="card">
+        <h3>14.3 Detecção com Sigma Rules (exemplo)</h3>
+        <pre data-lang="yaml"><code class="language-yaml">title: PowerShell Download Cradle Detected
+logsource:
+    product: windows
+    service: powershell
+detection:
+    selection:
+        EventID: 4104
+        ScriptBlockText|contains:
+            - 'IEX(New-Object Net.WebClient).downloadString'
+            - 'Invoke-Expression'
+    condition: selection
+level: high</code></pre>
+      </div>
+
+<div class="card">
+        <h3>14.4 MITRE ATT&amp;CK Framework</h3>
+        <p>Framework de táticas e técnicas usadas por adversários:</p>
+        <ul class="content-list">
+          <li><strong>Táticas:</strong> Initial Access, Execution, Persistence, Privilege Escalation, etc.</li>
+          <li><strong>Técnicas:</strong> T1566 (Phishing), T1059 (Command and Scripting Interpreter), etc.</li>
+        </ul>
+        <div class="alert">Uso: Mapear detecções, identificar gaps de cobertura e priorizar defesas.</div>
+      </div>

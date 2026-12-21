@@ -1,6 +1,14 @@
 // Perguntas dos quizzes: chave = número do módulo.
-// Para adicionar perguntas, inclua novos objetos { q, options, correct, explain }.
-const quizData = {
+// Para adicionar perguntas, inclua novos objetos no array do módulo.
+
+export interface Pergunta {
+  q: string;          // enunciado
+  options: string[];  // alternativas
+  correct: number;    // índice da alternativa correta
+  explain: string;    // explicação mostrada após corrigir
+}
+
+export const quizData: Record<string, Pergunta[]> = {
   "01": [
     { q: "Quais são os 3 pilares da tríade CIA?", options: ["Confidencialidade, Integridade e Disponibilidade", "Confidencialidade, Identidade e Disponibilidade", "Criptografia, Integridade e Auditoria", "Confiança, Integridade e Disponibilidade"], correct: 0, explain: "CIA = Confidencialidade, Integridade e Disponibilidade — os três pilares da segurança da informação." },
     { q: "Qual tipo de hacker atua sem autorização, mas reporta as falhas encontradas depois?", options: ["White Hat", "Black Hat", "Grey Hat", "Script Kiddie"], correct: 2, explain: "Grey Hat age numa zona cinzenta: sem autorização formal, mas com intenção de reportar, não explorar maliciosamente." }

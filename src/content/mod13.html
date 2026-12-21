@@ -1,0 +1,88 @@
+<div class="card">
+        <h3>13.1 Modelos de Serviço Cloud</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Modelo</th><th>Exemplos</th><th>Responsabilidade do Cliente</th></tr></thead>
+            <tbody>
+              <tr><td>IaaS</td><td>AWS EC2, Azure VMs, GCP Compute</td><td>SO, apps, dados, configurações de rede</td></tr>
+              <tr><td>PaaS</td><td>AWS Elastic Beanstalk, Heroku, Cloud Run</td><td>Aplicação e dados</td></tr>
+              <tr><td>SaaS</td><td>Office 365, Google Workspace, Salesforce</td><td>Dados e acesso dos usuários</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="alert gold">Modelo de Responsabilidade Compartilhada: A cloud protege a infraestrutura; VOCÊ protege seus dados, identidades e configurações.</div>
+      </div>
+
+<div class="card">
+        <h3>13.2 Segurança em AWS (exemplos aplicáveis a Azure/GCP)</h3>
+        <pre data-lang="bash"><code class="language-bash"># AWS CLI — Auditoria de segurança básica
+
+# Listar buckets S3 públicos
+aws s3api list-buckets
+aws s3api get-public-access-block --bucket nome-do-bucket
+
+# Revisar grupos de segurança (firewalls) com porta 22 aberta para 0.0.0.0/0
+aws ec2 describe-security-groups --filters Name=ip-permission.from-port,Values=22
+
+# Listar usuários IAM sem MFA
+aws iam list-users
+aws iam list-mfa-devices --user-name usuario
+
+# Revisar políticas IAM com permissões administrativas
+aws iam list-attached-user-policies --user-name usuario
+
+# CloudTrail — logs de API
+aws cloudtrail describe-trails
+aws cloudtrail lookup-events --lookup-attributes AttributeKey=EventName,AttributeValue=PutBucketPolicy</code></pre>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Comando</th><th>O que faz</th></tr></thead>
+            <tbody>
+              <tr><td><code>aws s3api list-buckets</code></td><td>Lista todos os buckets S3 da conta — o primeiro passo para depois checar quais estão configurados como públicos por engano</td></tr>
+              <tr><td><code>aws s3api get-public-access-block --bucket &lt;nome&gt;</code></td><td>Mostra as configurações de bloqueio de acesso público daquele bucket específico; se vier vazio/erro, o bucket pode não ter proteção nenhuma configurada</td></tr>
+              <tr><td><code>aws ec2 describe-security-groups --filters ...</code></td><td>Filtra os Security Groups (firewalls da AWS) que liberam a porta especificada — combinado com um filtro de origem <code>0.0.0.0/0</code> identifica portas administrativas abertas para a internet inteira</td></tr>
+              <tr><td><code>aws iam list-users</code></td><td>Lista todos os usuários IAM (contas de acesso) cadastrados na conta</td></tr>
+              <tr><td><code>aws iam list-mfa-devices --user-name &lt;user&gt;</code></td><td>Mostra se o usuário tem um dispositivo MFA (autenticação em dois fatores) registrado — resposta vazia = usuário sem MFA, um risco de segurança</td></tr>
+              <tr><td><code>aws iam list-attached-user-policies --user-name &lt;user&gt;</code></td><td>Lista as políticas de permissão anexadas ao usuário, para auditar se ele tem privilégios administrativos além do necessário (violação do princípio do menor privilégio)</td></tr>
+              <tr><td><code>aws cloudtrail describe-trails</code></td><td>Lista as "trilhas" de auditoria configuradas — o CloudTrail registra cada chamada de API feita na conta</td></tr>
+              <tr><td><code>aws cloudtrail lookup-events --lookup-attributes ...</code></td><td>Busca eventos específicos no histórico do CloudTrail; o exemplo procura toda vez que a política de um bucket S3 foi alterada, útil para investigar uma mudança suspeita de permissões</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+<div class="card">
+        <h3>13.3 Container Security (Docker &amp; Kubernetes)</h3>
+        <pre data-lang="dockerfile"><code class="language-dockerfile"># Dockerfile SEGURO — boas práticas
+FROM python:3.11-slim  # Use imagens oficiais e mínimas
+
+# Não rode como root
+RUN groupadd -r appgroup &amp;&amp; useradd -r -g appgroup appuser
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+USER appuser
+
+EXPOSE 8080
+CMD ["python", "app.py"]</code></pre>
+        <pre data-lang="yaml"><code class="language-yaml"># Kubernetes — Security Context
+apiVersion: v1
+kind: Pod
+metadata:
+  name: app-segura
+spec:
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 1000
+    fsGroup: 2000
+  containers:
+  - name: app
+    image: minha-app:1.0
+    securityContext:
+      allowPrivilegeEscalation: false
+      readOnlyRootFilesystem: true
+      capabilities:
+        drop:
+          - ALL</code></pre>
+      </div>

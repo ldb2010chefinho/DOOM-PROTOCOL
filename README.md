@@ -149,10 +149,12 @@ Incluem:
 
 | Tecnologia | Utilização |
 |-|-|
-| HTML5 | Estrutura da aplicação |
-| CSS3 | Interface e animações |
-| JavaScript | Interatividade |
-| Highlight.js | Destaque de códigos |
+| React 19 | Interface em componentes |
+| TypeScript | Tipos para dados e componentes |
+| Vite | Servidor de desenvolvimento e build |
+| React Router (HashRouter) | Páginas por módulo (`/#/modulo/03`) |
+| Highlight.js | Destaque de códigos (só as linguagens usadas) |
+| HTML5 + CSS3 | Estrutura e tema visual |
 
 ---
 
@@ -271,32 +273,45 @@ Planejamento para futuras versões:
 ```text
 DOOM-PROTOCOL
 │
-├── index.html              # hub: hero, índice e módulos ainda não separados
+├── index.html                  # entrada do Vite (só um <div id="root">)
+├── package.json  vite.config.ts  tsconfig.json
 │
-├── modulos/
-│   └── modulo-01.html      # módulo 01 como página própria (piloto)
+├── .github/workflows/deploy.yml  # build + publicação no GitHub Pages
 │
-├── css/
-│   ├── style.css           # estrutura visual e animações
-│   └── doom-theme.css      # camada do Doctor Doom (máscara, ouro, aço)
-│
-├── js/
-│   ├── modulos-data.js     # lista dos 17 módulos (fonte única)
-│   ├── layout.js           # monta header, menu, busca e rodapé em toda página
-│   ├── quiz-data.js        # perguntas dos quizzes
-│   └── app.js              # navegação, progresso, busca, quiz
-│
-└── README.md
+└── src/
+    ├── main.tsx  App.tsx       # ponto de entrada e rotas
+    ├── data/
+    │   ├── modulos.ts          # lista dos 17 módulos (fonte única)
+    │   └── quiz.ts             # perguntas dos quizzes (tipadas)
+    ├── content/                # conteúdo de cada módulo (modNN.html) + resumo.html
+    ├── components/             # Layout, Header, Sidebar, Busca, Quiz, ConteudoHtml...
+    ├── pages/                  # Home e ModuloPage
+    ├── hooks/useProgresso.tsx  # progresso, quiz e título (salvos no localStorage)
+    ├── lib/                    # ranks, busca, highlight, animações
+    ├── assets/mascara.html     # a máscara do Doom (SVG)
+    └── styles/                 # style.css + doom-theme.css
 ```
 
-> **Ordem dos `<script>`:** `modulos-data.js` → `layout.js` → `quiz-data.js` → `app.js`.
->
-> **Rodando localmente:** a busca entre páginas usa `fetch`, que não funciona
-> abrindo o arquivo direto (`file://`). Use um servidor local:
-> `python3 -m http.server` e abra `http://localhost:8000`.
->
-> **Novo módulo em página própria:** copie `modulos/modulo-01.html`, ajuste
-> `data-modulo`, e preencha o campo `pagina` do módulo em `js/modulos-data.js`.
+## ▶️ Como rodar
+
+```bash
+npm install
+npm run dev        # desenvolvimento em http://localhost:5173/DOOM-PROTOCOL/
+npm run build      # confere os tipos e gera a pasta dist/
+npm run preview    # serve o build para testar
+```
+
+## 🚀 Publicação (GitHub Pages)
+
+O site é compilado pelo workflow `.github/workflows/deploy.yml` a cada push na `main`.
+**Uma vez só**, no GitHub: *Settings → Pages → Build and deployment → Source: **GitHub Actions***.
+
+## ➕ Como adicionar conteúdo
+
+- **Texto de um módulo:** edite `src/content/modNN.html` (HTML dos cards).
+- **Perguntas do quiz:** adicione objetos em `src/data/quiz.ts`.
+- **Novo módulo:** acrescente uma entrada em `src/data/modulos.ts`, o arquivo `src/content/modNN.html` e as perguntas.
+- **Nova linguagem de código:** registre em `src/lib/highlight.ts`.
 
 ---
 

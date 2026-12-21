@@ -1,0 +1,78 @@
+<div class="card">
+        <h3>11.1 Comandos SQL Essenciais</h3>
+        <pre data-lang="sql"><code class="language-sql">-- CRIAR BANCO E TABELA
+CREATE DATABASE seguranca_db;
+USE seguranca_db;
+
+CREATE TABLE usuarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    senha_hash VARCHAR(255) NOT NULL,
+    perfil ENUM('admin', 'analista', 'user') DEFAULT 'user',
+    criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- INSERIR DADOS
+INSERT INTO usuarios (nome, email, senha_hash, perfil)
+VALUES ('Ana Silva', 'ana@empresa.com', 'hash_aqui', 'admin');
+
+-- CONSULTAR
+SELECT * FROM usuarios WHERE perfil = 'admin';
+SELECT nome, email FROM usuarios ORDER BY criado_em DESC LIMIT 10;
+
+-- ATUALIZAR
+UPDATE usuarios SET perfil = 'analista' WHERE id = 2;
+
+-- DELETAR
+DELETE FROM usuarios WHERE id = 5;
+
+-- JOINS
+SELECT u.nome, l.ip_acesso, l.data_hora
+FROM usuarios u
+INNER JOIN logs_acesso l ON u.id = l.usuario_id
+WHERE l.data_hora &gt;= DATE_SUB(NOW(), INTERVAL 7 DAY);
+
+-- INDICES (performance e seguranca)
+CREATE INDEX idx_email ON usuarios(email);
+CREATE INDEX idx_data ON logs_acesso(data_hora);
+
+-- VIEWS (abstracao de dados sensiveis)
+CREATE VIEW usuarios_publicos AS
+SELECT id, nome, perfil, criado_em FROM usuarios;  -- sem email e senha!</code></pre>
+        <p><strong>Backup e restore:</strong></p>
+        <pre data-lang="bash"><code class="language-bash"># MySQL:
+mysqldump -u root -p seguranca_db &gt; backup.sql
+mysql -u root -p seguranca_db &lt; backup.sql
+
+# PostgreSQL:
+pg_dump -U postgres seguranca_db &gt; backup.sql
+psql -U postgres seguranca_db &lt; backup.sql</code></pre>
+      </div>
+
+<div class="card">
+        <h3>11.2 SQL Injection Avancado &amp; Defesa</h3>
+        <p><strong>Tecnicas de Injecao (para entender a defesa):</strong></p>
+        <ul class="content-list">
+          <li><strong>Union-based:</strong> <code>UNION SELECT username, password FROM admins--</code></li>
+          <li><strong>Error-based:</strong> forcar erros para extrair informacoes do schema</li>
+          <li><strong>Blind Boolean:</strong> <code>AND 1=1</code> vs <code>AND 1=2</code> para inferir dados</li>
+          <li><strong>Time-based:</strong> <code>AND SLEEP(5)</code> para confirmar injecao quando nao ha output visivel</li>
+        </ul>
+        <p><strong>Defesa em Profundidade:</strong></p>
+        <pre data-lang="python"><code class="language-python"># 1. Prepared Statements (PRIMARIA)
+cursor.execute("SELECT * FROM users WHERE id = %s", (user_id,))
+
+# 2. ORM seguro (SQLAlchemy, Django ORM)
+User.objects.filter(username=input_user).first()
+
+# 3. Whitelist de caracteres permitidos
+import re
+if not re.match(r'^[a-zA-Z0-9_]+$', user_input):
+    raise ValueError("Input invalido")</code></pre>
+        <pre data-lang="sql"><code class="language-sql">-- 4. Principio do menor privilegio no DB
+-- Criar usuario de app apenas com permissoes necessarias
+CREATE USER 'app_user'@'localhost' IDENTIFIED BY 'senha_forte';
+GRANT SELECT, INSERT, UPDATE ON seguranca_db.* TO 'app_user'@'localhost';
+REVOKE DELETE, DROP ON seguranca_db.* FROM 'app_user'@'localhost';</code></pre>
+      </div>
