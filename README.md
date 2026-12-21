@@ -6,7 +6,7 @@
 </p>
 
 <h3 align="center">
-Sistema Avançado de Treinamento em Cibersegurança
+Instituto de Treinamento Latveriano de Cibersegurança
 </h3>
 
 <p align="center">
@@ -30,7 +30,9 @@ https://ldb2010chefinho.github.io/DOOM-PROTOCOL/
 
 # 🏰 Sobre o Projeto
 
-O **DOOM PROTOCOL** é uma plataforma educacional de **Cibersegurança** desenvolvida com uma interface inspirada na estética tecnológica do **Doutor Destino**, transformando o aprendizado em uma experiência imersiva e organizada.
+O **DOOM PROTOCOL** é o **Instituto de Treinamento Latveriano**: uma plataforma educacional de **Cibersegurança** inspirada no reino de **Latvéria** e no **Doutor Destino** (Doctor Doom). O aluno começa como **Súdito** e sobe de título ao concluir os módulos, até **Mestre de Latvéria**.
+
+> Projeto de fã com fins educacionais. Latvéria e Doctor Doom pertencem à Marvel; não há afiliação.
 
 O objetivo do projeto é criar uma trilha completa de estudos, levando o usuário desde os conceitos fundamentais da computação até conhecimentos avançados da área de Segurança da Informação.
 

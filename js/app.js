@@ -186,11 +186,11 @@ function atualizarProgressoGeral() {
 }
 
 const RANKS = [
-  { min: 0,    label: 'RECRUTA' },
-  { min: 0.26, label: 'OPERADOR' },
-  { min: 0.51, label: 'AGENTE ELITE' },
-  { min: 0.76, label: 'COMANDANTE' },
-  { min: 1,    label: 'MESTRE DO PROTOCOLO' }
+  { min: 0,    label: 'SÚDITO' },
+  { min: 0.26, label: 'GUARDA LATVERIANO' },
+  { min: 0.51, label: 'ENGENHEIRO DO REINO' },
+  { min: 0.76, label: 'CONSELHEIRO DO TRONO' },
+  { min: 1,    label: 'MESTRE DE LATVÉRIA' }
 ];
 
 let currentRankLabel = null;
@@ -320,10 +320,10 @@ document.getElementById('resetProgressBtn')?.addEventListener('click', function(
 // SEQUENCIA DE BOOT ANIMADA NO HERO
 // ============================================
 const bootLines = [
-  'Inicializando DOOM_PROTOCOL v1.0 ...',
-  'Verificando credenciais de operador ... <span class="ok">OK</span>',
-  'Carregando 17 modulos de treinamento ... <span class="ok">OK</span>',
-  'Sistema pronto. Acesso concedido.'
+  'Conectando ao Instituto de Treinamento de Latvéria ...',
+  'Verificando credenciais de súdito ... <span class="ok">OK</span>',
+  'Carregando 17 protocolos do reino ... <span class="ok">OK</span>',
+  'Por ordem de Doom: acesso concedido.'
 ];
 
 function runBootSequence() {
