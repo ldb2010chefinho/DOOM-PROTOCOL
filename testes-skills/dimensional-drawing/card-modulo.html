@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card de módulo · Desenho dimensional</title>
+<style>
+/* Layout: one Apple-style dimensional drawing sheet (notes · section · plan · tables · details · layouts · title block), black on white, single light theme by design. */
+:root{--paper:#ececec;--sheet:#ffffff;--ink:#111;--ink2:#444;--ink3:#7a7a7a;--fill:#f3f3f3;--fill2:#e6e6e6;--f:'Arimo','Helvetica Neue',Helvetica,Arial,sans-serif;color-scheme:light}
+body{background:var(--paper);color:var(--ink);font-family:var(--f)}
+.wrap{max-width:1760px;margin:0 auto;padding-block:24px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.scroll{overflow-x:auto;background:var(--sheet);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+svg{display:block;width:100%;min-width:1100px;height:auto}
+.tb{background:var(--sheet);border:1.5px solid var(--ink);display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;margin-bottom:24px}
+.tb>div{border-right:1px solid #d0d0d0;border-bottom:1px solid #d0d0d0;padding:10px 12px;min-width:0}
+.tb .big{grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.tb h1{font-size:clamp(26px,4vw,40px);line-height:1;margin:0;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.lbl{text-transform:uppercase;letter-spacing:.08em;font-size:12px;color:var(--ink3);font-weight:600}
+.tb .v{font-size:13px;margin-top:2px;font-variant-numeric:tabular-nums}
+.tb .notes{grid-column:1/-1;border-right:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 24px;font-size:13px;color:var(--ink2)}
+.tb .notes ol{margin:4px 0 0;padding-left:18px}
+.tb .figs{grid-column:1/-1;border-right:0;border-bottom:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px 18px}
+.tb .figs .v{font-size:17px}
+@media (max-width:640px){.tb{grid-template-columns:1fr 1fr}.tb .big{grid-column:1/-1;grid-row:auto}}
+.sheetwrap{margin-bottom:28px}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink2);padding:10px 2px 0}
+.foot b{font-weight:600;color:var(--ink)}
+/* drawing */
+.u{font-family:var(--f);text-transform:uppercase;letter-spacing:.07em}
+.border{fill:none;stroke:var(--ink);stroke-width:1.2}
+.obj{fill:var(--sheet);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.well{fill:var(--fill);stroke:var(--ink);stroke-width:1}
+.slot{fill:none;stroke:var(--ink2);stroke-width:.8;stroke-dasharray:4 3}
+.hug{fill:var(--fill2);stroke:var(--ink);stroke-width:1}
+.thin{fill:none;stroke:var(--ink);stroke-width:.8}
+.ph{fill:none;stroke:var(--ink3);stroke-width:.8;stroke-dasharray:14 3 3 3}
+.cl{fill:none;stroke:var(--ink3);stroke-width:.7;stroke-dasharray:16 3 2 3}
+.cut{stroke:var(--ink);stroke-width:2}
+.dl{stroke:var(--ink);stroke-width:.7;fill:none}
+.ext{stroke:var(--ink);stroke-width:.55;fill:none}
+.arrow{fill:var(--ink)}
+.hl{stroke:var(--ink2);stroke-width:.7}
+.hs{stroke:var(--ink);stroke-width:.8}
+.env{fill:none;stroke:var(--ink);stroke-width:.8;stroke-dasharray:10 3 2 3}
+.dt{font:400 11px var(--f);fill:var(--ink);paint-order:stroke;stroke:var(--sheet);stroke-width:4px;stroke-linejoin:round}
+.dts{font:400 9.5px var(--f);fill:var(--ink2);letter-spacing:.06em;text-transform:uppercase;paint-order:stroke;stroke:var(--sheet);stroke-width:3px}
+.sl{font:400 9px var(--f);fill:var(--ink2);letter-spacing:.08em;text-transform:uppercase}
+.nt{font:400 11.5px var(--f);fill:var(--ink);letter-spacing:.06em;text-transform:uppercase}
+.nth{font:700 13px var(--f);fill:var(--ink);letter-spacing:.06em}
+.vt{font:400 12px var(--f);fill:var(--ink);letter-spacing:.1em;text-transform:uppercase}
+.vtb{font:400 20px var(--f);fill:var(--ink);letter-spacing:.06em}
+.nb{fill:var(--sheet);stroke:var(--ink);stroke-width:.9}
+.nbt{font:400 9.5px var(--f);fill:var(--ink)}
+.lead{stroke:var(--ink);stroke-width:.7;fill:none}
+.dot{fill:var(--ink)}
+.th{font:400 10.5px var(--f);fill:var(--ink);letter-spacing:.05em;text-transform:uppercase}
+.tc{font:400 10.5px var(--f);fill:var(--ink)}
+.tbk{font:400 7px var(--f);fill:var(--ink2);letter-spacing:.04em;text-transform:uppercase}
+.tbt{font:700 15px var(--f);fill:var(--ink)}
+.tbv{font:400 17px var(--f);fill:var(--ink);letter-spacing:.06em}
+
+/* title block restyled to match the drawing sheet: thin black rules, plain caps lettering */
+.tb{border:1.2px solid var(--ink);border-radius:16px;overflow:hidden}
+.tb>div{border-right:.8px solid var(--ink);border-bottom:.8px solid var(--ink);padding:10px 14px}
+.tb>div:nth-child(4),.tb>div:nth-child(7){border-right:0}
+.tb .lbl{font-size:9.5px;font-weight:400;letter-spacing:.06em;color:var(--ink2)}
+.tb h1{font-weight:400;letter-spacing:.1em;font-size:clamp(28px,4vw,44px);margin-top:4px}
+.tb .v{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink)}
+.tb .big .v{font-size:11px;color:var(--ink2);line-height:1.6}
+.tb .notes{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink);line-height:1.9}
+.tb .notes ol{padding-left:20px}
+.tb .nh{font-weight:700;font-size:13px;letter-spacing:.06em}
+.tb .nh span{font-weight:400;font-size:11.5px;margin-left:6px}
+.tb .figs>div{border-left:.8px solid var(--ink);padding-left:14px}
+.tb .figs>div:first-child{border-left:0;padding-left:0}
+.tb .figs .v{font-size:18px;letter-spacing:.06em;text-transform:none;margin-top:4px}
+.foot{font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.foot b{font-weight:700}
+</style>
+<style>body{margin:0}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="tb">
+    <div class="big">
+      <div><div class="lbl">Componente de UI · desenho dimensional</div><h1>Card de módulo</h1></div>
+      <div class="v" style="color:var(--ink2)">Somente arquitetura: slots, espaçamentos, raios e camadas. Texto e cor ficam fora do desenho.</div>
+    </div>
+    <div><div class="lbl">Desenho nº</div><div class="v">UI-MODCARD-001</div></div>
+    <div><div class="lbl">Rev</div><div class="v">A · 2026-12-21</div></div>
+    <div><div class="lbl">Folhas</div><div class="v">1</div></div>
+    <div><div class="lbl">Unidades</div><div class="v">px CSS @ 1×</div></div>
+    <div><div class="lbl">Escala</div><div class="v">Indicada em cada vista</div></div>
+    <div><div class="lbl">Fonte</div><div class="v">.module-card · medido a 1440 px</div></div>
+    <div class="notes">
+      <div><span class="nh">NOTAS:<span>(SALVO INDICAÇÃO EM CONTRÁRIO)</span></span><ol>
+        <li>Não tire medidas da tela. Leia os números.</li>
+        <li>Todas as cotas em px CSS a 1×. O padding é medido por dentro da borda de 1 px.</li>
+        <li>Slots são marcadores. Texto, ícones e conteúdo não fazem parte do desenho.</li></ol></div>
+      <div><span class="nh" aria-hidden="true">&nbsp;</span><ol start="4">
+        <li>Toda cota é uma variável (S1, R2, H3…). Valores e fórmulas estão nas tabelas; valores derivados aparecem como fórmula.</li>
+        <li>HUG = tamanho do conteúdo · FLEX = ocupa o espaço restante · FILL = largura total do pai.</li>
+        <li>R4 = border-radius 50 %, que resulta em Z1 ÷ 2.</li>
+        <li>Escala de cinza por decisão. Cor está fora de escopo. [TBD] = não definido na origem.</li></ol></div>
+    </div>
+    <div class="figs">
+      <div><div class="lbl">W · card-w</div><div class="v">≥ 210 · FLEX</div></div>
+      <div><div class="lbl">S1 · pad-x</div><div class="v">20</div></div>
+      <div><div class="lbl">S4 · stack-gap</div><div class="v">10</div></div>
+      <div><div class="lbl">S5 · check-inset</div><div class="v">16</div></div>
+      <div><div class="lbl">H4 · card-h</div><div class="v">ΣH + 2·S4 + S2 + S3 + 2·B</div></div>
+      <div><div class="lbl">R1 · r-lg</div><div class="v">12</div></div>
+      <div><div class="lbl">R4 · r-check</div><div class="v">Z1 ÷ 2</div></div>
+    </div>
+  </header>
+  <div class="sheetwrap"><div class="scroll"><svg id="sh1" viewBox="0 0 1700 1060" role="img" aria-label="Folha única: vista em planta com cotas por variável, envelope de sombra do hover, vista explodida, cantos assimétricos, detalhes do botão de conclusão e da etiqueta, tabelas de variáveis"></svg></div>
+  <div class="foot"><span>2026-12-21 &nbsp;|&nbsp; Referência de componente de UI</span><span><b>Card de módulo, arquitetura</b> &nbsp;|&nbsp; 1</span></div></div>
+</div>
+<script>
+(function(){
+const NS='http://www.w3.org/2000/svg';let sv,A,HAT,uid=0;
+function mk(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)if(a[k]!=null)e.setAttribute(k,a[k]);(p||sv).appendChild(e);return e}
+function tx(x,y,s,c,a,p){const t=mk('text',Object.assign({x:x,y:y,class:c||'dt'},a||{}),p);t.textContent=s;return t}
+function begin(id){sv=document.getElementById(id);sv.innerHTML='';const n=uid++;const d=mk('defs',{});const m=mk('marker',{id:'ar'+n,viewBox:'0 0 10 10',refX:10,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse',markerUnits:'userSpaceOnUse'},d);mk('path',{d:'M0,1.7 L10,5 L0,8.3 z',class:'arrow'},m);
+ const pt=mk('pattern',{id:'hat'+n,width:5,height:5,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},d);mk('line',{x1:0,y1:0,x2:0,y2:5,class:'hl'},pt);A='url(#ar'+n+')';HAT='url(#hat'+n+')';rr(20,20,1660,1020,16,'border')}
+
+/* ---- kit ---- */
+function dimH(x1,x2,y,e1,e2,l,o){o=o||{};[[x1,e1],[x2,e2]].forEach(([x,e])=>{if(e==null)return;const s=Math.sign(y-e)||1;mk('line',{x1:x,y1:e+s*3,x2:x,y2:y+s*5,class:'ext'})});
+ if(x2-x1>=28)mk('line',{x1:x1,y1:y,x2:x2,y2:y,class:'dl','marker-start':A,'marker-end':A});else{mk('line',{x1:x1-13,y1:y,x2:x1,y2:y,class:'dl','marker-end':A});mk('line',{x1:x2+13,y1:y,x2:x2,y2:y,class:'dl','marker-end':A});mk('line',{x1:x1,y1:y,x2:x2,y2:y,class:'dl'})}
+ tx((x1+x2)/2+(o.dx||0),(o.below?y+13:y-4)+(o.dy||0),l,o.c||'dt',{'text-anchor':'middle'})}
+function dimV(y1,y2,x,e1,e2,l,o){o=o||{};[[y1,e1],[y2,e2]].forEach(([y,e])=>{if(e==null)return;const s=Math.sign(x-e)||1;mk('line',{x1:e+s*3,y1:y,x2:x+s*5,y2:y,class:'ext'})});
+ if(y2-y1>=28)mk('line',{x1:x,y1:y1,x2:x,y2:y2,class:'dl','marker-start':A,'marker-end':A});else{mk('line',{x1:x,y1:y1-13,x2:x,y2:y1,class:'dl','marker-end':A});mk('line',{x1:x,y1:y2+13,x2:x,y2:y2,class:'dl','marker-end':A});mk('line',{x1:x,y1:y1,x2:x,y2:y2,class:'dl'})}
+ const c=(y1+y2)/2;if(o.side){const r=o.side==='r';tx(r?x+6:x-6,c+4,l,o.c||'dt',{'text-anchor':r?'start':'end'})}else tx(x-5,c,l,o.c||'dt',{'text-anchor':'middle',transform:'rotate(-90 '+(x-5)+' '+c+')'})}
+function callout(px,py,ex,ey,l,dir,c){const s=dir||(ex>=px?1:-1);mk('circle',{cx:px,cy:py,r:1.8,class:'dot'});mk('polyline',{points:px+','+py+' '+ex+','+ey+' '+(ex+s*10)+','+ey,class:'lead'});tx(ex+s*14,ey+4,l,c||'dt',{'text-anchor':s>0?'start':'end'})}
+function rad(cx,cy,r,c,l,L){const sx=c.includes('l')?-1:1,sy=c.includes('t')?-1:1;const ox=cx-sx*r,oy=cy-sy*r;const px=ox+sx*r*Math.SQRT1_2,py=oy+sy*r*Math.SQRT1_2;callout(px,py,px+sx*L,py+sy*L,l,sx)}
+function nb(x,y,n){mk('rect',{x:x-6,y:y-6,width:12,height:12,class:'nb'});tx(x,y+3.5,String(n),'nbt',{'text-anchor':'middle'})}
+function rr(x,y,w,h,r,c){return mk('rect',{x:x,y:y,width:w,height:h,rx:r,class:c})}
+function slotLabel(x,y,w,h,l,al){tx(al==='l'?x+6:x+w/2,y+h/2+3.2,l,'sl',{'text-anchor':al==='l'?'start':'middle'})}
+function title(x,y,t,s){tx(x,y,t,'vt',{'text-anchor':'middle'});if(s)tx(x,y+14,s,'dts',{'text-anchor':'middle'})}
+function notes(list,extra){const NX=50,NY=58;tx(NX,NY,'NOTAS:','nth');tx(NX+62,NY,'(SALVO INDICAÇÃO EM CONTRÁRIO)','nt');
+ list.forEach(([n,t],i)=>{const y=NY+30+i*24;if(n){nb(NX+6,y-4,n);tx(NX+22,y,t,'nt')}else tx(NX,y,t,'nt')})}
+function table(x,y,ttl,rows){const ws=[40,88,96],rh=17;tx(x,y-8,ttl,'vt');
+ const all=[['Code','Variable','Value']].concat(rows);all.forEach((r,i)=>{let cx2=x;r.forEach((c,j)=>{mk('rect',{x:cx2,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(cx2+(j?ws[j]/2:6),y+i*rh+12,c,i?'tc':'th',{'text-anchor':j?'middle':'start'});cx2+=ws[j]})});return y+all.length*rh+36}
+function detailRef(cx,cy,r,lbl,lx,ly){mk('circle',{cx:cx,cy:cy,r:r,class:'ph'});const a=Math.atan2(ly-cy,lx-cx);mk('line',{x1:cx+r*Math.cos(a),y1:cy+r*Math.sin(a),x2:lx,y2:ly,class:'lead'});tx(lx+(lx<cx?-4:4),ly+4,lbl,'dts',{'text-anchor':lx<cx?'end':'start'})}
+function titleBlock(n,name){const TBX=1226,TBY=930;
+ rr(TBX,TBY,440,92,0,'thin');mk('line',{x1:TBX+200,y1:TBY,x2:TBX+200,y2:TBY+92,class:'thin'});
+ ['NOTICE: REFERENCE DRAWING FOR A','UI CARD COMPONENT. ARCHITECTURE','ONLY. CONTENT, COLOR AND COPY','ARE OUT OF SCOPE.','SHEET: '+name].forEach((t,i)=>tx(TBX+8,TBY+18+i*11,t,'tbk'));
+ tx(TBX+210,TBY+22,'Card component','tbt');
+ mk('line',{x1:TBX+200,y1:TBY+32,x2:TBX+440,y2:TBY+32,class:'thin'});mk('line',{x1:TBX+200,y1:TBY+62,x2:TBX+440,y2:TBY+62,class:'thin'});
+ mk('line',{x1:TBX+236,y1:TBY+32,x2:TBX+236,y2:TBY+92,class:'thin'});mk('line',{x1:TBX+400,y1:TBY+32,x2:TBX+400,y2:TBY+62,class:'thin'});
+ tx(TBX+204,TBY+41,'SIZE','tbk');tx(TBX+210,TBY+57,'D','tbv');tx(TBX+240,TBY+41,'DRAWING NUMBER','tbk');tx(TBX+242,TBY+57,'UI-CARD-001','tc');tx(TBX+404,TBY+41,'REV.','tbk');tx(TBX+412,TBY+57,'D','tc');
+ tx(TBX+204,TBY+71,'SCALE','tbk');tx(TBX+242,TBY+84,'NOTED','tbv');mk('line',{x1:TBX+340,y1:TBY+62,x2:TBX+340,y2:TBY+92,class:'thin'});tx(TBX+344,TBY+71,'UNITS','tbk');tx(TBX+346,TBY+85,'CSS PX','tc');
+ tx(TBX+404,TBY+71,'SHT','tbk');tx(TBX+408,TBY+85,n+' OF 2','tc')}
+
+
+const W=254,H=171;               /* referência medida: card a 1440 px, título em 2 linhas */
+const VAR={
+ spacing:[['S1','pad-x','20'],['S2','pad-top','20'],['S3','pad-bottom','18 [fora da grade 4]'],['S4','stack-gap','10'],['S5','check-inset','16'],['S6','tag-pad-y','4'],['S7','tag-pad-x','10'],['G','grid-gap','16']],
+ size:[['B','border','1'],['Z1','check-size','20'],['A','accent-bar','3'],['H1','num-h (HUG)','43.5'],['H2','title-h (FLEX)','2 linhas = 39.7'],['H3','tag-h (HUG)','27.7'],['H4','card-h','Σ = 170.9'],['W','card-w','≥ 210 (254 @1440)']],
+ radius:[['R1','r-lg (TR, BL)','12'],['R2','r-sm (TL, BR)','2'],['R3','r-tag','2'],['R4','r-check','Z1 ÷ 2 = 10']],
+ hover:[['Y','sombra-y','10'],['BL','sombra-blur','30'],['GL','brilho-blur','24'],['E1','env-topo','BL−Y−LF = 17'],['E2','env-lado','BL = 30'],['E3','env-base','BL+Y = 40'],['LF','sobe (hover)','3'],['T1','toque-min','44 · Z1 = 20']]
+};
+/* geometria medida (unidades do card) */
+const G={padx:21,top:21,numH:43.5,gap:10,titleH:39.7,tagH:27.7,tagW:78.1,chk:20,chkX:217,chkY:17};
+G.titleY=G.top+G.numH+G.gap;                 /* 74.5 */
+G.tagY=G.titleY+G.titleH+G.gap;              /* 124.2 */
+
+function plan(ox,oy,k){const X=v=>ox+v*k,Y=v=>oy+v*k;
+ mk('rect',{x:X(0),y:Y(0),width:W*k,height:H*k,class:'obj'});
+ /* cantos assimétricos: TL 2, TR 12, BR 2, BL 12 -> desenha por cima como path */
+ mk('rect',{x:X(1),y:Y(1),width:A_*k,height:(H-2)*k,class:'hug'});
+ const sl=(x,y,w,h,r,c,l,al)=>{mk('rect',{x:X(x),y:Y(y),width:w*k,height:h*k,rx:r*k,class:c});if(l)slotLabel(X(x),Y(y),w*k,h*k,l,al)};
+ sl(G.padx,G.top,212,G.numH,1,'slot','Nº do módulo · hug','l');
+ sl(G.padx,G.titleY,212,G.titleH,1,'slot','Título · flex · 2 linhas','l');
+ sl(G.padx,G.tagY,G.tagW,G.tagH,2,'hug','Tag · hug');
+ /* check */
+ mk('circle',{cx:X(G.chkX+10),cy:Y(G.chkY+10),r:10*k,class:'hug'});
+ mk('path',{d:'M'+X(G.chkX+5)+','+Y(G.chkY+10)+' l'+3*k+','+3*k+' l'+6*k+','+-6*k,class:'thin'});
+ mk('line',{x1:X(-16),y1:Y(G.top+G.numH/2),x2:X(W+16),y2:Y(G.top+G.numH/2),class:'cl'});
+ return {X:X,Y:Y}}
+const A_=3;
+
+begin('sh1');
+notes([[1,'GRADE: 1 COLUNA POR 210 PX MÍN., GAP G = 16. W SOBRA PARA A COLUNA (FR).'],[2,'ALTURA SEGUE O CONTEÚDO. NÃO HÁ MIN-HEIGHT [TBD].'],[3,'TÍTULO TEM FLEX: 1 E EMPURRA A TAG PARA A BASE.'],[4,'CHECK É ABSOLUTO: S5 DO TOPO E DA DIREITA, FORA DO FLUXO.'],[5,'BARRA DE ACENTO A (3) NA ESQUERDA, ALTURA TOTAL.'],[6,'CANTOS ASSIMÉTRICOS: R1 EM TR E BL, R2 EM TL E BR.'],[7,'ACHADO: ÁREA DE TOQUE DO CHECK (Z1 = 20) < T1 (44).']]);
+{const k=1.65,PX=760,PY=290;const {X,Y}=plan(PX,PY,k);
+ nb(X(G.chkX+10),Y(G.chkY-8),4);nb(X(1.5),Y(30),5);nb(X(130),Y(G.titleY-6),3);nb(X(236),Y(H-6),6);
+ /* cotas superiores */
+ const ty=Y(-30);
+ dimH(X(0),X(1),ty,Y(0),Y(0),'B',{dx:-12,dy:-14});dimH(X(1),X(21),ty,null,Y(G.top),'S1');dimH(X(21),X(233),ty,null,Y(G.top),'FILL',{c:'dts'});dimH(X(233),X(253),ty,null,Y(G.top),'S1');dimH(X(253),X(254),ty,null,Y(0),'B',{dx:12,dy:-14});
+ dimH(X(0),X(254),Y(-64),Y(-34),Y(-34),'W');tx(X(127),Y(-80),'W ≥ 210 · REF 254','dts',{'text-anchor':'middle'});
+ /* cotas inferiores: check */
+ const by=Y(H+22);dimH(X(217),X(237),by,Y(G.chkY+20),Y(H),'Z1',{below:true});
+ /* cotas esquerda */
+ const lx=X(-40);
+ [[0,1,'B'],[1,21,'S2'],[21,64.5,'H1'],[64.5,74.5,'S4'],[74.5,114.2,'H2'],[114.2,124.2,'S4'],[124.2,151.9,'H3'],[151.9,169.9,'S3'],[169.9,170.9,'B']].forEach(([a,b,l],i)=>dimV(Y(a),Y(b),lx-(b-a<12?0:0),X(0),X(0),l,{side:'l'}));
+ dimV(Y(0),Y(H),X(-88),X(-48),X(-48),'H4 · REF '+H);
+ /* direita: check */
+ dimV(Y(0),Y(G.chkY),X(272),X(254),X(237),'S5',{side:'r'});dimV(Y(G.chkY),Y(G.chkY+20),X(272),null,X(237),'Z1',{side:'r'});
+ /* raios */
+ rad(X(W),Y(0),12*k,'tr','R1',16);rad(X(0),Y(H),12*k,'bl','R1',26);rad(X(0),Y(0),2*k,'tl','R2',26);rad(X(W),Y(H),2*k,'br','R2',26);
+ detailRef(X(G.chkX+10),Y(G.chkY+10),26,'DETALHE D',X(300),Y(20));
+ detailRef(X(G.padx+G.tagW/2),Y(G.tagY+G.tagH/2),48,'DETALHE E',X(150),Y(G.tagY+60));
+ title(X(127),Y(H+66),'Vista em planta','Escala 1.65:1 · largura de referência W = 254');}
+/* vista explodida */
+{const sc=.75,TX=330,TY=905,gap=36;const a=.94*sc,b=.17*sc,c=-.34*sc,dd=.47*sc;
+ const P=(x,y,z)=>[TX+a*x+c*y,TY+b*x+dd*y-z];
+ const Gp=z=>mk('g',{transform:'matrix('+a+','+b+','+c+','+dd+','+TX+','+(TY-z)+')'});
+ const R2=(g,x,y,w,h,r,cls,extra)=>mk('rect',Object.assign({x:x,y:y,width:w,height:h,rx:r,class:cls,'vector-effect':'non-scaling-stroke'},extra||{}),g);
+ [[0,0],[W,0],[W,H],[0,H]].forEach(([x,y])=>{const p1=P(x,y,gap),p2=P(x,y,gap*4);mk('line',{x1:p1[0],y1:p1[1],x2:p2[0],y2:p2[1],class:'ph'})});
+ let g=Gp(0);R2(g,-20,-20,W+40,H+40,0,'thin');
+ g=Gp(gap);R2(g,10,30,W-20,H-20,12,'hs',{fill:HAT});
+ g=Gp(gap*2);R2(g,0,0,W,H,12,'obj');
+ g=Gp(gap*3);R2(g,1,1,3,H-2,0,'hug');R2(g,1,1,W-2,H-2,12,'slot');
+ g=Gp(gap*4);R2(g,G.padx,G.top,212,G.numH,1,'slot');R2(g,G.padx,G.titleY,212,G.titleH,1,'slot');R2(g,G.padx,G.tagY,G.tagW,G.tagH,2,'hug');R2(g,G.chkX,G.chkY,20,20,10,'hug');
+ const LX=235;
+ [[0,[-20,H+20],'C0 · Fundo','Superfície da página'],[gap,[10,H+10],'C1 · Sombra do hover','Y · BL · GL (só hover)'],[gap*2,[0,H],'C2 · Container','R1 · R2 · B · overflow hidden'],[gap*3,[1,H-1],'C3 · Barra e brilho','A = 3 · ::before / ::after'],[gap*4,[G.padx,G.tagY+G.tagH],'C4 · Slots e check','Nº · título · tag · Z1']].forEach(([z,[x,y],t,st])=>{
+  const p1=P(x,y,z);mk('circle',{cx:p1[0],cy:p1[1],r:1.8,class:'dot'});mk('polyline',{points:p1[0]+','+p1[1]+' '+(LX+10)+','+p1[1]+' '+LX+','+p1[1],class:'lead'});
+  tx(LX-4,p1[1]-2,t,'vt',{'text-anchor':'end'});tx(LX-4,p1[1]+11,st,'dts',{'text-anchor':'end'})});
+ title(300,TY+118,'Vista explodida','Axonométrica · folgas em z fora de escala');}
+/* Detalhe D — check 6:1 */
+{const K=4,CX=640,CY=790;const X=v=>CX+v*K,Y=v=>CY+v*K;
+ mk('path',{d:'M'+X(-6)+','+Y(-4)+' H'+X(26)+' M'+X(-6)+','+Y(-4)+' V'+Y(26),class:'obj',fill:'none'});
+ mk('circle',{cx:X(10),cy:Y(10),r:10*K,class:'hug'});mk('path',{d:'M'+X(5)+','+Y(10)+' l'+3*K+','+3*K+' l'+6*K+','+-6*K,class:'thin'});
+ mk('rect',{x:X(10-22),y:Y(10-22),width:44*K,height:44*K,class:'ph'});
+ mk('line',{x1:X(10),y1:Y(-6),x2:X(10),y2:Y(34),class:'cl'});mk('line',{x1:X(-12),y1:Y(10),x2:X(32),y2:Y(10),class:'cl'});
+ dimH(X(0),X(20),Y(-12),Y(0),Y(0),'Z1',{});
+ tx(X(10),Y(37),'T1 = 44 · TOQUE MÍNIMO','dts',{'text-anchor':'middle'});
+ tx(X(10),Y(41),'ACHADO: DESENHADO 20 < 44','dts',{'text-anchor':'middle'});
+ mk('line',{x1:X(10),y1:Y(10),x2:X(20),y2:Y(10)+0,class:'dl'});
+ title(X(10),Y(50),'Detalhe D · botão de conclusão','Escala 4:1 · círculo 1 px · R4 = Z1 ÷ 2 = 10');}
+/* Detalhe E — tag 3.5:1 */
+{const K=3,TX=930,TY=800;const X=v=>TX+v*K,Y=v=>TY+v*K;
+ mk('rect',{x:X(0),y:Y(0),width:G.tagW*K,height:G.tagH*K,rx:2*K,class:'hug'});
+ mk('rect',{x:X(1+10),y:Y(1+4),width:(G.tagW-22)*K,height:(G.tagH-10)*K,class:'slot'});slotLabel(X(11),Y(5),(G.tagW-22)*K,(G.tagH-10)*K,'Rótulo');
+ dimH(X(0),X(1),Y(-8),Y(0),Y(0),'B',{dx:-10,dy:-14});dimH(X(1),X(11),Y(-8),null,Y(5),'S7');dimH(X(11),X(G.tagW-11),Y(-8),null,Y(5),'HUG',{c:'dts'});dimH(X(G.tagW-11),X(G.tagW-1),Y(-8),null,Y(5),'S7');
+ dimV(Y(1),Y(5),X(-10),X(0),X(11),'S6',{side:'l'});dimV(Y(0),Y(G.tagH),X(-44),X(-10),X(-10),'H3');
+ rad(X(G.tagW),Y(0),2*K,'tr','R3',22);
+ title(X(G.tagW/2),Y(G.tagH)+40,'Detalhe E · tag de nível','Escala 3:1 · altura = S6 + linha + S6 + 2·B');}
+/* Cantos 1.8:1 */
+{const q=1.6,x0=880,y0=640;const cx=[['R2','TL',2],['R1','TR',12],['R2','BR',2],['R1','BL',12]];
+ const bx=x0,by=y0;const w=W*q*.5,h=H*q*.5;/* retângulo reduzido: só ilustração do padrão */
+ title(1290,985,'Padrão de cantos','R1 = 12 em TR e BL · R2 = 2 em TL e BR');
+ const px=1220,py=830,pw=140,ph=96,r1=24,r2=4;
+ mk('path',{d:'M'+(px+r2)+','+py+' H'+(px+pw-r1)+' A'+r1+' '+r1+' 0 0 1 '+(px+pw)+','+(py+r1)+' V'+(py+ph-r2)+' A'+r2+' '+r2+' 0 0 1 '+(px+pw-r2)+','+(py+ph)+' H'+(px+r1)+' A'+r1+' '+r1+' 0 0 1 '+px+','+(py+ph-r1)+' V'+(py+r2)+' A'+r2+' '+r2+' 0 0 1 '+(px+r2)+','+py+' Z',class:'obj'});
+ callout(px+pw-6,py+6,px+pw+20,py-20,'R1',1);callout(px+6,py+ph-6,px-20,py+ph+20,'R1',-1);callout(px+2,py+2,px-20,py-20,'R2',-1);callout(px+pw-2,py+ph-2,px+pw+20,py+ph+20,'R2',1);
+ mk('line',{x1:px+pw/2,y1:py-14,x2:px+pw/2,y2:py+ph+14,class:'cl'});}
+/* envelope hover 1:1 reduzido a .8 */
+{const s=1.1,EX=170,EY=340;const ex=v=>EX+v*s,ey=v=>EY+v*s;
+ mk('rect',{x:ex(-30),y:ey(-17),width:(W+60)*s,height:(H+57)*s,class:'env'});
+ mk('rect',{x:ex(10),y:ey(10),width:(W-20)*s,height:H*s,rx:12*s,fill:HAT,class:'hs'});
+ mk('rect',{x:ex(0),y:ey(-3),width:W*s,height:H*s,rx:12*s,class:'obj','fill-opacity':.9});
+ dimV(ey(-17),ey(-3),ex(80),ex(-30),ex(0),'E1',{side:'r'});
+ dimH(ex(-30),ex(0),ey(H+30),ey(H+15),ey(H-3),'E2',{below:true});dimH(ex(W),ex(W+30),ey(H+30),ey(H-3),ey(H+15),'E2',{below:true});
+ dimV(ey(H-3),ey(H+40),ex(140),null,null,'E3',{side:'r'});
+ title(ex(127),ey(H+40)+40,'Envelope do hover','Escala 1.1:1 · sobe LF = 3 · inclina ±3° (perspective 600)');}
+{let y=table(1426,86,'Espaçamento',VAR.spacing);y=table(1426,y,'Tamanho',VAR.size);y=table(1426,y,'Raio',VAR.radius);table(1426,y,'Hover · envelope',VAR.hover);}
+})();
+</script>
+</body>
+</html>

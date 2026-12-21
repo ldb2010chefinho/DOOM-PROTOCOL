@@ -1,0 +1,91 @@
+# Relatório do teste de skills — DOOM PROTOCOL
+
+Data: 2026-12-21 · Branch: `teste-skills` · Rodada 2 (reescrito; a rodada 1 falhou porque nenhuma skill estava visível)
+
+## Resumo
+
+| # | Skill | Instalada? | Resultado | Vale manter? |
+|---|---|---|---|---|
+| 1 | unslop | sim | Auditoria completa da Home e do Módulo 04, 19 sinais, sem alterar código | **Sim** |
+| 2 | impeccable | **não** (`Unknown skill: impeccable`, sem SKILL.md em nenhuma pasta) | Não executada. Nenhuma melhoria aplicada por ela | Não dá para avaliar |
+| 3 | dimensional-drawing | sim | Folha técnica do card de módulo, monocromática, 9 variáveis de espaçamento | **Sim**, para documentar componentes |
+| 4 | pixelcore | **não** (`Unknown skill`, sem SKILL.md) | Não executada. Nenhuma animação em pixel art criada | Não dá para avaliar |
+| 5 | anatomy | sim | Figura interativa isométrica do handshake TCP, tema escuro e claro | **Sim**, mas custa caro (ver abaixo) |
+
+Segurança: li o SKILL.md de unslop, dimensional-drawing e anatomy antes de usar. Nenhum pede chaves,
+envio de dados para fora ou exclusão de arquivos. A anatomy menciona publicar em uma galeria pública
+(`scripts/publish.mjs`) **só se o usuário pedir**; não publiquei nada. As skills impeccable e pixelcore
+não existem no ambiente (pasta de plugins sincronizados tem unslop, anatomy, dimensional-drawing e
+skills-do-reel), então nada a avaliar. Provável causa: não foram enviadas à conta ou o nome é outro.
+
+## 1. unslop — auditoria (sem mexer no código)
+
+Arquivo: `01-unslop-auditoria.md`. Prints do estado atual: `shots/home-top.png`, `shots/modulo-top.png`.
+
+- Modo recomendado pela skill: **polish** (direção visual já é própria; slop leve a moderado).
+- Maiores achados: hero sem botão de ação principal (5+ elementos antes de qualquer ação); caixa alta com
+  tracking largo em quase tudo; 22 tamanhos de fonte; brilho (`text-shadow`, halos) e movimento decorativo
+  (máscara flutuando, tilt 3D no card, shimmer); verde como único acento, sem hierarquia com o ouro;
+  emoji nos badges; 16 espaçamentos fora da grade de 4 px; tags de nível de larguras diferentes na barra lateral.
+- Pontos fortes: a skill obriga a escrever uma direção (produto, caráter, mundo, momentos, assinatura)
+  antes de mexer, e traz lista de sinais objetiva (`signs.md`). Pede confirmação antes de editar, o que
+  encaixa bem com revisão humana.
+- Limite: o conselho "uma só cor de acento" briga um pouco com o tema (verde + ouro + aço); a decisão final é humana.
+
+## 2. impeccable — não instalada
+
+`Skill impeccable` retornou `Unknown skill`. Não improvisei: nenhuma crítica nem melhoria foi aplicada por ela.
+Quando estiver instalada, rodar nas mesmas páginas e aplicar as 3 melhorias principais.
+
+## 3. dimensional-drawing — card de módulo
+
+Arquivos: `dimensional-drawing/card-modulo.html` (abre direto no navegador) e `card-modulo.png`
+(`shots/dimensional-card-modulo.png`). Medi o `.module-card` real (1440 px, Playwright): 254 × 170,9 px,
+padding 20/20/18, gap 10, cantos assimétricos 2/12/2/12, check de 20 px a 16 px do canto, tag de 27,7 px.
+
+- Sheet com: planta cotada (S1…S7, H1…H4, W, Z1), vista explodida em 5 camadas, envelope da sombra do hover,
+  detalhe do botão de conclusão, detalhe da tag, padrão de cantos e 4 tabelas de variáveis.
+- Sem marca, sem cor (cinzas), sem conteúdo real nos slots, como a skill exige.
+- **Achados úteis para o projeto:** (a) padding inferior de 18 px fora da grade de 4; (b) área de toque do
+  check = 20 px, abaixo dos 44 px recomendados; (c) card sem `min-height`.
+- Ressalva: o kit da skill vem em inglês e com texto fixo (`NOTES:`); traduzi no script de montagem.
+  Levou algumas iterações para as vistas não se sobreporem. Fonte Arimo cai para Helvetica/Arial offline.
+
+## 4. pixelcore — não instalada
+
+`Unknown skill`. Não criei o guardião em pixel art. O briefing continua válido: guardião de castelo
+original (sem personagens da Marvel), animação curta.
+
+## 5. anatomy — handshake TCP
+
+Arquivos: `anatomy/handshake-tcp.html` (escuro), `anatomy/handshake-tcp-light.html` (claro),
+`anatomy/build.mjs` (gerador). Prints: `shots/anatomy-passo1.png`, `shots/anatomy-final.png`.
+
+- Objeto: bancada com duas torres (cliente e servidor), tambor de estado em cada uma, trilho e um carrinho
+  que leva o pacote com bandeiras SYN e ACK. Passo 1: SYN (seq=100). Passo 2: SYN+ACK (seq=300, ack=101).
+  Passo 3: ACK (seq=101, ack=301). Ao fim os dois tambores marcam ESTABLISHED, as lâmpadas acendem e duas
+  hastes saem das torres e se encontram.
+- Interação: clique ou setas/Espaço avançam, Home/End pulam, tour automático em loop quando ninguém toca,
+  para fora da tela e respeita `prefers-reduced-motion`. O readout vem do mesmo modelo que move as peças.
+- Estados e números conferidos com o handshake padrão (RFC 9293): cliente CLOSED→SYN_SENT→ESTABLISHED,
+  servidor LISTEN→SYN_RCVD→ESTABLISHED.
+- **Não rodei** a auditoria geométrica (`--audit`), a checagem de pontas de linha nem zoom 4× em todas as junções
+  que a skill pede; a figura é um "Figure" simples (~45 peças), sem tubos. Antes de usar nas aulas, rodar
+  `scripts/lines.mjs` e olhar o celular (390 px).
+- Ressalvas: o HTML gerado é autônomo (kit embutido), mas `build.mjs` depende da pasta da skill
+  (variável `ANATOMY_SKILL`). Textos da skill saem em inglês por padrão; traduzi no build.
+- Ela **não foi integrada às aulas** (não mexi no conteúdo nem em `src/`). Para o módulo 04 seria preciso
+  embutir o HTML ou portar para React.
+
+## Build e testes
+
+- `npm run build`: passou (`tsc --noEmit` + `vite build`).
+- E2E: **o projeto não tem teste e2e** (sem script no `package.json`, sem Playwright config). Nada a rodar.
+  Conferi só a renderização por screenshot (Home e Módulo 04, 1440 px e 390 px).
+
+## Quais valem a pena manter
+
+1. **unslop** — sim. Dá uma auditoria concreta, ordenada e acionável; a regra de escrever a direção antes de editar evita "limpar" e ficar genérico.
+2. **dimensional-drawing** — sim, para documentar componentes e achar inconsistências (achou o padding fora da grade e o toque pequeno em minutos).
+3. **anatomy** — sim para 1 ou 2 figuras-chave (handshake TCP, talvez DNS ou OSI); é caro em tempo e vira um artefato à parte.
+4. **impeccable, pixelcore** — não dá para dizer: reinstalar e repetir os testes 2 e 4.
