@@ -1,0 +1,154 @@
+/* ==========================================================
+   DOOM THEME — camada visual do Doctor Doom
+   Carrega DEPOIS do style.css e só sobrescreve o que muda.
+   Paleta: verde-capa, aço da armadura e ouro dos detalhes.
+   ========================================================== */
+:root {
+  --doom-steel: #8a97a6;
+  --doom-steel-dark: #363f4b;
+  --doom-gold: #c9a227;
+  --doom-gold-soft: rgba(201, 162, 39, 0.35);
+  --doom-cloak: #0a2a0e;
+}
+
+/* Fundo: vinheta de capa sobre a grade */
+body {
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(31, 107, 36, 0.28), transparent 55%),
+    radial-gradient(ellipse at 50% 120%, rgba(0, 0, 0, 0.7), transparent 60%),
+    var(--doom-bg-primary);
+  background-attachment: fixed;
+}
+
+/* ---------- Logo do header ---------- */
+.logo-emblem { width: 30px; height: 36px; filter: drop-shadow(0 0 8px rgba(46, 204, 64, 0.55)); }
+
+/* ---------- Olhos pulsando ---------- */
+.doom-eye { animation: doom-eye-pulse 3.2s ease-in-out infinite; transform-origin: center; }
+@keyframes doom-eye-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+/* ---------- HERO ---------- */
+.hero { padding: 96px 20px 72px; overflow: hidden; }
+
+.hero::before {
+  width: 720px; height: 720px;
+  background: radial-gradient(circle, rgba(46, 204, 64, 0.16) 0%, rgba(31, 107, 36, 0.08) 35%, transparent 70%);
+}
+
+/* feixe de luz descendo do capuz */
+.hero::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  width: 2px; height: 100%;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, transparent, var(--doom-gold-soft) 30%, transparent 85%);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.hero-emblem {
+  width: 150px;
+  height: 180px;
+  margin-bottom: 20px;
+  filter: drop-shadow(0 0 26px rgba(46, 204, 64, 0.45)) drop-shadow(0 8px 14px rgba(0, 0, 0, 0.7));
+}
+
+.hero-kicker {
+  position: relative; z-index: 1;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--doom-gold);
+  margin-bottom: 14px;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 7vw, 3.8rem);
+  letter-spacing: 0.14em;
+  background: linear-gradient(180deg, #f2f6f2 0%, var(--doom-steel) 45%, var(--doom-steel-dark) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 0 22px rgba(46, 204, 64, 0.35));
+  margin-bottom: 10px;
+}
+
+.hero-rule {
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  margin: 0 auto 22px; position: relative; z-index: 1;
+}
+.hero-rule span { width: 110px; height: 1px; background: linear-gradient(90deg, transparent, var(--doom-gold)); }
+.hero-rule span:last-child { background: linear-gradient(270deg, transparent, var(--doom-gold)); }
+.hero-rule i { width: 9px; height: 9px; background: var(--doom-gold); transform: rotate(45deg); box-shadow: 0 0 10px var(--doom-gold-soft); }
+
+.hero-quote {
+  position: relative; z-index: 1;
+  max-width: 560px; margin: 28px auto 0;
+  font-style: italic; color: var(--doom-steel);
+  border: 0; padding: 0;
+}
+.hero-quote cite {
+  display: block; margin-top: 6px;
+  font-style: normal; font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem; letter-spacing: 0.2em; color: var(--doom-gold);
+}
+
+/* ---------- Títulos de seção ---------- */
+.section-header { border-image: linear-gradient(90deg, var(--doom-gold), var(--doom-highlight) 40%, transparent) 1; }
+.section-header h2 { position: relative; }
+.section-header h2::before {
+  content: '◆';
+  color: var(--doom-gold);
+  font-size: 0.6em;
+  margin-right: 12px;
+  vertical-align: middle;
+  text-shadow: 0 0 10px var(--doom-gold-soft);
+}
+
+/* ---------- Cards: placa de armadura ---------- */
+.card {
+  background:
+    linear-gradient(135deg, rgba(138, 151, 166, 0.06), transparent 40%),
+    var(--doom-bg-secondary);
+  border: 1px solid rgba(138, 151, 166, 0.22);
+  border-top-color: rgba(138, 151, 166, 0.4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+.card::before { background: linear-gradient(180deg, var(--doom-gold), var(--doom-highlight) 40%, transparent); }
+/* rebite no canto */
+.card::after {
+  content: '';
+  position: absolute; top: 10px; right: 10px;
+  width: 7px; height: 7px;
+  background: radial-gradient(circle at 35% 35%, #f0d77a, var(--doom-gold) 55%, #5a4510);
+  border-radius: 50%;
+  opacity: 0.75;
+}
+.card:hover { border-color: var(--doom-gold-soft); box-shadow: 0 0 26px rgba(46, 204, 64, 0.1), 0 8px 24px rgba(0, 0, 0, 0.45); }
+.card h3::before { content: '◆'; color: var(--doom-gold); font-size: 0.7em; }
+
+/* ---------- Cards de módulo ---------- */
+.module-card { border-color: rgba(138, 151, 166, 0.22); }
+.module-card:hover { border-color: var(--doom-gold-soft); }
+.module-card-num { color: var(--doom-gold); text-shadow: 0 0 12px var(--doom-gold-soft); }
+
+/* ---------- Badges e alertas ---------- */
+.badge.gold { border-color: var(--doom-gold); color: #e3c566; background: rgba(201, 162, 39, 0.1); }
+.alert { border-left: 3px solid var(--doom-gold); }
+
+/* ---------- Acessibilidade de movimento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .doom-eye { animation: none !important; }
+}
+
+@media (max-width: 640px) {
+  .hero { padding-top: 72px; }
+  .hero-emblem { width: 110px; height: 132px; }
+  .hero-rule span { width: 60px; }
+}

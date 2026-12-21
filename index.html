@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/base16/eighties.min.css">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/doom-theme.css">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='47' fill='%23000'/%3E%3Ccircle cx='50' cy='50' r='42' fill='none' stroke='%233a7d3a' stroke-width='6'/%3E%3Ccircle cx='50' cy='50' r='35' fill='none' stroke='%237a1f2d' stroke-width='6'/%3E%3Ccircle cx='50' cy='50' r='30' fill='%23050805'/%3E%3Cpath d='M50 21 L71 30.5 V52 C71 65 62 74 50 79 C38 74 29 65 29 52 V30.5 Z' fill='none' stroke='%232ecc40' stroke-width='2.5'/%3E%3Ccircle cx='50' cy='45' r='5.5' fill='none' stroke='%232ecc40' stroke-width='2.2'/%3E%3Cpath d='M45.5,49.5 L54.5,49.5 L51.5,62 L48.5,62 Z' fill='%232ecc40'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="DOOM PROTOCOL | Curso de Cibersegurança">
@@ -19,6 +20,49 @@
 <meta name="twitter:description" content="Sistema de treinamento de cibersegurança operacional — 17 módulos, do zero ao profissional.">
 </head>
 <body>
+<!-- Máscara do Doom: definida uma vez, reutilizada com <use href="#doom-mask"> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="dm-hood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f6b24"/><stop offset="1" stop-color="#0a2a0e"/>
+    </linearGradient>
+    <linearGradient id="dm-steel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b9c4cf"/><stop offset=".5" stop-color="#6b7886"/><stop offset="1" stop-color="#363f4b"/>
+    </linearGradient>
+    <radialGradient id="dm-eye" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#eaffe9"/><stop offset=".4" stop-color="#2ecc40"/><stop offset="1" stop-color="#2ecc40" stop-opacity="0"/>
+    </radialGradient>
+    <symbol id="doom-mask" viewBox="0 0 100 120">
+      <!-- capuz e capa -->
+      <path d="M50 3 C24 3 10 24 10 54 L6 118 L94 118 L90 54 C90 24 76 3 50 3 Z" fill="url(#dm-hood)" stroke="#05140a" stroke-width="1.5"/>
+      <path d="M50 12 C32 12 20 28 20 52 L20 70 C20 40 34 22 50 22 C66 22 80 40 80 70 L80 52 C80 28 68 12 50 12 Z" fill="#2ecc40" opacity=".18"/>
+      <ellipse cx="50" cy="56" rx="27" ry="36" fill="#030a05"/>
+      <!-- placa facial -->
+      <path d="M50 20 C35 20 28 33 28 49 C28 63 32 74 38 82 L44 94 L56 94 L62 82 C68 74 72 63 72 49 C72 33 65 20 50 20 Z" fill="url(#dm-steel)" stroke="#1b222b" stroke-width="1.2"/>
+      <!-- testa e sobrancelhas -->
+      <path d="M32 40 L48 45 L48 48 L31 44 Z M68 40 L52 45 L52 48 L69 44 Z" fill="#2b333d"/>
+      <!-- olhos -->
+      <circle class="doom-eye" cx="39.5" cy="50" r="7" fill="url(#dm-eye)"/>
+      <circle class="doom-eye" cx="60.5" cy="50" r="7" fill="url(#dm-eye)"/>
+      <path d="M33 49 L46 51.5 L46 54.5 L34 53 Z M67 49 L54 51.5 L54 54.5 L66 53 Z" fill="#05140a"/>
+      <path d="M34.5 50.4 L45 52.3 L45 53.6 L35 52.4 Z M65.5 50.4 L55 52.3 L55 53.6 L65 52.4 Z" fill="#7dff8a"/>
+      <!-- nariz -->
+      <path d="M50 52 L47 70 L50 72 L53 70 Z" fill="#4a5461" stroke="#1b222b" stroke-width=".8"/>
+      <path d="M47.5 71 L46 74 M52.5 71 L54 74" stroke="#1b222b" stroke-width="1.2" stroke-linecap="round"/>
+      <!-- boca -->
+      <path d="M41 80 H59" stroke="#1b222b" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M44 78 V84 M50 78 V85 M56 78 V84" stroke="#1b222b" stroke-width="1" stroke-linecap="round"/>
+      <!-- rebites -->
+      <g fill="#c9a227" stroke="#5a4510" stroke-width=".4">
+        <circle cx="31.5" cy="62" r="1.5"/><circle cx="68.5" cy="62" r="1.5"/>
+        <circle cx="50" cy="26" r="1.6"/>
+      </g>
+      <!-- broche dourado no pescoço -->
+      <path d="M50 99 L56 106 L50 113 L44 106 Z" fill="#c9a227" stroke="#5a4510" stroke-width=".8"/>
+      <circle cx="50" cy="106" r="2" fill="#2ecc40"/>
+    </symbol>
+  </defs>
+</svg>
 
 <header>
   <div class="header-left">
@@ -26,17 +70,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
     </button>
     <div class="logo">
-      <svg class="logo-emblem" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Emblema Doom Protocol">
-        <circle cx="50" cy="50" r="47" fill="#000000" stroke="#000000" stroke-width="1.5"/>
-        <circle cx="50" cy="50" r="42" fill="none" stroke="#3a7d3a" stroke-width="6"/>
-        <circle cx="50" cy="50" r="35" fill="none" stroke="#7a1f2d" stroke-width="6"/>
-        <circle cx="50" cy="50" r="30" fill="#050805"/>
-        <path d="M50 21 L71 30.5 V52 C71 65 62 74 50 79 C38 74 29 65 29 52 V30.5 Z" fill="none" stroke="#2ecc40" stroke-width="2.5"/>
-        <circle cx="50" cy="45" r="5.5" fill="none" stroke="#2ecc40" stroke-width="2.2"/>
-        <path d="M45.5,49.5 L54.5,49.5 L51.5,62 L48.5,62 Z" fill="#2ecc40"/>
-        <circle cx="50" cy="21" r="2" fill="#b8860b"/>
-        <circle cx="50" cy="79" r="2" fill="#b8860b"/>
-      </svg>
+      <svg class="logo-emblem" viewBox="0 0 100 120" role="img" aria-label="Máscara do Doctor Doom"><use href="#doom-mask"/></svg>
       DOOM PROTOCOL <span>| Sistema de Treinamento de Cibersegurança</span>
     </div>
   </div>
@@ -99,23 +133,16 @@
 
   <main>
     <section class="hero" id="inicio">
-      <svg class="hero-emblem" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Emblema Doom Protocol">
-        <circle cx="50" cy="50" r="47" fill="#000000" stroke="#000000" stroke-width="1.5"/>
-        <circle cx="50" cy="50" r="42" fill="none" stroke="#3a7d3a" stroke-width="6"/>
-        <circle cx="50" cy="50" r="35" fill="none" stroke="#7a1f2d" stroke-width="6"/>
-        <circle cx="50" cy="50" r="30" fill="#050805"/>
-        <path d="M50 21 L71 30.5 V52 C71 65 62 74 50 79 C38 74 29 65 29 52 V30.5 Z" fill="none" stroke="#2ecc40" stroke-width="2.5"/>
-        <circle cx="50" cy="45" r="5.5" fill="none" stroke="#2ecc40" stroke-width="2.2"/>
-        <path d="M45.5,49.5 L54.5,49.5 L51.5,62 L48.5,62 Z" fill="#2ecc40"/>
-        <circle cx="50" cy="21" r="2" fill="#b8860b"/>
-        <circle cx="50" cy="79" r="2" fill="#b8860b"/>
-      </svg>
+      <svg class="hero-emblem" viewBox="0 0 100 120" role="img" aria-label="Máscara do Doctor Doom"><use href="#doom-mask"/></svg>
+      <p class="hero-kicker">Latvéria · Acesso restrito · Protocolo ativo</p>
       <h1>DOOM PROTOCOL</h1>
+      <div class="hero-rule" aria-hidden="true"><span></span><i></i><span></span></div>
       <p class="hero-sub">Do Zero ao Profissional | Teoria + Código + Projetos</p>
       <p class="hero-desc">
         Sistema de treinamento de cibersegurança operacional. Acesso autorizado apenas para operadores qualificados. 
         17 módulos de protocolo cobrindo desde fundamentos de rede até operações de Red Team avançado.
       </p>
+      <blockquote class="hero-quote">“Conhecimento sem ética é apenas poder sem propósito.”<cite>— Doom</cite></blockquote>
       <div class="hero-badges">
         <span class="badge gold">◈ 17 Módulos</span>
         <span class="badge">⚡ Teoria + Prática</span>
