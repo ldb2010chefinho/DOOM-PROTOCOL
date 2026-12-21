@@ -1,0 +1,162 @@
+/* ==========================================================
+   REFINO — passe de acabamento (auditoria unslop)
+   Carrega por último. Ordem: espaçamento, cor, ícones, tipografia,
+   layout, detalhes, movimento. Direção: severo, exato, cerimonial;
+   aço escovado, ouro velho, verde-capuz. Acento único: ouro.
+   Assinatura: o losango ◈ dourado.
+   ========================================================== */
+:root {
+  /* escala de espaço (grade de 4px) */
+  --e1: 4px; --e2: 8px; --e3: 12px; --e4: 16px; --e5: 20px; --e6: 24px; --e8: 32px; --e12: 48px;
+  /* papéis de texto: primário, secundário, apagado */
+  --t1: #e2e8e0; --t2: #a3b0a3; --t3: #6f7f6f;
+  --aco: #c4ccd6;
+  --ouro: #c9a227;
+  --ouro-suave: rgba(201, 162, 39, 0.4);
+  --linha: rgba(138, 151, 166, 0.22);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* ---------- 1. Fundo e superfícies: sem brilho, sem linhas de varredura ---------- */
+body { background: var(--doom-bg-primary); font-size: 1rem; }
+body::after { display: none; }
+.hero::before, .hero::after { display: none; }
+.logo-emblem, .hero-emblem { filter: none; }
+.doom-eye { animation: none; }
+
+:focus-visible { outline: 2px solid var(--ouro); outline-offset: 2px; }
+
+/* ---------- 4. Tipografia ---------- */
+.logo { white-space: nowrap; font-weight: 700; color: var(--aco); letter-spacing: 0.06em; }
+.logo span { text-transform: none; letter-spacing: 0; font-size: 0.875rem; color: var(--t3); }
+.nav-links { gap: var(--e8); }
+.nav-links a { text-transform: none; letter-spacing: 0; font-size: 0.875rem; color: var(--t2); transition: color 0.2s var(--ease); }
+.nav-links a:hover, .nav-links a.active { color: var(--t1); }
+.nav-links a::after { background: var(--ouro); box-shadow: none; transition: width 0.2s var(--ease); }
+
+.status-badge { animation: none; text-transform: none; letter-spacing: 0; font-size: 0.75rem; color: var(--t2); border-color: var(--linha); background: transparent; display: inline-flex; align-items: center; gap: var(--e2); }
+.status-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--doom-highlight); }
+.status-badge.rank-updated { animation: rankPulse 0.6s ease; }
+
+.sidebar-title, .clearance-label, .reset-progress-btn, .search-result-meta, .quiz-submit-btn, .copy-btn, pre::before, th {
+  text-transform: none; letter-spacing: 0.02em;
+}
+.sidebar-title { font-size: 0.875rem; color: var(--t3); font-family: 'Inter', sans-serif; font-weight: 500; }
+.clearance-label { font-size: 0.75rem; color: var(--t3); }
+.clearance-rank { color: var(--ouro); font-weight: 600; letter-spacing: 0.02em; }
+th { color: var(--aco); font-weight: 500; font-size: 0.875rem; }
+
+.hero h1 {
+  font-size: clamp(1.75rem, 4.2vw, 3rem); font-weight: 700; letter-spacing: 0.06em; white-space: nowrap; line-height: 1.15;
+  color: var(--aco); text-shadow: none; filter: none; background: none; -webkit-text-fill-color: currentColor;
+  text-align: left; margin-bottom: var(--e4);
+}
+.hero-kicker { font-family: 'Inter', sans-serif; text-transform: none; letter-spacing: 0.02em; font-size: 0.875rem; color: var(--ouro); margin-bottom: var(--e3); text-align: left; }
+.hero-sub { font-family: 'Inter', sans-serif; font-size: 1.25rem; color: var(--t1); font-weight: 400; text-align: left; margin-bottom: var(--e4); letter-spacing: 0; }
+.hero-desc { margin: 0; text-align: left; font-size: 1rem; color: var(--t2); max-width: 56ch; }
+.hero-quote { font-style: normal; color: var(--aco); text-align: left; margin: 0; max-width: none; font-size: 1.125rem; }
+.hero-quote cite { color: var(--t3); letter-spacing: 0.04em; font-size: 0.875rem; margin-top: var(--e2); }
+
+.section-header { border-image: none !important; border-bottom: 1px solid var(--linha); gap: var(--e4); padding-bottom: var(--e4); margin-bottom: var(--e8); flex-wrap: wrap; }
+.section-header h2 { font-size: 1.75rem; font-weight: 600; letter-spacing: 0.01em; text-transform: none; color: var(--t1); }
+.section-header h2::before { text-shadow: none; }
+.section-tag, .section-tag.danger, .section-tag.gold {
+  text-transform: none; letter-spacing: 0; font-size: 0.75rem; font-family: 'JetBrains Mono', monospace;
+  padding: var(--e1) var(--e3); border-radius: 2px; border: 1px solid var(--linha); color: var(--t2); background: transparent;
+}
+.section-tag.gold { border-color: var(--ouro-suave); color: var(--ouro); }
+.section-tag.danger { border-color: rgba(204, 68, 68, 0.45); color: #d98a8a; }
+.est-time { font-size: 0.75rem; color: var(--t3); }
+
+.card h3 { font-weight: 600; font-size: 1.125rem; }
+.pager-link small { text-transform: none; letter-spacing: 0.02em; color: var(--t3); }
+
+/* ---------- 3. Ícones de linha ---------- */
+.icone { display: inline-block; vertical-align: -1px; flex: none; }
+.mod-check, .module-card-check { font-size: 0; }
+.mod-check .icone, .module-card-check .icone, .mark-complete-btn .icone { width: 12px; height: 12px; }
+.mark-complete-btn { text-transform: none; letter-spacing: 0.02em; display: inline-flex; align-items: center; gap: var(--e2); font-size: 0.875rem; }
+
+/* ---------- 2. Cor: um acento (ouro), verde só para estado ---------- */
+.mod-check.done, .module-card-check.done { background: var(--doom-highlight); border-color: var(--doom-highlight); box-shadow: none; color: #04140a; }
+.progress-fill { background: var(--ouro); box-shadow: none; }
+.progress-fill::after { display: none; }
+.overall-progress-label span:last-child { color: var(--ouro); }
+.mod-number { color: var(--t2); background: transparent; font-size: 0.75rem; padding: 0; min-width: 4.5em; text-align: right; }
+.card, .card:hover { box-shadow: none; }
+.card::after { display: none; }
+.card { background: var(--doom-bg-secondary); transition: border-color 0.2s var(--ease); }
+.card:hover { transform: none; border-color: var(--ouro-suave); }
+.card::before { background: var(--doom-steel-dark, #363f4b); opacity: 1; }
+.alert { background: rgba(201, 162, 39, 0.06); }
+
+/* ---------- 1. Espaçamento e 7. Detalhes: cards de módulo ---------- */
+.module-grid { gap: var(--e4); }
+.module-card {
+  padding: var(--e5); gap: var(--e3); border-color: var(--linha);
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease); transform: none !important; will-change: auto;
+}
+.module-card::before { background: var(--doom-steel-dark, #363f4b); opacity: 1; transition: background-color 0.2s var(--ease); }
+.module-card::after { display: none; }
+.module-card:hover { transform: none; box-shadow: none; border-color: var(--ouro-suave); background: var(--doom-bg-elevated); }
+.module-card:hover::before { background: var(--ouro); }
+.module-card-num { font-weight: 600; opacity: 1; text-shadow: none; font-size: 1.75rem; line-height: 1.2; }
+.module-card-title { font-weight: 500; font-size: 1rem; line-height: 1.4; }
+.module-card .section-tag { align-self: flex-start; }
+.module-card-check { transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease); }
+.module-card-check::before { content: ''; position: absolute; inset: -12px; } /* área de toque 44px */
+
+/* ---------- 6. Layout: hero em duas colunas, ação principal ---------- */
+.hero {
+  display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--e8) var(--e12);
+  align-items: center; text-align: left; padding: var(--e12) var(--e8) var(--e12);
+}
+.hero-text { position: relative; z-index: 1; }
+.hero-visual { display: flex; justify-content: center; }
+.hero-emblem { width: 200px; height: 240px; margin: 0; animation: none !important; }
+.hero-foot { grid-column: 1 / -1; display: grid; gap: var(--e6); border-top: 1px solid var(--linha); padding-top: var(--e6); }
+.hero-foot .alert { max-width: none; margin: 0; }
+.hero-rule { display: flex; align-items: center; gap: var(--e3); margin: 0 0 var(--e5); justify-content: flex-start; }
+.hero-rule i { width: 8px; height: 8px; background: var(--ouro); transform: rotate(45deg); box-shadow: none; order: 0; }
+.hero-rule span { width: 96px; height: 1px; background: var(--ouro-suave); }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e3) var(--e6); margin-top: var(--e8); }
+.btn-primary {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--e6);
+  background: var(--ouro); color: #0a0f0a; font-weight: 600; font-size: 1rem; text-decoration: none;
+  border-radius: 2px 8px 2px 8px; transition: background-color 0.2s var(--ease), transform 0.1s var(--ease);
+}
+.btn-primary:hover { background: #dcb838; }
+.btn-primary:active { transform: scale(0.98); }
+.btn-quiet { color: var(--t1); font-size: 1rem; text-decoration: none; padding: var(--e2) 0; border-bottom: 1px solid var(--linha); transition: border-color 0.2s var(--ease), color 0.2s var(--ease); }
+.btn-quiet:hover { border-color: var(--ouro); color: #fff; }
+.hero-facts { margin-top: var(--e6); font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--t3); }
+
+/* ---------- 9. Movimento: só o que explica algo ---------- */
+.reveal { transform: translateY(12px); transition: opacity 0.4s var(--ease), transform 0.4s var(--ease); }
+.sidebar-nav a, .nav-links a, .search-trigger, .mark-complete-btn, .copy-btn, .menu-toggle, .back-to-top, .pager-link { transition: color 0.2s var(--ease), background-color 0.2s var(--ease), border-color 0.2s var(--ease); }
+.pager-link:hover { transform: none; box-shadow: none; border-color: var(--ouro-suave); }
+.sidebar-nav a { padding-block: var(--e2); min-height: 36px; }
+
+@media (max-width: 900px) {
+  .logo span { display: none; }
+}
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; padding: var(--e8) var(--e4) var(--e8); }
+  .hero-visual { order: 2; justify-content: flex-start; }
+  .hero-foot { order: 3; }
+  .hero-emblem { width: 120px; height: 144px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { transition: none; transform: none; }
+}
+
+@media (max-width: 640px) {
+  .status-badge, .search-trigger kbd, .search-trigger-label { display: none; }
+  .card { padding: var(--e5) var(--e4); }
+  .section-header h2 { font-size: 1.375rem; }
+}
+
+/* blocos de código e tabelas nunca alargam a página */
+.card, .content, main, .main-content { min-width: 0; }
+pre { max-width: 100%; overflow-x: auto; }
+:not(pre) > code { overflow-wrap: anywhere; }

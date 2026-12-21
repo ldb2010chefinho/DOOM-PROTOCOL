@@ -5,11 +5,11 @@ export interface Rank {
 }
 
 export const RANKS: Rank[] = [
-  { min: 0, label: 'SÚDITO' },
-  { min: 0.26, label: 'GUARDA LATVERIANO' },
-  { min: 0.51, label: 'ENGENHEIRO DO REINO' },
-  { min: 0.76, label: 'CONSELHEIRO DO TRONO' },
-  { min: 1, label: 'MESTRE DE LATVÉRIA' },
+  { min: 0, label: 'Súdito' },
+  { min: 0.26, label: 'Guarda latveriano' },
+  { min: 0.51, label: 'Engenheiro do reino' },
+  { min: 0.76, label: 'Conselheiro do trono' },
+  { min: 1, label: 'Mestre de Latvéria' },
 ];
 
 export function obterRank(fracao: number): Rank {

@@ -112,7 +112,7 @@ export default function Busca({ aberta, onFechar }: Props) {
             type="text"
             value={consulta}
             onChange={(e) => { setConsulta(e.target.value); setSelecionado(-1); }}
-            placeholder="Buscar comandos, conceitos, módulos... (ex: nmap, XSS, criptografia)"
+            placeholder="Buscar nos 17 módulos"
             autoComplete="off"
           />
           <kbd>ESC</kbd>

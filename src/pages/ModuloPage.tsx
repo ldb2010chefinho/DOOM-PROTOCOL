@@ -6,6 +6,7 @@ import { useProgresso } from '../hooks/useProgresso';
 import ConteudoHtml from '../components/ConteudoHtml';
 import Quiz from '../components/Quiz';
 import Pager from '../components/Pager';
+import { IconeCheck } from '../components/Icones';
 
 export default function ModuloPage() {
   const { num } = useParams();
@@ -36,7 +37,7 @@ export default function ModuloPage() {
               className={'mark-complete-btn' + (feito ? ' done' : '')}
               onClick={() => alternarModulo(modulo.num)}
             >
-              {feito ? 'Concluído ✓' : 'Marcar concluído'}
+              {feito ? <>Concluído <IconeCheck /></> : 'Marcar concluído'}
             </button>
           </div>
         </div>
