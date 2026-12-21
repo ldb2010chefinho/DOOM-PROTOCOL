@@ -7,10 +7,10 @@ export default function Mascara() {
 }
 
 // Atalho para desenhar a máscara com um tamanho/classe
-export function Emblema({ className }: { className: string }) {
+export function Emblema({ className, mini = false }: { className: string; mini?: boolean }) {
   return (
     <svg className={className} viewBox="0 0 200 240" role="img" aria-label="Máscara do Doctor Doom">
-      <use href="#doom-mask" />
+      <use href={mini ? '#doom-mask-mini' : '#doom-mask'} />
     </svg>
   );
 }
