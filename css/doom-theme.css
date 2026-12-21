@@ -155,3 +155,23 @@ body {
 
 /* ---------- Rodapé: aviso de projeto de fã ---------- */
 .fan-note { font-size: 0.7rem; opacity: 0.6; margin-top: 8px; letter-spacing: 0.04em; }
+
+/* ---------- Navegação entre módulos (páginas separadas) ---------- */
+.pager { display: flex; gap: 16px; margin: 48px 0 24px; }
+.pager-link {
+  flex: 1;
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 16px 20px;
+  background: var(--doom-bg-secondary);
+  border: 1px solid rgba(138, 151, 166, 0.22);
+  border-radius: 2px 12px 2px 12px;
+  color: var(--doom-text-primary);
+  text-decoration: none;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.85rem;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+.pager-link small { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--doom-gold); letter-spacing: 0.1em; text-transform: uppercase; }
+.pager-link.next { text-align: right; }
+.pager-link:hover { border-color: var(--doom-gold-soft); box-shadow: 0 0 20px rgba(46, 204, 64, 0.1); transform: translateY(-2px); }
+@media (max-width: 640px) { .pager { flex-direction: column; } }

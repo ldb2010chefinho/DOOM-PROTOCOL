@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Módulo 01 do Doom Protocol: o que é cibersegurança, tríade CIA, LGPD, tipos de hackers, ameaças digitais e boas práticas.">
+<title>Módulo 01 — Fundamentos de Cibersegurança | DOOM PROTOCOL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/base16/eighties.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/doom-theme.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='47' fill='%23000'/%3E%3Ccircle cx='50' cy='50' r='42' fill='none' stroke='%233a7d3a' stroke-width='6'/%3E%3Ccircle cx='50' cy='50' r='35' fill='none' stroke='%237a1f2d' stroke-width='6'/%3E%3Ccircle cx='50' cy='50' r='30' fill='%23050805'/%3E%3Cpath d='M50 21 L71 30.5 V52 C71 65 62 74 50 79 C38 74 29 65 29 52 V30.5 Z' fill='none' stroke='%232ecc40' stroke-width='2.5'/%3E%3Ccircle cx='50' cy='45' r='5.5' fill='none' stroke='%232ecc40' stroke-width='2.2'/%3E%3Cpath d='M45.5,49.5 L54.5,49.5 L51.5,62 L48.5,62 Z' fill='%232ecc40'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DOOM PROTOCOL | Instituto de Cibersegurança de Latvéria">
+<meta property="og:description" content="Sistema de treinamento de cibersegurança operacional — 17 módulos, do zero ao profissional, com teoria, código e projetos práticos.">
+<meta property="og:site_name" content="Doom Protocol">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="DOOM PROTOCOL | Instituto de Cibersegurança de Latvéria">
+<meta name="twitter:description" content="Sistema de treinamento de cibersegurança operacional — 17 módulos, do zero ao profissional.">
+</head>
+<body data-raiz="../" data-modulo="01">
+  <main>
+    <section class="section" id="mod01" data-mod="01">
+      <div class="section-header">
+        <h2>Módulo 01 — Fundamentos de Cibersegurança</h2>
+        <span class="section-tag">Iniciante</span>
+        <span class="est-time">~40 min</span>
+        <div class="section-progress">
+          <button class="mark-complete-btn" data-mod="01">Marcar concluído</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>1.1 O que é Cibersegurança?</h3>
+        <p>A Cibersegurança é a área responsável por proteger sistemas, redes, aplicações, bancos de dados, servidores, computadores, smartphones e informações digitais contra acessos não autorizados.</p>
+        <ul class="content-list">
+          <li>Impedir invasões e roubo de informações</li>
+          <li>Prevenir vazamentos de dados</li>
+          <li>Bloquear ataques cibernéticos e fraudes digitais</li>
+          <li>Reduzir perdas financeiras</li>
+        </ul>
+        <div class="alert">IMPORTANTE: Cibersegurança é uma das áreas da Segurança da Informação, que é mais abrangente.</div>
+      </div>
+
+      <div class="card">
+        <h3>1.2 Segurança da Informação vs. Segurança Digital</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Segurança da Informação</th><th>Segurança Digital</th></tr></thead>
+            <tbody>
+              <tr><td>Protege qualquer tipo de informação</td><td>Protege usuários, dispositivos e contas</td></tr>
+              <tr><td>Documentos físicos, digitais, verbais</td><td>Foco na internet e dispositivos conectados</td></tr>
+              <tr><td>Confidencialidade, Integridade, Disponibilidade</td><td>2FA, senhas, antivírus, Wi-Fi seguro</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>1.3 Os 3 Pilares: CIA Triad</h3>
+        <p><strong>Confidencialidade</strong> — Garantir que apenas pessoas autorizadas acessem os dados. Exemplos: CPF, senhas, dados bancários. Mecanismos: Criptografia, controle de acesso, autenticação.</p>
+        <p><strong>Integridade</strong> — Garantir que as informações não foram alteradas, apagadas ou corrompidas. Mecanismos: Hashes (SHA-256), assinaturas digitais, checksums.</p>
+        <p><strong>Disponibilidade</strong> — As informações devem estar acessíveis quando necessário. Mecanismos: Backups, redundância, DDoS protection, load balancing.</p>
+      </div>
+
+      <div class="card">
+        <h3>1.4 LGPD — Lei Geral de Proteção de Dados</h3>
+        <p>Criada para proteger dados pessoais dos cidadãos brasileiros.</p>
+        <ul class="content-list">
+          <li><strong>Direitos do titular:</strong> Saber quais dados são armazenados, solicitar correções ou exclusão, saber como os dados são utilizados, revogar consentimento</li>
+          <li><strong>Dados Sensíveis:</strong> Biometria, saúde, religião, origem racial, dados genéticos, opiniões políticas, vida sexual</li>
+          <li><strong>Bases legais:</strong> Consentimento, execução de contrato, obrigação legal, legítimo interesse, proteção da vida, estudo por órgão de pesquisa</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>1.5 Tipos de Hackers</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tipo</th><th>Descrição</th><th>Objetivo</th></tr></thead>
+            <tbody>
+              <tr><td>White Hat</td><td>Hackers éticos, contratados por empresas</td><td>Encontrar e corrigir vulnerabilidades</td></tr>
+              <tr><td>Black Hat</td><td>Criminosos digitais</td><td>Roubo, extorsão, sabotagem</td></tr>
+              <tr><td>Grey Hat</td><td>Atuam sem autorização, mas informam depois</td><td>Expor falhas (limite ético questionável)</td></tr>
+              <tr><td>Script Kiddie</td><td>Usam ferramentas prontas sem entender</td><td>Causar danos por diversão</td></tr>
+              <tr><td>Hacktivist</td><td>Ativistas digitais</td><td>Protesto político/ideológico</td></tr>
+              <tr><td>State-sponsored</td><td>Apoiados por governos</td><td>Espionagem, guerra cibernética</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>1.6 Principais Ameaças Digitais</h3>
+        <p><strong>Malware</strong> — Programas maliciosos:</p>
+        <ul class="content-list">
+          <li><strong>Vírus:</strong> Se anexam a arquivos e se replicam</li>
+          <li><strong>Worm:</strong> Se espalham sozinhos pela rede</li>
+          <li><strong>Trojan:</strong> Se disfarçam de software legítimo</li>
+          <li><strong>Spyware:</strong> Espionam atividades do usuário</li>
+          <li><strong>Ransomware:</strong> Criptografam dados e exigem resgate</li>
+          <li><strong>Adware:</strong> Exibem anúncios indesejados</li>
+          <li><strong>Rootkit:</strong> Ocultam presença no sistema</li>
+        </ul>
+        <p><strong>Phishing</strong> — Golpes que roubam informações via e-mails falsos, SMS (smishing), WhatsApp, sites clonados, QR Codes maliciosos.</p>
+        <p><strong>Engenharia Social</strong> — Golpe do falso filho, falso suporte técnico, promoções falsas, QR Codes falsos em estacionamentos.</p>
+        <p><strong>Outras ameaças:</strong> Roubo de identidade, exposição digital, DDoS, Man-in-the-Middle (MitM).</p>
+      </div>
+
+      <div class="card">
+        <h3>1.7 Boas Práticas de Proteção</h3>
+        <p><strong>FAÇA sempre:</strong></p>
+        <ul class="content-list">
+          <li>Use senhas fortes (12+ caracteres, maiúsculas, minúsculas, números, símbolos)</li>
+          <li>Ative 2FA em todas as contas possíveis</li>
+          <li>Mantenha sistemas e aplicativos atualizados</li>
+          <li>Faça backups regulares (Regra 3-2-1)</li>
+          <li>Use Wi-Fi seguro (WPA3/WPA2)</li>
+          <li>Desconfie de links e anexos suspeitos</li>
+        </ul>
+        <p><strong>NUNCA faça:</strong></p>
+        <ul class="content-list">
+          <li>Compartilhe senhas</li>
+          <li>Use Wi-Fi público sem VPN para transações</li>
+          <li>Baixe programas de fontes desconhecidas</li>
+          <li>Exponha informações pessoais desnecessariamente</li>
+          <li>Ignore alertas de segurança do navegador</li>
+        </ul>
+      </div>
+    
+      <div class="card quiz-card">
+        <h3>🎯 Checkpoint — Teste seus conhecimentos</h3>
+        <div class="quiz-container" data-quiz-mod="01"></div>
+      </div>
+    </section>
+  </main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="../js/modulos-data.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/quiz-data.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>
