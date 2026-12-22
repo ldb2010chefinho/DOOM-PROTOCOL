@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { useProgresso } from '../hooks/useProgresso';
-import { CenaDoom, CenaTrono } from './Arte';
+import { CenaTrono, DoomChamada, DoomMagia } from './Arte';
 
-// Módulo aprovado: o Doom aparece. Título novo: ele aparece no trono.
+// Módulo aprovado: alterna entre chamada e bruxaria. Título novo: o trono.
 export default function AparicaoDoom() {
   const { aprovados, rank } = useProgresso();
   const total = Object.keys(aprovados).length;
   const antes = useRef({ total, titulo: rank.label });
-  const [fala, setFala] = useState<{ titulo: string; texto: string; subiu: boolean } | null>(null);
+  const [fala, setFala] = useState<{ titulo: string; texto: string; subiu: boolean; chamada?: boolean } | null>(null);
 
   useEffect(() => {
     const anterior = antes.current;
@@ -16,7 +16,12 @@ export default function AparicaoDoom() {
     setFala(
       rank.label !== anterior.titulo
         ? { titulo: `Novo título: ${rank.label}`, texto: 'Do trono, Doom reconhece o seu avanço.', subiu: true }
-        : { titulo: 'Protocolo conquistado', texto: `Módulos aprovados: ${total}. Doom está observando.`, subiu: false },
+        : {
+            titulo: total % 2 ? 'Chamada de Latvéria' : 'Protocolo conquistado',
+            texto: `Módulos aprovados: ${total}. Doom está observando.`,
+            subiu: false,
+            chamada: total % 2 === 1,
+          },
     );
   }, [total, rank.label]);
 
@@ -30,12 +35,12 @@ export default function AparicaoDoom() {
 
   return (
     <aside className={'aparicao' + (fala.subiu ? ' grande' : '')} role="status">
-      {fala.subiu ? <CenaTrono /> : <CenaDoom />}
+      {fala.subiu ? <CenaTrono /> : fala.chamada ? <DoomChamada /> : <DoomMagia />}
       <div className="aparicao-fala">
         <strong>{fala.titulo}</strong>
         {fala.texto}
         <br />
-        <button type="button" onClick={() => setFala(null)}>Fechar</button>
+        <button type="button" onClick={() => setFala(null)}>{fala.chamada ? 'Encerrar' : 'Fechar'}</button>
       </div>
     </aside>
   );

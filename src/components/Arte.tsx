@@ -19,6 +19,26 @@ export function CenaDoom() {
   );
 }
 
+// Só o rosto, recortado do mesmo desenho
+export function DoomChamada() {
+  return (
+    <div className="sprite doom-chamada">
+      <img src={cenaDoom} alt="Doctor Doom em uma chamada" />
+    </div>
+  );
+}
+
+// O mesmo desenho, com bruxaria por cima
+export function DoomMagia() {
+  return (
+    <div className="doom-magia">
+      <CenaDoom />
+      <i className="orbe esquerda" aria-hidden="true" />
+      <i className="orbe direita" aria-hidden="true" />
+    </div>
+  );
+}
+
 export function CenaTrono() {
   return (
     <div className="cena-trono">
