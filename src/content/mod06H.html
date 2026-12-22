@@ -1,0 +1,131 @@
+<div class="card">
+        <h3>Antes de começar</h3>
+        <p><strong>Ao final você consegue:</strong></p>
+        <ul class="content-list">
+          <li>Ler uma requisição e uma resposta HTTP linha por linha</li>
+          <li>Saber o que cada método e cada faixa de código de status indica</li>
+          <li>Explicar como um site lembra que você fez login</li>
+          <li>Observar o tráfego com o navegador e com o curl</li>
+        </ul>
+        <p>Pense num restaurante: você (o <strong>cliente</strong>) faz um pedido, a cozinha (o <strong>servidor</strong>) devolve um prato ou diz por que não dá. HTTP é o formato combinado desses pedidos e respostas.</p>
+      </div>
+
+<div class="card">
+        <h3>1. O endereço (URL)</h3>
+        <pre data-lang="text"><code class="language-plaintext">https://loja.exemplo:443/produtos?id=15#fotos</code></pre>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Parte</th><th>No exemplo</th><th>Para quê</th></tr></thead>
+            <tbody>
+              <tr><td>Esquema</td><td>https</td><td>Como conversar</td></tr>
+              <tr><td>Host</td><td>loja.exemplo</td><td>Com quem (o DNS traduz para um IP)</td></tr>
+              <tr><td>Porta</td><td>443</td><td>Padrão do HTTPS; no HTTP é 80</td></tr>
+              <tr><td>Caminho</td><td>/produtos</td><td>Qual recurso</td></tr>
+              <tr><td>Consulta</td><td>id=15</td><td>Parâmetros, que o usuário pode alterar</td></tr>
+              <tr><td>Fragmento</td><td>fotos</td><td>Fica no navegador, não é enviado ao servidor</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+<div class="card">
+        <h3>2. Requisição e resposta</h3>
+        <p>A requisição tem uma linha inicial, cabeçalhos, uma linha em branco e, às vezes, um corpo:</p>
+        <pre data-lang="http"><code class="language-http">POST /login HTTP/1.1
+Host: loja.exemplo
+Content-Type: application/x-www-form-urlencoded
+
+usuario=ana&amp;senha=exemplo</code></pre>
+        <p>A resposta segue a mesma ideia, começando pelo código de status:</p>
+        <pre data-lang="http"><code class="language-http">HTTP/1.1 302 Found
+Location: /painel
+Set-Cookie: sessao=abc123; HttpOnly; Secure; SameSite=Lax</code></pre>
+      </div>
+
+<div class="card">
+        <h3>3. Métodos</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Método</th><th>Intenção</th></tr></thead>
+            <tbody>
+              <tr><td>GET</td><td>Buscar. Não deve alterar nada</td></tr>
+              <tr><td>POST</td><td>Enviar dados ou criar</td></tr>
+              <tr><td>PUT</td><td>Substituir um recurso</td></tr>
+              <tr><td>PATCH</td><td>Alterar parte de um recurso</td></tr>
+              <tr><td>DELETE</td><td>Apagar</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>O método é só a intenção: quem confere se você pode fazer aquilo é o servidor.</p>
+      </div>
+
+<div class="card">
+        <h3>4. Códigos de status</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Código</th><th>Significado</th></tr></thead>
+            <tbody>
+              <tr><td>200 / 201</td><td>Deu certo / criado</td></tr>
+              <tr><td>301 / 302</td><td>Redirecionamento permanente / temporário</td></tr>
+              <tr><td>400</td><td>Requisição mal formada</td></tr>
+              <tr><td>401</td><td>Falta se autenticar</td></tr>
+              <tr><td>403</td><td>Sem permissão para isso</td></tr>
+              <tr><td>404</td><td>Não encontrado</td></tr>
+              <tr><td>429</td><td>Pedidos demais em pouco tempo</td></tr>
+              <tr><td>500</td><td>Erro no servidor</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="alert">Num log, muitos 401 seguidos podem indicar tentativa de adivinhar senha. Muitos 404 em sequência podem indicar alguém procurando pastas escondidas.</div>
+      </div>
+
+<div class="card">
+        <h3>5. Cabeçalhos, cookies e sessão</h3>
+        <p>O HTTP não lembra de você entre um pedido e outro. Para isso, o servidor cria uma <strong>sessão</strong> e manda o identificador num <strong>cookie</strong>, que o navegador devolve a cada pedido. É como a pulseira de um evento: quem a tiver, entra.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Marca do cookie</th><th>O que faz</th></tr></thead>
+            <tbody>
+              <tr><td>HttpOnly</td><td>O JavaScript da página não consegue ler</td></tr>
+              <tr><td>Secure</td><td>Só viaja por HTTPS</td></tr>
+              <tr><td>SameSite</td><td>Limita o envio em pedidos vindos de outros sites</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>HTTPS</strong> é o HTTP dentro de um túnel TLS: protege o conteúdo no caminho. Ele não garante que o site seja honesto nem que o código dele seja seguro.</p>
+      </div>
+
+<div class="card">
+        <h3>6. Mão na massa</h3>
+        <p>Suba um servidor de teste no seu próprio computador (no Windows, use <code>python</code> no lugar de <code>python3</code>):</p>
+        <pre data-lang="bash"><code class="language-bash">python3 -m http.server 8000 --bind 127.0.0.1</code></pre>
+        <p>Em outro terminal, veja a conversa completa. Linhas com <code>&gt;</code> foram enviadas e com <code>&lt;</code> foram recebidas:</p>
+        <pre data-lang="bash"><code class="language-bash">curl -v http://127.0.0.1:8000/
+curl -v http://127.0.0.1:8000/nao-existe</code></pre>
+        <p>No navegador, aperte <code>F12</code>, abra a aba <strong>Rede</strong> (Network), recarregue a página e clique num item para ver os cabeçalhos.</p>
+      </div>
+
+<div class="card">
+        <h3>7. Erros comuns</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Confusão</th><th>Correção</th></tr></thead>
+            <tbody>
+              <tr><td>401 e 403 são a mesma coisa</td><td>401: não sei quem você é. 403: sei, mas não pode</td></tr>
+              <tr><td>POST é seguro porque não aparece na URL</td><td>Sem HTTPS, o corpo viaja legível</td></tr>
+              <tr><td>Se o botão está escondido, ninguém usa a função</td><td>O pedido pode ser feito sem o botão; o servidor precisa conferir</td></tr>
+              <tr><td>Cadeado significa site confiável</td><td>Significa só conexão cifrada com aquele domínio</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+<div class="card">
+        <h3>8. Exercícios</h3>
+        <p><strong>A.</strong> Rode os dois comandos curl e anote o código de status de cada um. Por que são diferentes?</p>
+        <details><summary>Dica</summary><p>Procure a primeira linha que começa com <code>&lt;</code>.</p></details>
+        <p><strong>B.</strong> Na aba Rede, abra um site que você usa e encontre 3 cabeçalhos da resposta. Pesquise o que fazem.</p>
+        <details><summary>Dica</summary><p>Comece por Content-Type, Cache-Control e Set-Cookie. Não copie valores de cookies para lugar nenhum.</p></details>
+        <p><strong>C.</strong> Explique em 3 frases, como se fosse para um amigo, como um site sabe que você já fez login.</p>
+        <details><summary>Dica</summary><p>Use as palavras sessão, cookie e pedido.</p></details>
+      </div>

@@ -58,6 +58,13 @@ export const quizData: Record<string, Pergunta[]> = {
     { q: "Qual biblioteca é usada para fazer requisições HTTP de forma simples?", options: ["requests", "csv", "struct", "textwrap"], correct: 0, explain: "requests facilita chamadas GET e POST." },
     { q: "O que o MD5 de uma senha NÃO oferece?", options: ["Proteção adequada para armazenar senhas", "Um resultado de tamanho fixo", "O mesmo resultado para a mesma entrada", "Um texto em hexadecimal"], correct: 0, explain: "Senhas devem usar funções lentas com sal, como PBKDF2 ou Argon2." }
   ],
+  "06H": [
+    { q: "Qual código indica que o servidor não sabe quem você é e exige autenticação?", options: ["401", "403", "404", "200"], correct: 0, explain: "401 pede autenticação; 403 é quando a identidade é conhecida mas não há permissão." },
+    { q: "Como um site costuma lembrar que você fez login?", options: ["Com um identificador de sessão guardado num cookie", "O HTTP lembra sozinho de cada visitante", "Pelo nome do seu computador", "Guardando sua senha na URL"], correct: 0, explain: "O HTTP não guarda estado; o cookie de sessão é reenviado a cada pedido." },
+    { q: "O que a marca HttpOnly de um cookie faz?", options: ["Impede que o JavaScript da página leia o cookie", "Obriga o site a usar HTTP sem cifra", "Apaga o cookie ao fechar a aba", "Cifra o banco de dados"], correct: 0, explain: "Isso reduz o estrago de um XSS sobre o cookie de sessão." },
+    { q: "Um log mostra centenas de 404 em sequência vindos do mesmo IP. Qual suspeita?", options: ["Alguém procurando páginas ou pastas escondidas", "O site está mais rápido", "Um backup terminou", "O certificado foi renovado"], correct: 0, explain: "Ferramentas de enumeração testam muitos caminhos que não existem." },
+    { q: "Qual parte da URL não é enviada ao servidor?", options: ["O fragmento, depois do #", "O caminho", "A consulta, depois do ?", "O host"], correct: 0, explain: "O fragmento é usado só pelo navegador." }
+  ],
   "07": [
     { q: "Qual vulnerabilidade permite injetar scripts maliciosos que rodam no navegador da vítima?", options: ["SQL Injection", "XSS", "CSRF", "SSRF"], correct: 1, explain: "XSS (Cross-Site Scripting) injeta e executa script no contexto do navegador da vítima." },
     { q: "Qual é a defesa primária contra SQL Injection?", options: ["Escapar HTML", "Prepared Statements", "Usar cookies HttpOnly", "Aumentar o timeout"], correct: 1, explain: "Prepared Statements separam código SQL de dados, prevenindo a injeção na origem." },

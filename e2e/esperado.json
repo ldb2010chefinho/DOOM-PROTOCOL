@@ -70,5 +70,9 @@
  "mod01L": {
   "titulo": "Módulo 01L — Monte seu Laboratório",
   "cards": 8
+ },
+ "mod06H": {
+  "titulo": "Módulo 06H — Como a Web Funciona: HTTP",
+  "cards": 9
  }
 }

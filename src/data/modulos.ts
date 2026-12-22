@@ -4,7 +4,7 @@
 export type ClasseTag = '' | 'danger' | 'gold';
 
 export interface Modulo {
-  num: string;            // "01", "01L" (laboratório), "02" ... "17"
+  num: string;            // "01", "01L" (laboratório), "02" ... "06", "06H" (HTTP), "07" ... "17"
   titulo: string;         // título curto (cards do índice)
   tituloCompleto: string; // título da página ("Módulo 01 — ...")
   nivel: string;          // texto da etiqueta
@@ -21,6 +21,7 @@ export const MODULOS: Modulo[] = [
   { num: "04", titulo: "Redes de Computadores", tituloCompleto: "Módulo 04 — Redes de Computadores", nivel: "Iniciante", classe: "", rotulo: "Iniciante", tempo: "~50 min" },
   { num: "05", titulo: "Programação para Segurança", tituloCompleto: "Módulo 05 — Programação para Segurança", nivel: "Intermediário", classe: "", rotulo: "Interm.", tempo: "~20 min" },
   { num: "06", titulo: "Python Completo para Segurança", tituloCompleto: "Módulo 06 — Python Completo para Segurança", nivel: "Intermediário", classe: "", rotulo: "Interm.", tempo: "~90 min" },
+  { num: "06H", titulo: "Como a Web Funciona: HTTP", tituloCompleto: "Módulo 06H — Como a Web Funciona: HTTP", nivel: "Intermediário", classe: "", rotulo: "Interm.", tempo: "~50 min" },
   { num: "07", titulo: "Segurança Web", tituloCompleto: "Módulo 07 — Segurança Web", nivel: "Intermediário", classe: "", rotulo: "Interm.", tempo: "~55 min" },
   { num: "08", titulo: "Ethical Hacking e Pentest", tituloCompleto: "Módulo 08 — Ethical Hacking e Pentest", nivel: "Interm → Avançado", classe: "danger", rotulo: "Interm.+", tempo: "~65 min" },
   { num: "09", titulo: "Linux Avançado para Segurança", tituloCompleto: "Módulo 09 — Linux Avançado para Segurança", nivel: "Intermediário", classe: "", rotulo: "Interm.", tempo: "~45 min" },
