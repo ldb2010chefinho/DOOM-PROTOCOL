@@ -247,6 +247,7 @@ header .titulo-explica { position: absolute; right: 0; top: calc(100% + 8px); wi
 .caminho .atual a { color: var(--ouro); font-weight: 600; }
 .backup { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--e3); margin: var(--e6) 0; color: var(--t2); font-size: 0.875rem; text-align: center; }
 .backup p { flex-basis: 100%; margin: 0; }
+.backup a { color: var(--ouro); }
 .backup p:empty { display: none; }
 .backup button, .backup label { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--e4); border: 1px solid var(--linha); border-radius: 6px; background: none; color: var(--t1); cursor: pointer; font: inherit; }
 .backup input { position: absolute; opacity: 0; width: 1px; height: 1px; }
