@@ -1,0 +1,70 @@
+{
+ "mod02": {
+  "titulo": "Módulo 02 — Hardware e Arquitetura",
+  "cards": 2
+ },
+ "mod03": {
+  "titulo": "Módulo 03 — Sistemas Operacionais",
+  "cards": 5
+ },
+ "mod04": {
+  "titulo": "Módulo 04 — Redes de Computadores",
+  "cards": 7
+ },
+ "mod05": {
+  "titulo": "Módulo 05 — Programacao para Seguranca",
+  "cards": 2
+ },
+ "mod06": {
+  "titulo": "Módulo 06 — Python Completo para Seguranca",
+  "cards": 5
+ },
+ "mod07": {
+  "titulo": "Módulo 07 — Seguranca Web",
+  "cards": 5
+ },
+ "mod08": {
+  "titulo": "Módulo 08 — Ethical Hacking e Pentest",
+  "cards": 4
+ },
+ "mod09": {
+  "titulo": "Módulo 09 — Linux Avancado para Seguranca",
+  "cards": 2
+ },
+ "mod10": {
+  "titulo": "Módulo 10 — Projetos Praticos de Programacao",
+  "cards": 5
+ },
+ "mod11": {
+  "titulo": "Modulo 11 — Banco de Dados & SQL",
+  "cards": 2
+ },
+ "mod12": {
+  "titulo": "Modulo 12 — Criptografia Aplicada",
+  "cards": 3
+ },
+ "mod13": {
+  "titulo": "Módulo 13 — Cloud Security",
+  "cards": 3
+ },
+ "mod14": {
+  "titulo": "Módulo 14 — Blue Team & SOC",
+  "cards": 4
+ },
+ "mod15": {
+  "titulo": "Módulo 15 — Red Team Avançado",
+  "cards": 3
+ },
+ "mod16": {
+  "titulo": "Módulo 16 — Projetos Completos (Checklist Profissional)",
+  "cards": 1
+ },
+ "mod17": {
+  "titulo": "Módulo 17 — Roadmap de Carreira",
+  "cards": 3
+ },
+ "mod01": {
+  "titulo": "Módulo 01 — Fundamentos de Cibersegurança",
+  "cards": 7
+ }
+}
