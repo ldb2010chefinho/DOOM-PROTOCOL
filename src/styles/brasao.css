@@ -1,0 +1,24 @@
+/* Hero: a máscara ganha chão e um brasão atrás, em vez de flutuar no vazio */
+.hero-visual { position: relative; align-items: center; min-height: 340px; isolation: isolate; }
+.hero-brasao {
+  position: absolute; width: 300px; height: 360px; left: 50%; top: 46%;
+  transform: translate(-50%, -50%); opacity: 0.22; z-index: -1;
+}
+.hero-visual::before { /* chão: sombra elíptica sob a máscara */
+  content: ''; position: absolute; left: 50%; bottom: 10px; width: 280px; height: 34px;
+  transform: translateX(-50%); z-index: -1;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.75), transparent 70%);
+}
+.hero-visual::after { /* filete dourado do pedestal */
+  content: ''; position: absolute; left: 50%; bottom: 22px; width: 220px; height: 1px;
+  transform: translateX(-50%); z-index: -1;
+  background: linear-gradient(90deg, transparent, var(--ouro-suave), transparent);
+}
+.hero-emblem { position: relative; z-index: 1; }
+
+/* Logo: máscara e brasão se alternam com fusão suave */
+.logo-troca { position: relative; display: inline-block; width: 30px; height: 36px; flex-shrink: 0; }
+.logo-troca .logo-emblem { position: absolute; inset: 0; width: 30px; height: 36px; transition: opacity 0.8s ease; }
+.logo-troca .oculto { opacity: 0; }
+@media (max-width: 768px) { .hero-brasao { width: 200px; height: 240px; } .hero-visual { min-height: 220px; } .hero-visual::before { width: 180px; } }
+@media (prefers-reduced-motion: reduce) { .logo-troca .logo-emblem { transition: none; } }
