@@ -51,13 +51,16 @@
       <path d="M56 112 L90 146" fill="none" stroke="#10151b" stroke-opacity=".55" stroke-width="1.3"/>
       <path d="M57 113.4 L91 147.4" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width=".8"/>
       <path d="M88 134 L78 158" fill="none" stroke="#10151b" stroke-opacity=".5" stroke-width="1.2"/>
-      <path d="M64 60 Q82 54 100 53" fill="none" stroke="#10151b" stroke-opacity=".3" stroke-width="1"/>
+      <path d="M98 50 L81 84 M86 48 L65 79" fill="none" stroke="#10151b" stroke-opacity=".55" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M99.2 50.5 L82.2 84.5 M87.2 48.6 L66.2 79.6" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width=".8" stroke-linecap="round"/>
 
       <!-- sombra sob a sobrancelha -->
       <path d="M52 94 L99 110 L99 120 L56 104 Z" fill="#000" opacity=".5" filter="url(#dm-blur-s)"/>
       <!-- sobrancelha: ressalto grosso em V aberto -->
       <path d="M50 80 L99 97 L99 110 L52 94 Z" fill="url(#dm-steel-dark)" stroke="#0b1015" stroke-width="1.5" stroke-linejoin="round"/>
       <path d="M51 80.9 L98 97.6" stroke="#dfe7ee" stroke-opacity=".55" stroke-width="1"/>
+      <path d="M62 98 L99 108 L99 113 L67 105 L67 122 L62.5 121.5 Z" fill="#2b333c" stroke="#0b1015" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M62.6 99 L98 108.6" stroke="#dfe7ee" stroke-opacity=".4" stroke-width=".8"/>
       <!-- órbita na sombra e olho anguloso (cerca de 22 x 9) -->
       <path d="M67 102 L98 111 L98 125 L71 119 Z" fill="#04080a"/>
       <circle class="doom-eye" cx="83" cy="113" r="12" fill="url(#dm-eye)"/>
@@ -79,12 +82,12 @@
 
   <symbol id="doom-mask" viewBox="0 0 200 240">
     <!-- capuz e capa (verde-escuro) -->
-    <path d="M100 24 C60 24 32 48 26 90 C21 122 16 152 6 182 L2 238 L198 238 L194 182 C184 152 179 122 174 90 C168 48 140 24 100 24 Z" fill="url(#dm-hood)" stroke="#030d05" stroke-width="2"/>
+    <path d="M100 12 C90 28 58 30 34 56 C28 66 26 78 26 90 C21 122 16 152 6 182 L2 238 L198 238 L194 182 C184 152 179 122 174 90 C174 76 172 66 166 56 C142 30 110 28 100 12 Z" fill="url(#dm-hood)" stroke="#030d05" stroke-width="2"/>
     <path d="M30 100 C36 140 28 196 20 238 L44 238 C44 190 52 146 42 104 Z" fill="url(#dm-fold)"/>
     <g transform="translate(200 0) scale(-1 1)"><path d="M30 100 C36 140 28 196 20 238 L44 238 C44 190 52 146 42 104 Z" fill="url(#dm-fold)"/></g>
-    <path d="M100 26 C64 26 38 48 30 88" fill="none" stroke="#7aa95c" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"/>
-    <path d="M100 25 C62 25 34 48 28 90 C23 122 18 152 8 182" fill="none" stroke="#9cc77e" stroke-opacity=".75" stroke-width="2.2" stroke-linecap="round"/>
-    <path d="M100 25 C138 25 166 48 172 90" fill="none" stroke="#9cc77e" stroke-opacity=".22" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M100 14 C90 30 60 32 37 58 C32 68 30 78 30 88" fill="none" stroke="#7aa95c" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"/>
+    <path d="M100 13 C90 29 58 31 35 57 C29 67 28 78 28 90 C23 122 18 152 8 182" fill="none" stroke="#9cc77e" stroke-opacity=".75" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M100 13 C110 29 142 31 165 57 C171 67 172 78 172 90" fill="none" stroke="#9cc77e" stroke-opacity=".22" stroke-width="1.6" stroke-linecap="round"/>
     <!-- abertura sombria do capuz -->
     <use href="#dm-open" fill="#020805"/>
     <use href="#dm-open" fill="none" stroke="#3e915b" stroke-opacity=".4" stroke-width="1.3"/>
@@ -108,6 +111,7 @@
     <use href="#dm-side"/>
     <use href="#dm-side" transform="translate(200 0) scale(-1 1)"/>
 
+    <path d="M96.5 95 L100 108 L103.5 95 Z" fill="#05090c" stroke="#0b1015" stroke-width=".8" stroke-linejoin="round"/>
     <!-- nariz: triangular, reto, com facetas duras (cerca de 33 de altura, 19 de base) -->
     <path d="M100 106 L90 137 L100 141 L110 137 Z" fill="#5a6672" stroke="#10151b" stroke-width="1.2" stroke-linejoin="round"/>
     <path d="M100 108 L91.6 136 L100 139 Z" fill="#c7d1da" opacity=".5"/>
@@ -131,7 +135,7 @@
 
   <!-- versão simplificada para ícones pequenos: só formas grandes e linhas grossas -->
   <symbol id="doom-mask-mini" viewBox="0 0 200 240">
-    <path d="M100 24 C60 24 32 48 26 90 C21 122 16 152 6 182 L2 238 L198 238 L194 182 C184 152 179 122 174 90 C168 48 140 24 100 24 Z" fill="url(#dm-hood)" stroke="#9cc77e" stroke-width="5" stroke-opacity=".8"/>
+    <path d="M100 12 C90 28 58 30 34 56 C28 66 26 78 26 90 C21 122 16 152 6 182 L2 238 L198 238 L194 182 C184 152 179 122 174 90 C174 76 172 66 166 56 C142 30 110 28 100 12 Z" fill="url(#dm-hood)" stroke="#9cc77e" stroke-width="5" stroke-opacity=".8"/>
     <use href="#dm-open" fill="#020805"/>
     <path d="M30 176 H170 L190 238 H10 Z" fill="#2b333c" stroke="#0b1015" stroke-width="4"/>
     <use href="#dm-face" fill="url(#dm-steel)" stroke="#0b1015" stroke-width="4" stroke-linejoin="round"/>
