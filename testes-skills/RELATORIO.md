@@ -68,21 +68,25 @@ padding 20/20/18, gap 10, cantos assimétricos 2/12/2/12, check de 20 px a 16 px
 - Ressalva: o kit da skill vem em inglês e com texto fixo (`NOTES:`); traduzi no script de montagem.
   Levou algumas iterações para as vistas não se sobreporem. Fonte Arimo cai para Helvetica/Arial offline.
 
-## 4. pixelcore — guardião do castelo (rodada 3)
+## 4. pixelcore — trupe de guardiões (rodada 4, fluxo completo)
 
-Fonte: `xikhar/pixelcore`, pasta `skills/pixelcore`, lida do disco. Nada de chaves, envio de dados ou exclusão no SKILL.md nem
-nos scripts que usei (`selftest`, `new-project`, `serve` local, `shot`).
-Entrega em `testes-skills/pixelcore/guardiao/`: `guardiao-patrulha.gif` (8 quadros-chave de um ciclo de caminhada),
-`shots/folha.png` (4 vistas + ciclo), `main.js` (a cena), `DECISIONS.md`. Personagem original: elmo de aço com penacho verde,
-viseira dourada, tabardo verde-escuro e alabarda. Sem personagens da Marvel.
+Fonte: `xikhar/pixelcore`, `skills/pixelcore`, lida do disco. Pedido: refinar e refazer o teste inteiro; guardiões inspirados em
+sentinelas mecânicas e feiticeiras da Latveria, bruxa com máscara cinza. Resultado em `testes-skills/pixelcore/guardioes/`:
+`patrulha.gif` e `patrulha.mp4` (40 quadros, ciclo de 4 s), `folha-vistas.png` (4 vistas de cada), `main.js`, `DECISIONS.md`.
 
-Ressalvas honestas: o WebGL2 do ambiente é por software (SwiftShader). Com a folha em 320×320 a página nunca ficou pronta
-(240 s); reduzi para 192×160 e cada quadro levou ~11 s, então entreguei quadros-chave em GIF como combinado, sem vídeo.
-Não rodei as rodadas `round.mjs` até `--handover` (orçamento de 30 min com olhadas por região): é o fluxo que a skill chama de
-obrigatório, e não o cumpri. O tabardo verde só ficou legível depois de trocar `top`/`over`; o ponto de contato dos pés e a
-haste da alabarda atravessando o corpo na vista frontal ainda poderiam ser refinados. A pasta `engine/` (146 arquivos) foi removida
-do commit; `new-project.mjs --kind character` a recria.
+- **Autômato de aço:** cúpula riveteada, duas lentes verdes, antena, ombros de placa, pernas de ferro.
+- **Bruxa:** capuz cônico verde, **máscara cinza de aço** com olhos dourados, manto longo, cajado com argola dourada.
+- Dois originais; nada copiado de personagem da Marvel.
 
+Fluxo da skill seguido: relógio (45 min), `DECISIONS.md`, 8 rodadas de olhar com notas, lista de olhar toda marcada, `--complete`,
+captura com `record.mjs --gif`, checagem de laço e `--handover`.
+**Medido:** laço fecha (`SEAM OK`, t=T idêntico a t=0). Autômato: todas as vistas leem. Bruxa: frente, lado e costas leem; a vista
+**3/4 reprova** o teste de rosto da skill (olho dourado sobre máscara cinza, sem marca mais escura que a pele) e, no clipe, o rosto
+falha em 50 % das amostras (era 100 % antes da máscara). As pernas da bruxa ficam sob o manto (intencional).
+**Não cumprido:** o `--handover` foi **antecipado** (min 27 de 45, status NOT DONE), porque em WebGL por software cada rodada leva
+~35 s e cada captura ~125 s, e você tinha autorizado poucos quadros se fosse lento. Frame de 192×160 (320×320 nunca ficou pronto).
+Na rodada anterior (guarda de alabarda) ajustei visor, ombreiras e capa; foi substituída pela trupe, e a pasta `guardiao/` saiu.
+A pasta `engine/` não foi commitada; `new-project.mjs --kind character` a recria e `main.js` roda nela (`?anim=1` para a caminhada).
 
 ## 5. anatomy — handshake TCP
 
