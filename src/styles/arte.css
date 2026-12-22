@@ -296,7 +296,7 @@ header::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; b
 .licao-onde a { color: inherit; display: inline-flex; align-items: center; min-height: 44px; }
 .barra-baixo { display: none; }
 @media (max-width: 768px) {
-  .barra-baixo { display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; inset: auto 0 0; z-index: 900; background: #08100b; border-top: 2px solid #1f5c35; padding-bottom: env(safe-area-inset-bottom); }
+  .barra-baixo { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; position: fixed; inset: auto 0 0; z-index: 900; background: #08100b; border-top: 2px solid #1f5c35; padding-bottom: env(safe-area-inset-bottom); }
   .barra-baixo a, .barra-baixo button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 58px; border: 0; background: none; color: var(--t2); font: inherit; font-size: 0.75rem; text-decoration: none; cursor: pointer; }
   .barra-baixo .active { color: var(--ouro); box-shadow: inset 0 3px var(--ouro); }
   .barra-baixo :focus-visible { outline-offset: -3px; }
@@ -309,3 +309,16 @@ header::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; b
   header .status-badge, .nav-links svg, .search-trigger kbd, .search-trigger-label { display: none; }
   .nav-links { gap: 0; }
 }
+
+/* Conta */
+.conta { max-width: 760px; --px: 1px; }
+.conta-entrada { display: flex; gap: var(--e6); align-items: center; margin-bottom: var(--e8); }
+.conta-entrada > div { flex: 1; min-width: 0; }
+.conta-entrada p { margin: var(--e3) 0; overflow-wrap: anywhere; }
+.conta-nota { color: var(--t3); font-size: 0.875rem; }
+.conta-aviso { color: var(--ouro); }
+.conta-aviso:empty { display: none; }
+.conta .bloco h2 { font-size: 1.125rem; margin-bottom: var(--e3); }
+.conta-apagar { min-height: 44px; margin-top: var(--e3); padding: 0 var(--e4); border: 1px solid #a33a32; border-radius: 6px; background: none; color: #f0908a; font: inherit; cursor: pointer; }
+.btn-primary:disabled { opacity: 0.6; cursor: wait; }
+@media (max-width: 640px) { .conta-entrada { flex-direction: column; align-items: flex-start; } }

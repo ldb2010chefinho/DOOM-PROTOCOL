@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // cada pessoa só alcança o próprio documento, e só com os campos conhecidos
+    match /progresso/{uid} {
+      function dono() { return request.auth != null && request.auth.uid == uid; }
+      function texto(campo) {
+        return !(campo in request.resource.data)
+          || (request.resource.data[campo] is string && request.resource.data[campo].size() < 100000);
+      }
+      allow get, delete: if dono();
+      allow create, update: if dono()
+        && request.resource.data.keys().hasOnly(['progressoModulos', 'quizAnswers', 'aprovados', 'diario', 'maquina', 'licoes', 'revisao', 'atualizado'])
+        && request.resource.data.atualizado == request.time
+        && texto('progressoModulos') && texto('quizAnswers') && texto('aprovados') && texto('diario')
+        && texto('maquina') && texto('licoes') && texto('revisao');
+    }
+  }
+}

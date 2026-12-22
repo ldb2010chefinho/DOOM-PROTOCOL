@@ -351,3 +351,21 @@ Abra o site publicado e escolha **Instalar app** (Chrome e Edge, no PC ou Androi
 ## Publicar na Vercel
 
 Em vercel.com, **Add New → Project**, importe este repositório e clique em **Deploy**. A Vercel reconhece o Vite sozinha.
+
+## Conta (login com Google)
+
+A conta é opcional. O `localStorage` continua sendo a base; quem entra tem o progresso combinado com o Firestore.
+
+- `src/config/firebase.ts`: dados públicos do projeto. Com `null`, a página Conta não aparece.
+- `src/lib/mesclar.ts`: junta dois aparelhos comparando com o último estado em comum.
+- `src/lib/nuvem.ts` e `sdk.ts`: quando sincronizar, e a conversa com o Firebase (baixado só por quem usa).
+- `firestore.rules`: cada pessoa só alcança o próprio documento. Mudou aqui? Publique também no console do Firebase.
+
+Testes, com o emulador (Java 21 e `firebase-tools` 14), sem tocar no projeto real:
+
+```bash
+node --experimental-strip-types e2e/mesclar.mjs
+VITE_EMULADOR=1 npx vite build --outDir dist-emu
+npx vite preview --outDir dist-emu --port 4323
+firebase emulators:exec --project demo-doom --only auth,firestore "node e2e/conta.cjs"
+```
