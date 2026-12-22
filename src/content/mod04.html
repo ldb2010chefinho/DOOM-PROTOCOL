@@ -9,8 +9,8 @@
               <tr><td>5</td><td>Sessao</td><td>Gerenciamento de sessoes</td><td>NetBIOS, RPC</td></tr>
               <tr><td>4</td><td>Transporte</td><td>Entrega confiavel de dados</td><td>TCP, UDP</td></tr>
               <tr><td>3</td><td>Rede</td><td>Enderecamento e roteamento</td><td>IP, ICMP, OSPF</td></tr>
-              <tr><td>2</td><td>Enlace de Dados</td><td>Transmissao entre nos</td><td>Ethernet, Wi-Fi (802.11), ARP</td></tr>
-              <tr><td>1</td><td>Fisica</td><td>Sinais eletricos/opticos</td><td>Cabos, hubs, switches</td></tr>
+              <tr><td>2</td><td>Enlace de Dados</td><td>Transmissao entre nos</td><td>Ethernet, Wi-Fi (802.11), ARP, switches</td></tr>
+              <tr><td>1</td><td>Fisica</td><td>Sinais eletricos/opticos</td><td>Cabos, hubs</td></tr>
             </tbody>
           </table>
         </div>
@@ -34,10 +34,10 @@
 <div class="card">
         <h3>4.3 Enderecamento IP</h3>
         <p><strong>IPv4</strong> — 32 bits, formato decimal pontuado: 192.168.1.1. Classes de rede: A, B, C, D (multicast), E (experimental). Enderecos privados: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16</p>
-        <p><strong>IPv6</strong> — 128 bits, formato hexadecimal: 2001:0db8:85a3::8a2e:0370:7334. Espaco de enderecamento muito maior. Nativamente mais seguro (IPsec integrado).</p>
+        <p><strong>IPv6</strong> — 128 bits, formato hexadecimal: 2001:0db8:85a3::8a2e:0370:7334. Espaco de enderecamento muito maior. Suporta IPsec, mas ele nao vem ligado sozinho; IPv6 mal configurado tambem e um risco.</p>
         <p><strong>Mascara de Sub-rede e CIDR</strong></p>
         <pre data-lang="bash"><code class="language-bash">192.168.1.0/24  -&gt;  256 IPs (254 hosts)
-192.168.1.0/16  -&gt;  65.536 IPs
+192.168.0.0/16  -&gt;  65.536 IPs (65.534 hosts)
 10.0.0.0/8      -&gt;  16.777.216 IPs</code></pre>
       </div>
 

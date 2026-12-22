@@ -76,7 +76,7 @@ export default function Home() {
           <div className="alert">
             <strong>Aviso legal:</strong> todo o conteúdo deste protocolo é destinado a ambientes autorizados,
             laboratórios próprios e plataformas de prática (CTFs, labs de pentest). Testar sistemas sem autorização
-            explícita é crime previsto na Lei 12.737/2012 e no Marco Civil da Internet.
+            explícita é crime (art. 154-A do Código Penal, criado pela Lei 12.737/2012 e agravado pela Lei 14.155/2021).
           </div>
         </div>
       </section>

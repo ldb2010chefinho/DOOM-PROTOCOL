@@ -21,10 +21,10 @@
 
 # Encoding de comandos (o que um SOC deve saber identificar em logs)
 $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes("whoami"))
-# powershell -enc <base64> costuma ser sinalizado por EDRs modernos
+# powershell -enc &lt;base64&gt; costuma ser sinalizado por EDRs modernos
 
 # Living Off The Land (LOLBins) — binarios legitimos usados de forma maliciosa
-# Defensores devem monitorar uso anomalo de: certutil, bitsadmin, mshta, regsvr32</base64></code></pre>
+# Defensores devem monitorar uso anomalo de: certutil, bitsadmin, mshta, regsvr32</code></pre>
       </div>
 
 <div class="card">

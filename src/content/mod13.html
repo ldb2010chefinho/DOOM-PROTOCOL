@@ -17,12 +17,12 @@
         <h3>13.2 Segurança em AWS (exemplos aplicáveis a Azure/GCP)</h3>
         <pre data-lang="bash"><code class="language-bash"># AWS CLI — Auditoria de segurança básica
 
-# Listar buckets S3 públicos
+# Listar TODOS os buckets S3 e conferir o bloqueio publico de cada um
 aws s3api list-buckets
 aws s3api get-public-access-block --bucket nome-do-bucket
 
 # Revisar grupos de segurança (firewalls) com porta 22 aberta para 0.0.0.0/0
-aws ec2 describe-security-groups --filters Name=ip-permission.from-port,Values=22
+aws ec2 describe-security-groups --filters Name=ip-permission.from-port,Values=22 Name=ip-permission.cidr,Values=0.0.0.0/0
 
 # Listar usuários IAM sem MFA
 aws iam list-users
@@ -54,7 +54,8 @@ aws cloudtrail lookup-events --lookup-attributes AttributeKey=EventName,Attribut
 <div class="card">
         <h3>13.3 Container Security (Docker &amp; Kubernetes)</h3>
         <pre data-lang="dockerfile"><code class="language-dockerfile"># Dockerfile SEGURO — boas práticas
-FROM python:3.11-slim  # Use imagens oficiais e mínimas
+# Use imagens oficiais e mínimas
+FROM python:3.11-slim
 
 # Não rode como root
 RUN groupadd -r appgroup &amp;&amp; useradd -r -g appgroup appuser

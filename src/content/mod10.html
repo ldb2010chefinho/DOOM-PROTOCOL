@@ -1,5 +1,6 @@
 <div class="card">
         <h3>10.1 Projeto 1: Scanner de Portas Avancado</h3>
+        <p><strong>Antes de rodar os códigos deste módulo:</strong> <code>pip install cryptography</code></p>
         <pre data-lang="python"><code class="language-python">#!/usr/bin/env python3
 """
 Scanner de Portas Avancado
@@ -102,7 +103,7 @@ from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 import base64
 
 class PasswordManager:
-    def __init__(self, arquivo="senhas_vault.json"):
+    def __init__(self, arquivo="senhas_vault.bin"):
         self.arquivo = arquivo
         self.dados = {}
         self.fernet = None
@@ -142,7 +143,7 @@ class PasswordManager:
         self.fernet = Fernet(chave)
 
         try:
-            self._carregar()
+            self._carregar()  # decifrar o arquivo só funciona com a senha certa
             print("Vault aberto!")
             return True
         except Exception:
@@ -150,8 +151,7 @@ class PasswordManager:
             return False
 
     def adicionar(self, servico, usuario, senha):
-        senha_cifrada = self.fernet.encrypt(senha.encode()).decode()
-        self.dados[servico] = {"usuario": usuario, "senha": senha_cifrada}
+        self.dados[servico] = {"usuario": usuario, "senha": senha}
         self._salvar()
         print(f"Senha de '{servico}' salva.")
 
@@ -161,10 +161,9 @@ class PasswordManager:
             return
 
         entrada = self.dados[servico]
-        senha = self.fernet.decrypt(entrada["senha"].encode()).decode()
         print(f"\n{servico}")
         print(f"   Usuario: {entrada['usuario']}")
-        print(f"   Senha: {senha}")
+        print(f"   Senha: {entrada['senha']}")
 
     def listar(self):
         if not self.dados:
@@ -175,15 +174,15 @@ class PasswordManager:
             print(f"   - {servico}")
 
     def _salvar(self):
-        with open(self.arquivo, "w") as f:
-            json.dump(self.dados, f, indent=2)
+        # cifra tudo: nem serviços nem usuários ficam legíveis no disco
+        texto = json.dumps(self.dados).encode()
+        with open(self.arquivo, "wb") as f:
+            f.write(self.fernet.encrypt(texto))
 
     def _carregar(self):
-        if os.path.exists(self.arquivo):
-            with open(self.arquivo, "r") as f:
-                conteudo = f.read()
-                if conteudo:
-                    self.dados = json.loads(conteudo)
+        with open(self.arquivo, "rb") as f:
+            cifrado = f.read()
+        self.dados = json.loads(self.fernet.decrypt(cifrado))
 
 def main():
     pm = PasswordManager()
@@ -263,7 +262,7 @@ class SistemaLogin:
     def _hash_senha(self, senha, salt=None):
         if salt is None:
             salt = os.urandom(16)
-        hash_bytes = hashlib.pbkdf2_hmac('sha256', senha.encode(), salt, 100000)
+        hash_bytes = hashlib.pbkdf2_hmac('sha256', senha.encode(), salt, 600000)
         return base64.b64encode(salt + hash_bytes).decode()
 
     def _verificar_senha(self, senha, hash_armazenado):
@@ -382,12 +381,15 @@ if __name__ == "__main__":
 Firewall Simples
 Bloqueia IPs suspeitos baseado em tentativas de conexao
 REQUER ROOT para executar comandos iptables
+ATENCAO: rode somente em uma maquina virtual de laboratorio.
+Uso: sudo python3 firewall.py monitor SEU_IP  (SEU_IP nunca sera bloqueado)
 """
 
 import os
 import re
 import time
 import subprocess
+import sys
 from collections import defaultdict
 from datetime import datetime
 
@@ -397,31 +399,37 @@ class FirewallSimples:
         self.bloqueados = set()
         self.limite = 5
         self.janela = 60
-        self.log_file = "/var/log/auth.log"
+        self.cadeia = "ALUNO_FW"  # so mexemos nesta cadeia
+        self.protegidos = {"127.0.0.1", *sys.argv[2:]}
 
     def analisar_logs(self):
-        try:
-            with open(self.log_file, "r") as f:
-                linhas = f.readlines()
+        # journalctl funciona mesmo sem /var/log/auth.log e respeita a janela
+        saida = subprocess.run(
+            ["journalctl", "-t", "sshd", "-t", "sshd-session", "-o", "cat",
+             "--since", f"{self.janela} seconds ago", "--no-pager"],
+            capture_output=True, text=True
+        ).stdout
 
-            for linha in linhas[-1000:]:
-                match = re.search(r"Failed password.*from\s+(\d+\.\d+\.\d+\.\d+)", linha)
-                if match:
-                    ip = match.group(1)
-                    self.tentativas[ip] += 1
+        for linha in saida.splitlines():
+            match = re.search(r"Failed password.*from\s+(\d+\.\d+\.\d+\.\d+)", linha)
+            if match:
+                self.tentativas[match.group(1)] += 1
 
-            return self.tentativas
-        except FileNotFoundError:
-            print(f"Arquivo {self.log_file} nao encontrado.")
-            return {}
+        return self.tentativas
+
+    def preparar_cadeia(self):
+        subprocess.run(["iptables", "-N", self.cadeia], capture_output=True)  # ja existe? tudo bem
+        ligada = subprocess.run(["iptables", "-C", "INPUT", "-j", self.cadeia], capture_output=True)
+        if ligada.returncode != 0:
+            subprocess.run(["iptables", "-I", "INPUT", "-j", self.cadeia], check=True)
 
     def bloquear_ip(self, ip):
-        if ip in self.bloqueados:
+        if ip in self.bloqueados or ip in self.protegidos:
             return
 
         try:
             subprocess.run(
-                ["iptables", "-A", "INPUT", "-s", ip, "-j", "DROP"],
+                ["iptables", "-A", self.cadeia, "-s", ip, "-j", "DROP"],
                 check=True, capture_output=True
             )
             self.bloqueados.add(ip)
@@ -432,6 +440,7 @@ class FirewallSimples:
     def monitorar(self):
         print(f"Firewall ativo - Limite: {self.limite} tentativas")
         print("Pressione Ctrl+C para parar\n")
+        self.preparar_cadeia()
 
         try:
             while True:
@@ -447,17 +456,16 @@ class FirewallSimples:
             print("\nFirewall desativado.")
 
     def listar_regras(self):
-        result = subprocess.run(["iptables", "-L", "INPUT", "-n", "--line-numbers"],
+        result = subprocess.run(["iptables", "-L", self.cadeia, "-n", "--line-numbers"],
                             capture_output=True, text=True)
         print(result.stdout)
 
     def limpar_regras(self):
-        subprocess.run(["iptables", "-F", "INPUT"], check=True)
+        subprocess.run(["iptables", "-F", self.cadeia], check=True)
         self.bloqueados.clear()
-        print("Regras limpas!")
+        print("Regras criadas por este script removidas.")
 
 if __name__ == "__main__":
-    import sys
     fw = FirewallSimples()
 
     if len(sys.argv) &gt; 1:
@@ -468,7 +476,7 @@ if __name__ == "__main__":
         elif sys.argv[1] == "clear":
             fw.limpar_regras()
     else:
-        print("Uso: sudo python firewall.py [monitor|list|clear]")</code></pre>
+        print("Uso: sudo python3 firewall.py [monitor|list|clear] [IPs protegidos]")</code></pre>
       </div>
 
 <div class="card">
@@ -477,7 +485,7 @@ if __name__ == "__main__":
 """
 Packet Sniffer Educacional
 Captura pacotes TCP e exibe informacoes basicas
-REQUER ROOT (raw sockets)
+REQUER ROOT e LINUX (usa AF_PACKET; nao funciona no Windows nem no macOS)
 """
 
 import socket
