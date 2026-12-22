@@ -19,7 +19,6 @@
 
 /* ---------- 1. Fundo e superfícies: sem brilho, sem linhas de varredura ---------- */
 body { background: var(--doom-bg-primary); font-size: 1rem; }
-body::after { display: none; }
 .hero::before, .hero::after { display: none; }
 .logo-emblem, .hero-emblem { filter: none; }
 .doom-eye { animation: none; }
@@ -87,7 +86,6 @@ th { color: var(--aco); font-weight: 500; font-size: 0.875rem; }
 .card::after { display: none; }
 .card { background: var(--doom-bg-secondary); transition: border-color 0.2s var(--ease); }
 .card:hover { transform: none; border-color: var(--ouro-suave); }
-.card::before { background: var(--doom-steel-dark, #363f4b); opacity: 1; }
 .alert { background: rgba(208, 196, 22, 0.06); }
 
 /* ---------- 1. Espaçamento e 7. Detalhes: cards de módulo ---------- */
@@ -96,10 +94,8 @@ th { color: var(--aco); font-weight: 500; font-size: 0.875rem; }
   padding: var(--e5); gap: var(--e3); border-color: var(--linha);
   transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease); transform: none !important; will-change: auto;
 }
-.module-card::before { background: var(--doom-steel-dark, #363f4b); opacity: 1; transition: background-color 0.2s var(--ease); }
 .module-card::after { display: none; }
 .module-card:hover { transform: none; box-shadow: none; border-color: var(--ouro-suave); background: var(--doom-bg-elevated); }
-.module-card:hover::before { background: var(--ouro); }
 .module-card-num { font-weight: 600; opacity: 1; text-shadow: none; font-size: 1.75rem; line-height: 1.2; }
 .module-card-title { font-weight: 500; font-size: 1rem; line-height: 1.4; }
 .module-card .section-tag { align-self: flex-start; }
@@ -160,3 +156,23 @@ th { color: var(--aco); font-weight: 500; font-size: 0.875rem; }
 .card, .content, main, .main-content { min-width: 0; }
 pre { max-width: 100%; overflow-x: auto; }
 :not(pre) > code { overflow-wrap: anywhere; }
+
+/* ---------- Impeccable: 3 melhorias da crítica ---------- */
+/* 1. Contraste: textos apagados chegam a 4,5:1 ou mais (inclui o aviso de fã) */
+:root { --doom-text-secondary: #95a995; --t3: #8a9a8a; --doom-metal: #8d99a8; }
+footer, footer p { color: #9aa6b4; }
+.fan-note { color: #aab4c0; opacity: 1; }
+.search-trigger kbd { color: var(--t1); border-color: rgba(138, 151, 166, 0.5); }
+.search-trigger-label, .copy-btn, .pager-link small { color: var(--t2); }
+.hljs-comment, .hljs-quote { color: #a09f92; }
+
+/* 2. Sem faixa lateral em caixas arredondadas e sem card dentro de card */
+.alert { border: 1px solid var(--ouro-suave); border-left-width: 1px; }
+.card .table-wrap { border: 0; border-radius: 0; margin-inline: 0; }
+.module-card:hover, .card:hover { border-color: var(--ouro); }
+
+/* 3. Medida de leitura e quebras de linha */
+.alert, .hero-desc, .card p, .card li { max-width: 72ch; }
+.hero-foot .alert { max-width: 72ch; }
+p, li, .module-card-title { text-wrap: pretty; }
+h1, h2, h3, footer p { text-wrap: balance; }

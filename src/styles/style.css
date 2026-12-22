@@ -38,23 +38,6 @@ body::before {
   z-index: 0;
 }
 
-/* Scanline effect */
-body::after {
-  content: '';
-  position: fixed;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 2px,
-    rgba(0,0,0,0.15) 2px,
-    rgba(0,0,0,0.15) 4px
-  );
-  pointer-events: none;
-  z-index: 9999;
-  opacity: 0.4;
-}
-
 /* Scrollbar */
 ::-webkit-scrollbar { width: 8px; }
 ::-webkit-scrollbar-track { background: var(--doom-bg-primary); }
@@ -361,7 +344,6 @@ main {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   margin-bottom: 16px;
-  text-shadow: 0 0 30px rgba(122, 169, 92, 0.3);
   position: relative;
 }
 
@@ -496,14 +478,6 @@ main {
   transition: all 0.3s ease;
 }
 
-.card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0;
-  width: 3px; height: 100%;
-  background: linear-gradient(180deg, var(--doom-highlight), transparent);
-  opacity: 0.6;
-}
 
 .card:hover {
   border-color: var(--doom-border);
@@ -768,15 +742,6 @@ p code, li code, td code {
   will-change: transform;
 }
 
-.module-card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0;
-  width: 3px; height: 100%;
-  background: linear-gradient(180deg, var(--doom-highlight), transparent);
-  opacity: 0.5;
-  transition: opacity 0.25s ease;
-}
 
 .module-card::after {
   content: '';
@@ -793,7 +758,6 @@ p code, li code, td code {
   box-shadow: 0 10px 30px rgba(0,0,0,0.35), 0 0 24px rgba(122, 169, 92, 0.12);
 }
 
-.module-card:hover::before { opacity: 1; }
 .module-card:hover::after { opacity: 1; }
 
 .module-card-num {
@@ -1122,7 +1086,6 @@ p code, li code, td code {
 
 /* Quiz */
 .quiz-card { border-color: rgba(208, 196, 22, 0.25); }
-.quiz-card::before { background: linear-gradient(180deg, var(--doom-gold), transparent); }
 
 .quiz-question {
   margin-bottom: 22px;
