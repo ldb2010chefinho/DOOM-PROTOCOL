@@ -1,4 +1,6 @@
-import doomPerto from '../assets/pixel/doom-perto.png';
+import { useEffect, useState } from 'react';
+import doomPe from '../assets/pixel/doom-pe.png';
+import seloDoom from '../assets/pixel/selo-doom.png';
 import doomTrono from '../assets/pixel/doom-trono.png';
 import bandeira from '../assets/pixel/bandeira.png';
 import brasao from '../assets/pixel/brasao.png';
@@ -10,11 +12,11 @@ import bruxaMagia from '../assets/pixel/bruxa-magia.png';
 // A arte em pixel é gerada por scripts/pixel-art.py.
 // Cada animação é uma tira de 8 quadros; o CSS anda um quadro por vez (steps).
 
-// O mesmo trono, visto de perto
+// De pé, corpo inteiro
 export function CenaDoom() {
   return (
-    <div className="cena-trono cena-perto">
-      <img src={doomPerto} width={112} height={112} alt="Doctor Doom no trono" />
+    <div className="cena-trono cena-pe">
+      <img src={doomPe} width={168} height={221} alt="Doctor Doom de pé, de corpo inteiro" />
     </div>
   );
 }
@@ -52,6 +54,18 @@ export function Guardiao({ tipo, altura = 183 }: { tipo: keyof typeof GUARDIOES;
   );
 }
 
-export function Logo() {
-  return <img className="logo-brasao" src={brasao} alt="" width={32} height={32} />;
+// Logo do header: a máscara e o brasão se alternam de tempos em tempos
+export function LogoAlternada() {
+  const [mostraBrasao, setMostraBrasao] = useState(false);
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const t = window.setInterval(() => setMostraBrasao(v => !v), 7000);
+    return () => window.clearInterval(t);
+  }, []);
+  return (
+    <span className="logo-troca" aria-hidden="true">
+      <img src={seloDoom} alt="" className={mostraBrasao ? 'oculto' : ''} />
+      <img src={brasao} alt="" className={mostraBrasao ? '' : 'oculto'} />
+    </span>
+  );
 }

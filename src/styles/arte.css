@@ -10,8 +10,10 @@
 
 .bandeira { width: 212px; aspect-ratio: 106 / 72; margin: 0 auto 16px; }
 
-/* Logo */
-.logo-brasao { width: 32px; height: 32px; image-rendering: pixelated; vertical-align: middle; margin-right: var(--e3); }
+/* Logo: máscara e brasão com fusão suave */
+.logo-troca { position: relative; width: 32px; height: 32px; margin-right: var(--e3); flex-shrink: 0; }
+.logo-troca img { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; transition: opacity 0.8s ease; }
+.logo-troca img.oculto { opacity: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .sprite img { animation: none; }
@@ -166,6 +168,6 @@ pre::before { right: 76px; }
 @keyframes magia { 0%, 100% { opacity: 0.15; } 50% { opacity: 1; } }
 .aparicao .cena-trono { width: 190px; flex-shrink: 0; }
 @media (max-width: 480px) { .aparicao .cena-trono { width: 130px; } }
-.aparicao .cena-trono.cena-perto { width: 168px; }
-@media (max-width: 480px) { .aparicao .cena-trono.cena-perto { width: 112px; } }
-.cena-perto::after { inset: 78% 0 0; }
+.aparicao .cena-trono.cena-pe { width: 168px; }
+.cena-pe::after { inset: 75% 0 0; }
+@media (max-width: 480px) { .aparicao .cena-trono.cena-pe { width: 112px; } }
