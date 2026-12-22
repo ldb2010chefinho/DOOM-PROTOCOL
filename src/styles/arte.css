@@ -5,20 +5,16 @@
 
 /* Hero: texto à esquerda, cena inteira (168x224 em 2x) à direita */
 .hero { grid-template-columns: minmax(0, 1fr) auto; }
-.cena-doom { width: 336px; max-width: 100%; aspect-ratio: 168 / 224; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55); }
 .hero h1 { font-size: clamp(1.9rem, 2.9vw, 3rem); }
 @media (max-width: 1180px) { .hero { grid-template-columns: minmax(0, 1fr); } }
 
 .bandeira { width: 212px; aspect-ratio: 106 / 72; margin: 0 auto 16px; }
 
-/* Logo: selo e brasão com fusão suave */
-.logo-troca { position: relative; display: inline-block; width: 32px; height: 32px; flex-shrink: 0; }
-.logo-troca img { position: absolute; inset: 0; width: 32px; height: 32px; image-rendering: pixelated; transition: opacity 0.8s ease; }
-.logo-troca .oculto { opacity: 0; }
+/* Logo */
+.logo-brasao { width: 32px; height: 32px; image-rendering: pixelated; vertical-align: middle; margin-right: var(--e3); }
 
 @media (prefers-reduced-motion: reduce) {
   .sprite img { animation: none; }
-  .logo-troca img { transition: none; }
 }
 
 /* Guardiões e missão diária */
@@ -157,12 +153,10 @@ pre::before { right: 76px; }
 
 /* ---------- Aparições do Doom ---------- */
 .aparicao { position: fixed; right: var(--e4); bottom: 80px; z-index: 1500; display: flex; align-items: flex-end; gap: var(--e3); max-width: calc(100vw - 2 * var(--e4)); animation: aparece 0.5s var(--ease); }
-.aparicao .cena-doom { width: 132px; flex-shrink: 0; border: 2px solid var(--ouro-suave); border-radius: 6px; }
 .aparicao-fala { min-width: 0; max-width: 240px; background: var(--doom-bg-secondary); border: 1px solid var(--ouro); border-radius: 10px 10px 10px 2px; padding: var(--e3) var(--e4); color: var(--t1); font-size: 0.875rem; }
 .aparicao-fala strong { display: block; color: var(--ouro); margin-bottom: 4px; }
 .aparicao-fala button { margin-top: var(--e2); background: none; border: 1px solid var(--ouro-suave); border-radius: 6px; color: var(--t1); padding: 4px 12px; cursor: pointer; }
 @keyframes aparece { from { opacity: 0; transform: translateY(24px); } }
-@media (max-width: 480px) { .aparicao .cena-doom { width: 96px; } }
 
 /* ---------- O trono ---------- */
 .cena-trono { position: relative; width: 340px; max-width: 100%; line-height: 0; border: 2px solid var(--ouro-suave); border-radius: 6px; overflow: hidden; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55); }
@@ -172,3 +166,6 @@ pre::before { right: 76px; }
 @keyframes magia { 0%, 100% { opacity: 0.15; } 50% { opacity: 1; } }
 .aparicao .cena-trono { width: 190px; flex-shrink: 0; }
 @media (max-width: 480px) { .aparicao .cena-trono { width: 130px; } }
+.aparicao .cena-trono.cena-perto { width: 168px; }
+@media (max-width: 480px) { .aparicao .cena-trono.cena-perto { width: 112px; } }
+.cena-perto::after { inset: 78% 0 0; }
