@@ -8,7 +8,7 @@
 .hero h1 { font-size: clamp(1.9rem, 2.9vw, 3rem); }
 @media (max-width: 1180px) { .hero { grid-template-columns: minmax(0, 1fr); } }
 
-.bandeira { width: 212px; aspect-ratio: 106 / 72; margin: 0 auto 16px; }
+.bandeira { width: calc(106 * var(--px)); aspect-ratio: 106 / 72; margin: 0 auto 16px; }
 
 /* Logo */
 .logo-brasao { width: 32px; height: 32px; image-rendering: pixelated; vertical-align: middle; margin-right: var(--e3); }
@@ -89,7 +89,7 @@ pre::before { right: 76px; }
 .titulo-simples { font-size: 1.5rem; color: var(--t1); margin: 0 0 var(--e6); }
 .trilhas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--e4); }
 .trilha { display: flex; flex-direction: column; gap: var(--e2); text-align: left; padding: 0 0 var(--e4); overflow: hidden; cursor: pointer; background: var(--doom-bg-secondary); border: 2px solid transparent; border-radius: 10px; font: inherit; color: var(--t2); }
-.trilha img { width: 100%; aspect-ratio: 8 / 5; image-rendering: pixelated; display: block; }
+.trilha img { width: 128px; height: 80px; margin: var(--e3) auto 0; image-rendering: pixelated; display: block; }
 .trilha strong, .trilha > span { margin: 0 var(--e3); }
 .trilha strong { color: var(--t1); font-size: 1rem; }
 .trilha span { font-size: 0.8125rem; }
@@ -104,8 +104,7 @@ pre::before { right: 76px; }
 .salas .module-card { flex: 1; min-width: 0; flex-direction: row; align-items: center; gap: var(--e4); padding: var(--e3) var(--e4); margin: 0; }
 .salas .module-card-num { font-size: 1rem; width: 2.5em; }
 .salas .module-card-title { flex: 1; min-width: 0; }
-.salas .module-card-check { position: static; flex-shrink: 0; }
-.salas .module-card-check::before { content: none; }
+.salas .module-card-check { position: relative; top: auto; right: auto; flex-shrink: 0; margin-right: var(--e3); }
 .sala-tempo { font-size: 0.75rem; color: var(--t3); white-space: nowrap; }
 .aviso-curto { font-size: 0.8125rem; color: var(--t3); text-align: center; margin: var(--e8) auto; }
 
@@ -113,7 +112,6 @@ pre::before { right: 76px; }
   .abertura { grid-template-columns: minmax(0, 1fr); padding: var(--e4) 0 var(--e6); text-align: center; }
   /* no celular o protagonista vem primeiro */
   .abertura-cena { order: -1; }
-  .abertura .cena-trono { width: min(240px, 70vw); }
   .abertura .hero-actions { justify-content: center; }
   .trilhas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -152,25 +150,9 @@ pre::before { right: 76px; }
 .maquina-tela { overflow: hidden; }
 
 
-/* ---------- O trono ---------- */
-.cena-trono { position: relative; width: 340px; max-width: 100%; line-height: 0; border: 2px solid var(--ouro-suave); border-radius: 6px; overflow: hidden; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55); }
-.cena-trono img { width: 100%; height: auto; image-rendering: pixelated; }
-/* a magia no chão respira */
-.cena-trono::after { content: ''; position: absolute; inset: 80% 0 0; background: radial-gradient(60% 60% at 50% 40%, rgba(77, 255, 99, 0.45), transparent); mix-blend-mode: screen; animation: magia 3.2s ease-in-out infinite; }
-@keyframes magia { 0%, 100% { opacity: 0.15; } 50% { opacity: 1; } }
-
-/* ---------- Doom em movimento: a imagem respira e a névoa passa ---------- */
-.cena-trono img { animation: respira 7s ease-in-out infinite; transform-origin: 50% 60%; }
-@keyframes respira { 50% { transform: scale(1.035) translateY(-0.6%); } }
-.cena-trono::before { content: ''; position: absolute; z-index: 1; top: 55%; bottom: 0; left: -60%; right: -60%; pointer-events: none;
-  background: radial-gradient(22% 30% at 30% 75%, rgba(150, 190, 120, 0.35), transparent 70%), radial-gradient(26% 36% at 70% 85%, rgba(110, 170, 100, 0.35), transparent 70%);
-  animation: nevoa 9s ease-in-out infinite alternate; }
-@keyframes nevoa { from { transform: translateX(-14%); } to { transform: translateX(14%); } }
-.cena-doom { aspect-ratio: 168 / 224; }
-
 /* ---------- Chamada e bruxaria: o mesmo desenho, sem redesenhar ---------- */
 /* recorte de 56x56 px a partir de (56, 24) do quadro de 168x224 */
-.doom-chamada { width: 132px; aspect-ratio: 1; flex-shrink: 0; border: 3px solid var(--ouro); border-radius: 50%; animation: toca 1.6s ease-out 3; }
+.doom-chamada { width: 112px; aspect-ratio: 1; flex-shrink: 0; border: 3px solid var(--ouro); border-radius: 50%; animation: toca 1.6s ease-out 3; }
 .sprite.doom-chamada img { width: 2400%; margin: -42.86% 0 0 -100%; }
 @keyframes toca { from { box-shadow: 0 0 0 0 rgba(77, 255, 99, 0.7); } to { box-shadow: 0 0 0 18px rgba(77, 255, 99, 0); } }
 .doom-magia { position: relative; flex-shrink: 0; }
@@ -181,7 +163,6 @@ pre::before { right: 76px; }
 .orbe::after { content: ''; position: absolute; left: 46%; top: 46%; width: 3px; height: 3px; background: #4dff63; box-shadow: -10px -6px #4dff63, 9px -12px #e4ffe8, -4px -18px #1d7c35, 12px -2px #4dff63; animation: faisca 1.4s steps(5) infinite; }
 @keyframes orbe { 0%, 100% { scale: 0.75; opacity: 0.6; } 50% { scale: 1.25; opacity: 1; } }
 @keyframes faisca { from { transform: translateY(4px); opacity: 1; } to { transform: translateY(-26px); opacity: 0; } }
-@media (max-width: 480px) { .doom-chamada { width: 96px; } }
 
 /* ---------- Primeira visita e painel de quem volta ---------- */
 .link-botao { background: none; border: 0; border-bottom: 1px solid var(--linha); cursor: pointer; font-family: inherit; min-height: 44px; }
@@ -224,8 +205,6 @@ header .titulo-explica { position: absolute; right: 0; top: calc(100% + 8px); wi
 .quiz-fim { display: flex; flex-direction: column; align-items: center; gap: var(--e4); margin-top: var(--e4); }
 .comemoracao { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--e4); text-align: center; color: var(--t1); }
 .comemoracao strong { color: var(--ouro); font-size: 1.125rem; }
-.comemoracao .cena-trono { width: 190px; }
-.comemoracao .cena-doom { width: 168px; }
 .quiz-proxima { justify-content: center; min-height: 52px; font-size: 1.0625rem; width: min(100%, 360px); }
 @media (max-width: 640px) { .back-to-top { display: none; } }
 .painel ~ .missao .section-tag { display: none; }
@@ -234,3 +213,11 @@ header .titulo-explica { position: absolute; right: 0; top: calc(100% + 8px); wi
   header .logo-brasao { width: 28px; height: 28px; margin-right: 6px; }
   .header-left { gap: 8px; }
 }
+
+/* ---------- Escala única dos sprites, sempre inteira ---------- */
+:root { --px: 1px; }
+@media (min-width: 900px) { :root { --px: 2px; } .missao-corpo { grid-template-columns: 190px minmax(0, 1fr); } }
+.cena-doom { width: calc(168 * var(--px)); aspect-ratio: 168 / 224; flex-shrink: 0; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55); }
+
+/* ---------- Toque mínimo de 44x44 ---------- */
+.menu-toggle, .search-trigger { min-width: 44px; min-height: 44px; justify-content: center; align-items: center; }

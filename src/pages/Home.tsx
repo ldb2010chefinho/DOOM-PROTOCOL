@@ -5,7 +5,7 @@ import { modulo, proximoModulo } from '../lib/ordem';
 import Titulo from '../components/Titulo';
 import { TRILHAS } from '../data/trilhas';
 import { useProgresso } from '../hooks/useProgresso';
-import { CenaTrono } from '../components/Arte';
+import { CenaDoom } from '../components/Arte';
 import { IconeCheck } from '../components/Icones';
 import { abrirMaquina } from '../components/Maquina';
 import MissaoDiaria from '../components/MissaoDiaria';
@@ -68,7 +68,7 @@ export default function Home() {
             </ol>
           </div>
           <div className="abertura-cena">
-            <CenaTrono />
+            <CenaDoom />
           </div>
         </section>
       )}

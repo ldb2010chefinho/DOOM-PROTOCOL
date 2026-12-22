@@ -1,11 +1,8 @@
 import cenaDoom from '../assets/pixel/cena-doom.png';
-import doomTrono from '../assets/pixel/doom-trono.png';
 import bandeira from '../assets/pixel/bandeira.png';
 import brasao from '../assets/pixel/brasao.png';
 import automato from '../assets/pixel/automato.png';
 import automatoFesta from '../assets/pixel/automato-festa.png';
-import bruxa from '../assets/pixel/bruxa.png';
-import bruxaMagia from '../assets/pixel/bruxa-magia.png';
 
 // A arte em pixel é gerada por scripts/pixel-art.py.
 // Cada animação é uma tira de 8 quadros; o CSS anda um quadro por vez (steps).
@@ -39,14 +36,6 @@ export function DoomMagia() {
   );
 }
 
-export function CenaTrono() {
-  return (
-    <div className="cena-trono">
-      <img src={doomTrono} width={168} height={260} alt="Doctor Doom sentado no trono de Latvéria" />
-    </div>
-  );
-}
-
 export function Bandeira() {
   return (
     <div className="sprite bandeira">
@@ -59,14 +48,13 @@ export function Bandeira() {
 const GUARDIOES = {
   automato: { src: automato, w: 89, h: 183, alt: 'Autômato guardião' },
   'automato-festa': { src: automatoFesta, w: 113, h: 183, alt: 'Autômato guardião comemorando' },
-  bruxa: { src: bruxa, w: 93, h: 183, alt: 'Bruxa de Latvéria' },
-  'bruxa-magia': { src: bruxaMagia, w: 106, h: 194, alt: 'Bruxa de Latvéria fazendo magia' },
 };
 
-export function Guardiao({ tipo, altura = 183 }: { tipo: keyof typeof GUARDIOES; altura?: number }) {
+// Todos os sprites usam a mesma escala (--px no CSS): 1x em telas pequenas, 2x nas grandes
+export function Guardiao({ tipo }: { tipo: keyof typeof GUARDIOES }) {
   const g = GUARDIOES[tipo];
   return (
-    <div className="sprite guardiao" style={{ width: Math.round((g.w * altura) / g.h), aspectRatio: `${g.w} / ${g.h}` }}>
+    <div className="sprite guardiao" style={{ width: `calc(${g.w} * var(--px))`, aspectRatio: `${g.w} / ${g.h}` }}>
       <img src={g.src} alt={g.alt} />
     </div>
   );

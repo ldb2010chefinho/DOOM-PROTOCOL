@@ -40,7 +40,7 @@ export default function MissaoDiaria({ diario, setDiario }: { diario: Diario; se
 
       <div className="missao-corpo">
         <div className="missao-guardiao">
-          {feliz ? <Guardiao tipo="automato-festa" /> : <Guardiao tipo={respondida ? 'bruxa-magia' : 'automato'} />}
+          {feliz ? <Guardiao tipo="automato-festa" /> : <Guardiao tipo="automato" />}
           <p className="fala" aria-live="polite">{fala}</p>
         </div>
 
