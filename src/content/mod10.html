@@ -147,7 +147,7 @@ class PasswordManager:
 
     def abrir_vault(self, senha_mestre):
         if not os.path.exists(".vault_salt"):
-            print("Vault nao encontrado. Crie um novo.")
+            print("Vault não encontrado. Crie um novo.")
             return False
 
         with open(".vault_salt", "rb") as f:
@@ -171,7 +171,7 @@ class PasswordManager:
 
     def recuperar(self, servico):
         if servico not in self.dados:
-            print(f"Servico '{servico}' nao encontrado.")
+            print(f"Servico '{servico}' não encontrado.")
             return
 
         entrada = self.dados[servico]
@@ -310,7 +310,7 @@ class SistemaLogin:
 
     def login(self, usuario, senha):
         if usuario not in self.usuarios:
-            print("Usuario nao encontrado!")
+            print("Usuario não encontrado!")
             return None
 
         if not self._verificar_senha(senha, self.usuarios[usuario]["hash"]):

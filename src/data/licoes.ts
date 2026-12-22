@@ -27,8 +27,8 @@ export const LICOES: Licao[] = [
       p('Que recurso ajuda a descobrir se um arquivo baixado foi alterado?', 'Comparar o hash SHA-256', ['Aumentar a memória', 'Trocar o nome do arquivo', 'Abrir em outro programa'], 'Se o conteúdo mudar, o hash muda. Isso é integridade.'),
     ] },
   { id: '01-2', mod: '01', titulo: 'LGPD: dados pessoais', min: 5,
-    html: `<p>A <strong>LGPD</strong> é a lei brasileira que protege dados pessoais. A pessoa dona dos dados pode saber o que guardam sobre ela, pedir correção ou exclusão e retirar o consentimento.</p>
-<p>Alguns são <strong>dados sensíveis</strong> e pedem mais cuidado: biometria, saúde, religião, origem racial, genética, opinião política e vida sexual.</p>
+    html: `<p>A <strong>LGPD</strong> é a lei brasileira que protege dados pessoais. A pessoa dona dos dados pode saber o que guardam sobre ela, pedir correção, retirar o consentimento e, em certos casos, pedir a exclusão.</p>
+<p>Alguns são <strong>dados sensíveis</strong> e pedem mais cuidado: biometria, genética, saúde, vida sexual, origem racial ou étnica, religião, opinião política e filiação a sindicato.</p>
 <p><strong>Exemplo:</strong> uma academia que pede sua digital na catraca está guardando um dado sensível.</p>`,
     perguntas: [
       p('Qual destes é um dado pessoal sensível?', 'A impressão digital', ['O nome da empresa', 'O modelo do notebook', 'A cor do tema do site'], 'Biometria está na lista de dados sensíveis.'),

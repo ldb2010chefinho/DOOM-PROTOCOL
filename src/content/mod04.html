@@ -14,8 +14,8 @@
               <tr><td>5</td><td>Sessão</td><td>Gerenciamento de sessões</td><td>NetBIOS, RPC</td></tr>
               <tr><td>4</td><td>Transporte</td><td>Entrega confiável de dados</td><td>TCP, UDP</td></tr>
               <tr><td>3</td><td>Rede</td><td>Endereçamento e roteamento</td><td>IP, ICMP, OSPF</td></tr>
-              <tr><td>2</td><td>Enlace de Dados</td><td>Transmissão entre nos</td><td>Ethernet, Wi-Fi (802.11), ARP, switches</td></tr>
-              <tr><td>1</td><td>Física</td><td>Sinais eletricos/opticos</td><td>Cabos, hubs</td></tr>
+              <tr><td>2</td><td>Enlace de Dados</td><td>Transmissão entre nós</td><td>Ethernet, Wi-Fi (802.11), ARP, switches</td></tr>
+              <tr><td>1</td><td>Física</td><td>Sinais elétricos/ópticos</td><td>Cabos, hubs</td></tr>
             </tbody>
           </table>
         </div>
@@ -30,7 +30,7 @@
               <tr><td>Aplicação</td><td>HTTP, HTTPS, FTP, SSH, DNS, DHCP</td></tr>
               <tr><td>Transporte</td><td>TCP, UDP</td></tr>
               <tr><td>Internet</td><td>IP, ICMP, ARP</td></tr>
-              <tr><td>Acesso a Rede</td><td>Ethernet, Wi-Fi</td></tr>
+              <tr><td>Acesso à Rede</td><td>Ethernet, Wi-Fi</td></tr>
             </tbody>
           </table>
         </div>
@@ -39,7 +39,7 @@
 <div class="card">
         <h3>4.3 Endereçamento IP</h3>
         <p><strong>IPv4</strong> — 32 bits, formato decimal pontuado: 192.168.1.1. Classes de rede: A, B, C, D (multicast), E (experimental). Endereços privados: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16</p>
-        <p><strong>IPv6</strong> — 128 bits, formato hexadecimal: 2001:0db8:85a3::8a2e:0370:7334. Espaço de endereçamento muito maior. Suporta IPsec, mas ele não vem ligado sozinho; IPv6 mal configurado também e um risco.</p>
+        <p><strong>IPv6</strong> — 128 bits, formato hexadecimal: 2001:0db8:85a3::8a2e:0370:7334. Espaço de endereçamento muito maior. Suporta IPsec, mas ele não vem ligado sozinho; IPv6 mal configurado também é um risco.</p>
         <p><strong>Máscara de Sub-rede e CIDR</strong></p>
         <p class="antes">Quantos endereços cabem em cada tamanho de rede. Observe que quanto menor o número depois da barra, maior a rede.</p>
         <pre data-lang="bash"><code class="language-bash">192.168.1.0/24  -&gt;  256 IPs (254 hosts)
@@ -55,8 +55,8 @@
             <tbody>
               <tr><td>Confiabilidade</td><td>Alta (confirma entrega)</td><td>Baixa (sem confirmação)</td></tr>
               <tr><td>Velocidade</td><td>Mais lento</td><td>Mais rápido</td></tr>
-              <tr><td>Ordem</td><td>Mantem ordem dos pacotes</td><td>Não garante ordem</td></tr>
-              <tr><td>Uso</td><td>HTTP, FTP, SSH</td><td>DNS, streaming, jogos</td></tr>
+              <tr><td>Ordem</td><td>Mantém ordem dos pacotes</td><td>Não garante ordem</td></tr>
+              <tr><td>Uso</td><td>HTTP/1.1 e HTTP/2, FTP, SSH</td><td>DNS, HTTP/3 (QUIC), streaming, jogos</td></tr>
               <tr><td>Handshake</td><td>3-way handshake</td><td>Sem handshake</td></tr>
             </tbody>
           </table>
@@ -95,7 +95,7 @@
         <p><strong>DHCP</strong> — Atribui IPs automaticamente a rede:</p>
         <p class="antes">A conversa do DHCP quando um aparelho entra na rede.</p>
         <pre data-lang="fluxo"><code>Dispositivo -&gt; Solicita IP -&gt; DHCP Server -&gt; Atribui IP + Gateway + DNS</code></pre>
-        <p><strong>VPN</strong> — Cria túnel criptografado sobre rede pública. Site-to-Site conecta duas redes corporativas. Remote Access: usuário individual acessa rede corporativa. Protocolos: OpenVPN, WireGuard, IPSec, L2TP.</p>
+        <p><strong>VPN</strong> — Cria túnel criptografado sobre rede pública. Site-to-Site conecta duas redes corporativas. Remote Access: usuário individual acessa rede corporativa. Protocolos: OpenVPN, WireGuard, IPsec. O L2TP sozinho não cifra: é usado junto com IPsec.</p>
       </div>
 
 <div class="card">
@@ -105,7 +105,7 @@
 tcp.port == 80                  # Filtrar por porta
 dns                             # Apenas DNS
 http.request.method == "POST"   # Apenas POSTs HTTP
-ssl.handshake.type == 1         # Client Hello (TLS)
+tls.handshake.type == 1         # Client Hello (TLS)
 icmp                            # Apenas ping
 frame contains "password"       # Busca texto no payload</code></pre>
         <div class="table-wrap">
@@ -116,7 +116,7 @@ frame contains "password"       # Busca texto no payload</code></pre>
               <tr><td><code>tcp.port == &lt;porta&gt;</code></td><td>Filtra pacotes TCP que usam a porta informada (origem ou destino)</td></tr>
               <tr><td><code>dns</code></td><td>Mostra apenas o tráfego do protocolo DNS (consultas e respostas de resolução de nomes)</td></tr>
               <tr><td><code>http.request.method == "POST"</code></td><td>Filtra apenas requisições HTTP do tipo POST (útil para achar envios de formulários/login)</td></tr>
-              <tr><td><code>ssl.handshake.type == 1</code></td><td>Mostra apenas o pacote "Client Hello", o primeiro passo do handshake TLS, que revela qual site o cliente está tentando acessar (via SNI)</td></tr>
+              <tr><td><code>tls.handshake.type == 1</code></td><td>Mostra apenas o pacote "Client Hello", o primeiro passo do handshake TLS, que revela qual site o cliente está tentando acessar (via SNI)</td></tr>
               <tr><td><code>icmp</code></td><td>Mostra apenas pacotes ICMP (usados por ping/traceroute)</td></tr>
               <tr><td><code>frame contains "password"</code></td><td>Busca a string literal "password" em qualquer parte do pacote — útil para achar credenciais trafegando em texto claro (HTTP sem TLS)</td></tr>
             </tbody>
@@ -138,4 +138,9 @@ frame contains "password"       # Busca texto no payload</code></pre>
     <li><strong>Confundir IP público com privado.</strong> O roteador troca o privado pelo público na saída.</li>
     <li><strong>Achar que porta aberta já é invasão.</strong> Primeiro descubra qual serviço está nela.</li>
   </ul>
+</div>
+
+<div class="bloco fontes">
+  <p><strong>Fontes oficiais</strong></p>
+  <ul><li><a href="https://www.rfc-editor.org/rfc/rfc1918" target="_blank" rel="noopener">RFC 1918: endereços privados</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc3193" target="_blank" rel="noopener">RFC 3193: L2TP com IPsec</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc9110" target="_blank" rel="noopener">RFC 9110: HTTP</a></li></ul>
 </div>

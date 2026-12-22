@@ -51,10 +51,10 @@ comando | grep "ok"       # Pipe: saída como entrada
 crontab -e
 
 # Formato: minuto hora dia_mes mês dia_semana comando
-# Backup diário as 2h da manha
+# Backup diário às 2h da manhã
 0 2 * * * /home/usuario/backup.sh
 
-# Scan de segurança toda segunda as 9h
+# Scan de segurança toda segunda às 9h
 0 9 * * 1 /home/usuario/security_scan.sh
 
 # Ver crontabs de todos usuários
@@ -97,12 +97,12 @@ ARQUIVO_HASH="/var/log/integrity_hashes.txt"
 
 if [ "$1" == "--init" ]; then
     echo "Gerando hashes baseline..."
-    find "$DIRETORIO" -type f -exec md5sum {} + &gt; "$ARQUIVO_HASH"
+    find "$DIRETORIO" -type f -exec sha256sum {} + &gt; "$ARQUIVO_HASH"
     echo "Baseline salvo em $ARQUIVO_HASH"
 
 elif [ "$1" == "--check" ]; then
     echo "Verificando integridade..."
-    md5sum -c "$ARQUIVO_HASH" 2&gt;/dev/null | grep -v "OK$"
+    sha256sum -c "$ARQUIVO_HASH" 2&gt;/dev/null | grep -v "OK$"
 
 else
     echo "Uso: $0 --init | --check"

@@ -35,7 +35,7 @@
 <div class="card">
   <h3>5.3 Como um programa pensa</h3>
 <p>Quase todo script de segurança faz três coisas: <strong>ler</strong> algo (arquivo, rede), <strong>decidir</strong> (se, para cada) e <strong>registrar</strong> o resultado.</p>
-<p class="antes">Conta falhas de login em um log. Observe o filtro, a ordenação e a contagem.</p>
+<p class="antes">Conta falhas de login no log da máquina do site, em que o IP é a última palavra. Num servidor real a linha costuma terminar com a porta e “ssh2”, e o IP fica antes: olhe o log e ajuste.</p>
 <pre data-lang="bash"><code class="language-bash">grep Failed /var/log/auth.log |
   awk '{print $NF}' |
   sort | uniq -c | sort -rn</code></pre>
