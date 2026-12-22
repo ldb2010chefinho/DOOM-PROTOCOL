@@ -166,9 +166,6 @@ pre::before { right: 76px; }
 @keyframes magia { 0%, 100% { opacity: 0.15; } 50% { opacity: 1; } }
 .aparicao .cena-trono { width: 190px; flex-shrink: 0; }
 @media (max-width: 480px) { .aparicao .cena-trono { width: 130px; } }
-.aparicao .cena-trono.cena-pe { width: 168px; }
-.cena-pe::after { inset: 75% 0 0; }
-@media (max-width: 480px) { .aparicao .cena-trono.cena-pe { width: 112px; } }
 
 /* ---------- Doom em movimento: a imagem respira e a névoa passa ---------- */
 .cena-trono img { animation: respira 7s ease-in-out infinite; transform-origin: 50% 60%; }
@@ -177,3 +174,6 @@ pre::before { right: 76px; }
   background: radial-gradient(22% 30% at 30% 75%, rgba(150, 190, 120, 0.35), transparent 70%), radial-gradient(26% 36% at 70% 85%, rgba(110, 170, 100, 0.35), transparent 70%);
   animation: nevoa 9s ease-in-out infinite alternate; }
 @keyframes nevoa { from { transform: translateX(-14%); } to { transform: translateX(14%); } }
+.cena-doom { aspect-ratio: 168 / 224; }
+.aparicao .cena-doom { width: 168px; flex-shrink: 0; }
+@media (max-width: 480px) { .aparicao .cena-doom { width: 112px; } }
