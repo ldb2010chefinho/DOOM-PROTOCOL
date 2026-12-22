@@ -10,10 +10,8 @@
 
 .bandeira { width: 212px; aspect-ratio: 106 / 72; margin: 0 auto 16px; }
 
-/* Logo: máscara e brasão com fusão suave */
-.logo-troca { position: relative; width: 32px; height: 32px; margin-right: var(--e3); flex-shrink: 0; }
-.logo-troca img { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; transition: opacity 0.8s ease; }
-.logo-troca img.oculto { opacity: 0; }
+/* Logo */
+.logo-brasao { width: 32px; height: 32px; image-rendering: pixelated; vertical-align: middle; margin-right: var(--e3); }
 
 @media (prefers-reduced-motion: reduce) {
   .sprite img { animation: none; }
