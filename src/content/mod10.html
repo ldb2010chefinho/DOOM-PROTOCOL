@@ -1,9 +1,15 @@
+<div class="bloco objetivos">
+  <p><strong>Ao final você consegue:</strong></p>
+  <ul><li>juntar Python, redes e criptografia em um projeto</li><li>ler um código e explicar cada parte</li><li>publicar com aviso de uso autorizado</li></ul>
+</div>
+
 <div class="card">
-        <h3>10.1 Projeto 1: Scanner de Portas Avancado</h3>
+        <h3>10.1 Projeto 1: Scanner de Portas Avançado</h3>
         <p><strong>Antes de rodar os códigos deste módulo:</strong> <code>pip install cryptography</code></p>
+        <p class="antes">Um scanner de portas com várias threads. Observe como os argumentos são lidos; use só no que é seu ou autorizado.</p>
         <pre data-lang="python"><code class="language-python">#!/usr/bin/env python3
 """
-Scanner de Portas Avancado
+Scanner de Portas Avançado
 Uso: python scanner.py &lt;IP&gt; [porta_inicial] [porta_final]
 """
 
@@ -87,6 +93,7 @@ if __name__ == "__main__":
 
 <div class="card">
         <h3>10.2 Projeto 2: Gerenciador de Senhas (CLI)</h3>
+        <p class="antes">Um gerenciador de senhas de estudo. Observe a derivação da chave a partir da senha mestra. Não guarde senhas reais nele.</p>
         <pre data-lang="python"><code class="language-python">#!/usr/bin/env python3
 """
 Password Manager Seguro
@@ -227,6 +234,7 @@ if __name__ == "__main__":
 
 <div class="card">
         <h3>10.3 Projeto 3: Sistema de Login com Hash e JWT</h3>
+        <p class="antes">Cadastro e login com hash de senha e token JWT. Observe que a senha nunca é salva em texto.</p>
         <pre data-lang="python"><code class="language-python">#!/usr/bin/env python3
 """
 Sistema de Login Seguro
@@ -243,7 +251,7 @@ import os
 from getpass import getpass
 
 USUARIOS_DB = "usuarios_db.json"
-SECRET_KEY = os.urandom(32)  # Em producao, use variavel de ambiente
+SECRET_KEY = os.urandom(32)  # Em produção, use variável de ambiente
 
 class SistemaLogin:
     def __init__(self):
@@ -376,13 +384,14 @@ if __name__ == "__main__":
 
 <div class="card">
         <h3>10.4 Projeto 4: Firewall Simples (Python + iptables)</h3>
+        <p class="antes">Regras de firewall geradas por Python. Mexe no sistema: rode apenas em uma VM.</p>
         <pre data-lang="python"><code class="language-python">#!/usr/bin/env python3
 """
 Firewall Simples
-Bloqueia IPs suspeitos baseado em tentativas de conexao
+Bloqueia IPs suspeitos baseado em tentativas de conexão
 REQUER ROOT para executar comandos iptables
-ATENCAO: rode somente em uma maquina virtual de laboratorio.
-Uso: sudo python3 firewall.py monitor SEU_IP  (SEU_IP nunca sera bloqueado)
+ATENÇÃO: rode somente em uma máquina virtual de laboratório.
+Uso: sudo python3 firewall.py monitor SEU_IP  (SEU_IP nunca será bloqueado)
 """
 
 import os
@@ -399,7 +408,7 @@ class FirewallSimples:
         self.bloqueados = set()
         self.limite = 5
         self.janela = 60
-        self.cadeia = "ALUNO_FW"  # so mexemos nesta cadeia
+        self.cadeia = "ALUNO_FW"  # só mexemos nesta cadeia
         self.protegidos = {"127.0.0.1", *sys.argv[2:]}
 
     def analisar_logs(self):
@@ -418,7 +427,7 @@ class FirewallSimples:
         return self.tentativas
 
     def preparar_cadeia(self):
-        subprocess.run(["iptables", "-N", self.cadeia], capture_output=True)  # ja existe? tudo bem
+        subprocess.run(["iptables", "-N", self.cadeia], capture_output=True)  # já existe? tudo bem
         ligada = subprocess.run(["iptables", "-C", "INPUT", "-j", self.cadeia], capture_output=True)
         if ligada.returncode != 0:
             subprocess.run(["iptables", "-I", "INPUT", "-j", self.cadeia], check=True)
@@ -481,11 +490,12 @@ if __name__ == "__main__":
 
 <div class="card">
         <h3>10.5 Projeto 5: Packet Sniffer Simples</h3>
+        <p class="antes">Captura de pacotes da própria rede. Precisa de privilégio de administrador; rode só no laboratório.</p>
         <pre data-lang="python"><code class="language-python">#!/usr/bin/env python3
 """
 Packet Sniffer Educacional
-Captura pacotes TCP e exibe informacoes basicas
-REQUER ROOT e LINUX (usa AF_PACKET; nao funciona no Windows nem no macOS)
+Captura pacotes TCP e exibe informações basicas
+REQUER ROOT e LINUX (usa AF_PACKET; não funciona no Windows nem no macOS)
 """
 
 import socket
@@ -552,3 +562,19 @@ if __name__ == "__main__":
     sniffer = PacketSniffer()
     sniffer.capturar()</code></pre>
       </div>
+
+<div class="bloco">
+  <h3>Exercícios</h3>
+  <p><strong>A.</strong> Adicione ao scanner a opção de salvar o resultado em um arquivo.</p>
+  <details><summary>Dica</summary><p>Guarde as portas abertas em uma lista e escreva no final.</p></details>
+  <p><strong>B.</strong> Escreva o README de um dos projetos: objetivo, como rodar e limites.</p>
+  <details><summary>Dica</summary><p>Alguém deve conseguir rodar só lendo.</p></details>
+</div>
+
+<div class="bloco">
+  <h3>Erros comuns</h3>
+  <ul>
+    <li><strong>Copiar e não saber explicar.</strong> Reescreva uma parte sem olhar.</li>
+    <li><strong>Publicar senha ou chave no repositório.</strong> Revogue a chave e use variável de ambiente.</li>
+  </ul>
+</div>

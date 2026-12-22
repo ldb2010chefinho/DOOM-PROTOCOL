@@ -1,8 +1,14 @@
+<div class="bloco objetivos">
+  <p><strong>Ao final você consegue:</strong></p>
+  <ul><li>usar variáveis, condições, laços e funções</li><li>abrir conexões com sockets</li><li>gerar hashes e cifrar dados</li></ul>
+</div>
+
 <div class="card">
         <h3>6.1 Fundamentos de Python</h3>
         <p><strong>Antes de rodar os códigos deste módulo:</strong> <code>pip install cryptography requests beautifulsoup4</code></p>
+        <p class="antes">Os blocos básicos da linguagem. Rode por partes e mude os valores para ver o efeito.</p>
         <pre data-lang="python"><code class="language-python"># ============================================
-# VARIAVEIS E TIPOS DE DADOS
+# VARIÁVEIS E TIPOS DE DADOS
 # ============================================
 
 nome = "Ana Silva"          # string
@@ -13,7 +19,7 @@ lista_ips = ["192.168.1.1", "10.0.0.1"]   # list
 dados = {"ip": "192.168.1.1", "porta": 80} # dict
 
 # ============================================
-# CONDICOES
+# CONDIÇÕES
 # ============================================
 
 senha = input("Digite a senha: ")
@@ -34,14 +40,14 @@ portas_comuns = [21, 22, 23, 25, 80, 443, 3306, 8080]
 for porta in portas_comuns:
     print(f"Verificando porta {porta}")
 
-# While - repetir ate condicao
+# While - repetir até condição
 contador = 0
 while contador &lt; 3:
     print(f"Tentativa {contador + 1}")
     contador += 1
 
 # ============================================
-# FUNCOES
+# FUNÇÕES
 # ============================================
 
 def verificar_forca_senha(senha):
@@ -60,14 +66,14 @@ def verificar_forca_senha(senha):
 print(verificar_forca_senha("P@ssw0rd123!"))
 
 # ============================================
-# LISTAS E DICIONARIOS
+# LISTAS E DICIONÁRIOS
 # ============================================
 
 # Lista de logs
 logs = ["192.168.1.1 - GET /admin", "10.0.0.5 - POST /login"]
 logs.append("172.16.0.1 - GET /config")
 
-# Dicionario de configuracao
+# Dicionário de configuração
 config = {
     "host": "192.168.1.1",
     "portas": [22, 80, 443],
@@ -77,7 +83,7 @@ config = {
 print(config["host"])
 
 # ============================================
-# MANIPULACAO DE ARQUIVOS
+# MANIPULAÇÃO DE ARQUIVOS
 # ============================================
 
 # Criar um arquivo de exemplo e depois ler
@@ -109,6 +115,7 @@ with open("relatorio.csv", "w", newline="") as f:
 
 <div class="card">
         <h3>6.2 Python para Redes e Sockets</h3>
+        <p class="antes">Conexões de rede com sockets. Observe o timeout e o tratamento de erro; use só em máquinas suas ou autorizadas.</p>
         <pre data-lang="python"><code class="language-python">import socket
 
 # ============================================
@@ -174,6 +181,7 @@ def scan_completo(ip, inicio=1, fim=1024):
 
 <div class="card">
         <h3>6.3 Python para Criptografia</h3>
+        <p class="antes">Hash, sal e cifra. Observe que o hash não volta ao texto e a cifra volta com a chave.</p>
         <pre data-lang="python"><code class="language-python">import hashlib
 import secrets
 import string
@@ -211,7 +219,7 @@ def gerar_senha(tamanho=20):
 print(f"Senha gerada: {gerar_senha(20)}")
 
 # ============================================
-# CRIPTOGRAFIA SIMETRICA (AES via Fernet)
+# CRIPTOGRAFIA SIMÉTRICA (AES via Fernet)
 # ============================================
 
 # Gerar chave
@@ -235,6 +243,7 @@ with open("chave_secreta.key", "wb") as f:
 
 <div class="card">
         <h3>6.4 Python para Web e APIs</h3>
+        <p class="antes">Consumo de APIs e leitura de páginas. Observe o código de status antes de usar a resposta.</p>
         <pre data-lang="python"><code class="language-python">import requests
 import json
 
@@ -247,7 +256,7 @@ print(f"Status: {resposta.status_code}")
 print(json.dumps(resposta.json(), indent=2))
 
 # ============================================
-# VERIFICAR HEADERS DE SEGURANCA
+# VERIFICAR HEADERS DE SEGURANÇA
 # ============================================
 
 def verificar_headers_seguranca(url):
@@ -275,7 +284,7 @@ def verificar_headers_seguranca(url):
 verificar_headers_seguranca("https://google.com")
 
 # ============================================
-# WEB SCRAPING BASICO
+# WEB SCRAPING BÁSICO
 # ============================================
 
 from bs4 import BeautifulSoup
@@ -289,13 +298,14 @@ for i, c in enumerate(citacoes[:5], 1):
       </div>
 
 <div class="card">
-        <h3>6.5 Python para Automacao e Threads</h3>
+        <h3>6.5 Python para Automação e Threads</h3>
+        <p class="antes">Várias tarefas ao mesmo tempo com threads. Observe o limite de portas e use só contra o seu próprio computador.</p>
         <pre data-lang="python"><code class="language-python">import threading
 import time
 import socket
 
 # ============================================
-# SCANNER DE PORTAS COM THREADS (MAIS RAPIDO)
+# SCANNER DE PORTAS COM THREADS (MAIS RÁPIDO)
 # ============================================
 
 resultados = []
@@ -330,3 +340,20 @@ def scan_multi_thread(ip, portas, max_threads=100):
 # portas = range(1, 1025)
 # abertas = scan_multi_thread("192.168.1.1", portas)</code></pre>
       </div>
+
+<div class="bloco">
+  <h3>Exercícios</h3>
+  <p><strong>A.</strong> Faça um programa que leia um arquivo de log e conte as linhas com “falha”.</p>
+  <details><summary>Dica</summary><p>for linha in open(arquivo).</p></details>
+  <p><strong>B.</strong> Calcule o SHA-256 de um arquivo, altere uma letra e calcule de novo.</p>
+  <details><summary>Dica</summary><p>hashlib.sha256 sobre os bytes do arquivo.</p></details>
+</div>
+
+<div class="bloco">
+  <h3>Erros comuns</h3>
+  <ul>
+    <li><strong>Misturar espaços e tabs.</strong> Use 4 espaços.</li>
+    <li><strong>Deixar chave ou senha no código.</strong> Use variável de ambiente.</li>
+    <li><strong>Engolir erros com except vazio.</strong> Mostre ou registre o erro.</li>
+  </ul>
+</div>

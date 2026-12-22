@@ -1,35 +1,41 @@
+<div class="bloco objetivos">
+  <p><strong>Ao final você consegue:</strong></p>
+  <ul><li>listar as fases de um pentest</li><li>ler o resultado de um Nmap</li><li>explicar para que serve o Metasploit</li></ul>
+</div>
+
 <div class="alert danger">
         <strong>Somente em ambientes autorizados:</strong> as técnicas abaixo devem ser aplicadas exclusivamente em laboratórios próprios, ambientes de CTF ou mediante contrato/autorização formal por escrito (regra de engajamento). Uso não autorizado é crime.
       </div>
 
 <div class="card">
         <h3>8.1 Metodologia de Pentest</h3>
-        <pre data-lang="fluxo"><code>1. Planejamento -&gt; Escopo, regras, autorizacao escrita
-2. Reconhecimento -&gt; Coleta passiva e ativa de informacoes
-3. Enumeracao -&gt; Identificar servicos, usuarios, versoes
+        <p class="antes">As fases, na ordem. Observe que autorização vem antes de tudo e relatório no fim.</p>
+        <pre data-lang="fluxo"><code>1. Planejamento -&gt; Escopo, regras, autorização escrita
+2. Reconhecimento -&gt; Coleta passiva e ativa de informações
+3. Enumeração -&gt; Identificar serviços, usuários, versões
 4. Vulnerabilidade -&gt; Scan de vulnerabilidades conhecidas
-5. Exploracao -&gt; Tentar explorar falhas encontradas
-6. Pos-exploracao -&gt; Escalar privilegios, pivoting
-7. Relatorio -&gt; Documentar achados e recomendacoes</code></pre>
+5. Exploração -&gt; Tentar explorar falhas encontradas
+6. Pos-exploracao -&gt; Escalar privilégios, pivoting
+7. Relatório -&gt; Documentar achados e recomendacoes</code></pre>
       </div>
 
 <div class="card">
         <h3>8.2 Ferramentas Essenciais</h3>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Ferramenta</th><th>Funcao</th></tr></thead>
+            <thead><tr><th>Ferramenta</th><th>Função</th></tr></thead>
             <tbody>
-              <tr><td>Nmap</td><td>Scanner de portas e servicos</td></tr>
+              <tr><td>Nmap</td><td>Scanner de portas e serviços</td></tr>
               <tr><td>Nikto</td><td>Scanner de vulnerabilidades web</td></tr>
-              <tr><td>Burp Suite</td><td>Proxy e scanner de aplicacoes web</td></tr>
+              <tr><td>Burp Suite</td><td>Proxy e scanner de aplicações web</td></tr>
               <tr><td>OWASP ZAP</td><td>Alternativa open-source ao Burp</td></tr>
-              <tr><td>Metasploit</td><td>Framework de exploracao</td></tr>
-              <tr><td>Wireshark</td><td>Analise de pacotes</td></tr>
+              <tr><td>Metasploit</td><td>Framework de exploração</td></tr>
+              <tr><td>Wireshark</td><td>Análise de pacotes</td></tr>
               <tr><td>John the Ripper</td><td>Quebra de hashes</td></tr>
               <tr><td>Hashcat</td><td>Quebra de hashes (GPU)</td></tr>
               <tr><td>Aircrack-ng</td><td>Auditoria de redes Wi-Fi</td></tr>
-              <tr><td>Sqlmap</td><td>Automacao de SQL Injection</td></tr>
-              <tr><td>Gobuster/Dirb</td><td>Enumeracao de diretorios</td></tr>
+              <tr><td>Sqlmap</td><td>Automação de SQL Injection</td></tr>
+              <tr><td>Gobuster/Dirb</td><td>Enumeração de diretórios</td></tr>
             </tbody>
           </table>
         </div>
@@ -37,16 +43,17 @@
 
 <div class="card">
         <h3>8.3 Nmap — Comandos Essenciais</h3>
-        <pre data-lang="bash"><code class="language-bash"># Scan basico
+        <p class="antes">Opções comuns do Nmap. Rode apenas contra a sua máquina de laboratório e compare as saídas.</p>
+        <pre data-lang="bash"><code class="language-bash"># Scan básico
 nmap 192.168.1.1
 
 # Scan de todas as portas
 nmap -p- 192.168.1.1
 
-# Scan com deteccao de SO e versoes
+# Scan com detecção de SO e versões
 nmap -A 192.168.1.1
 
-# Scan SYN (menos registro na aplicacao, mas um IDS detecta)
+# Scan SYN (menos registro na aplicação, mas um IDS detecta)
 nmap -sS 192.168.1.1
 
 # Scan UDP
@@ -58,7 +65,7 @@ nmap 192.168.1.0/24
 # Scan com scripts NSE (vuln scan)
 nmap --script vuln 192.168.1.1
 
-# Scan rapido (top 100 portas)
+# Scan rápido (top 100 portas)
 nmap -F 192.168.1.1
 
 # Output em todos formatos
@@ -83,6 +90,7 @@ nmap -A -oA resultado 192.168.1.1</code></pre>
 
 <div class="card">
         <h3>8.4 Metasploit — Conceitos</h3>
+        <p class="antes">O fluxo do Metasploit: procurar, escolher, configurar e executar. Só em alvo de laboratório, como o Metasploitable.</p>
         <pre data-lang="bash"><code class="language-bash"># Iniciar Metasploit
 msfconsole
 
@@ -92,13 +100,13 @@ search ms17-010
 # Usar exploit
 use exploit/windows/smb/ms17_010_eternalblue
 
-# Ver opcoes
+# Ver opções
 show options
 
 # Configurar alvo
 set RHOSTS 192.168.1.10
 
-# Ver payloads disponiveis
+# Ver payloads disponíveis
 show payloads
 
 # Selecionar payload
@@ -130,3 +138,19 @@ exploit</code></pre>
 <div class="alert gold">
         <strong>Pratique de forma autorizada:</strong> plataformas como TryHackMe e Hack The Box oferecem máquinas vulneráveis criadas propositalmente para treino legal de pentest.
       </div>
+
+<div class="bloco">
+  <h3>Exercícios</h3>
+  <p><strong>A.</strong> Escreva o escopo de um teste no seu laboratório: alvo, o que pode, o que não pode e quando.</p>
+  <details><summary>Dica</summary><p>Imagine que outra pessoa vai seguir o documento.</p></details>
+  <p><strong>B.</strong> Escaneie sua VM alvo e anote cada porta, serviço e versão.</p>
+  <details><summary>Dica</summary><p>nmap -sV no IP da VM.</p></details>
+</div>
+
+<div class="bloco">
+  <h3>Erros comuns</h3>
+  <ul>
+    <li><strong>Começar pela ferramenta.</strong> Comece pelo escopo.</li>
+    <li><strong>Guardar só print de tela.</strong> Anote comando, horário e resultado.</li>
+  </ul>
+</div>

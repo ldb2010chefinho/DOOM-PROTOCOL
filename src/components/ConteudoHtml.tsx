@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import hljs from '../lib/highlight';
 import { ativarReveal } from '../lib/reveal';
 
@@ -48,6 +48,18 @@ export default function ConteudoHtml({ html, destacarCard, chaveNavegacao }: Pro
       pre.appendChild(botao);
     });
 
+    // código comprido começa recolhido
+    el.querySelectorAll('pre').forEach((pre) => {
+      const linhas = (pre.querySelector('code') ?? pre).textContent!.trimEnd().split('\n').length;
+      if (linhas <= 20 || pre.closest('details')) return;
+      const caixa = document.createElement('details');
+      caixa.className = 'codigo-longo';
+      const titulo = document.createElement('summary');
+      titulo.textContent = `Ver o código (${linhas} linhas)`;
+      pre.replaceWith(caixa);
+      caixa.append(titulo, pre);
+    });
+
     return ativarReveal(el, '.card, .table-wrap');
   }, [html]);
 
@@ -64,5 +76,21 @@ export default function ConteudoHtml({ html, destacarCard, chaveNavegacao }: Pro
     return () => { clearTimeout(t1); clearTimeout(t2); };
   }, [destacarCard, chaveNavegacao, html]);
 
-  return <div ref={raiz} dangerouslySetInnerHTML={{ __html: html }} />;
+  // índice das seções: botões, porque o # da URL já é usado pelas rotas
+  const secoes = useMemo(() => [...new DOMParser().parseFromString(html, 'text/html').querySelectorAll('h3')].map((h) => h.textContent ?? ''), [html]);
+
+  return (
+    <>
+      {secoes.length > 2 && (
+        <nav className="indice" aria-label="Neste módulo">
+          <ul>
+            {secoes.map((t, i) => (
+              <li key={i}><button type="button" onClick={() => raiz.current?.querySelectorAll('h3')[i]?.scrollIntoView({ behavior: 'smooth' })}>{t}</button></li>
+            ))}
+          </ul>
+        </nav>
+      )}
+      <div ref={raiz} dangerouslySetInnerHTML={{ __html: html }} />
+    </>
+  );
 }

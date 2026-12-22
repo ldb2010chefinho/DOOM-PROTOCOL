@@ -1,9 +1,15 @@
+<div class="bloco objetivos">
+  <p><strong>Ao final você consegue:</strong></p>
+  <ul><li>navegar por pastas no Windows e no Linux</li><li>ler permissões como 755 e 640</li><li>ver processos e conexões de rede</li></ul>
+</div>
+
 <div class="card">
         <h3>3.1 Windows — CMD</h3>
+        <p class="antes">Comandos do Prompt do Windows para olhar arquivos, rede e processos. Rode um por vez e leia a saída antes do próximo.</p>
         <pre data-lang="cmd"><code class="language-dos">:: Listar arquivos
 dir
 
-:: Mudar de diretorio
+:: Mudar de diretório
 cd C:\Users\Aluno\Desktop
 
 :: Criar pasta
@@ -15,10 +21,10 @@ ipconfig
 :: Testar conectividade
 ping google.com
 
-:: Ver conexoes ativas
+:: Ver conexões ativas
 netstat -an
 
-:: Ver usuarios do sistema
+:: Ver usuários do sistema
 net user
 
 :: Ver processos
@@ -46,16 +52,17 @@ taskkill /PID 1234 /F</code></pre>
 
 <div class="card">
         <h3>3.1 Windows — PowerShell</h3>
+        <p class="antes">As mesmas tarefas no PowerShell, que devolve objetos em vez de texto. Observe o uso do | para filtrar.</p>
         <pre data-lang="powershell"><code class="language-powershell"># Listar processos
 Get-Process
 
-# Listar servicos
+# Listar serviços
 Get-Service
 
-# Ver informacoes de rede
+# Ver informações de rede
 Get-NetIPAddress
 
-# Testar conexao
+# Testar conexão
 Test-Connection -ComputerName google.com -Count 4
 
 # Listar arquivos
@@ -64,7 +71,7 @@ Get-ChildItem -Path C:\Users
 # Filtrar processos por nome
 Get-Process | Where-Object {$_.ProcessName -like "chrome*"}
 
-# Ver historico de comandos
+# Ver histórico de comandos
 Get-History</code></pre>
         <div class="table-wrap">
           <table>
@@ -83,55 +90,57 @@ Get-History</code></pre>
       </div>
 
 <div class="card">
-        <h3>3.2 Linux — Estrutura de Diretorios</h3>
+        <h3>3.2 Linux — Estrutura de Diretórios</h3>
+        <p class="antes">Mapa das pastas principais do Linux. Guarde /etc, /home e /var/log.</p>
         <pre data-lang="bash"><code class="language-bash">/           -&gt; Raiz do sistema
-/bin        -&gt; Binarios essenciais
-/boot       -&gt; Arquivos de inicializacao
+/bin        -&gt; Binários essenciais
+/boot       -&gt; Arquivos de inicialização
 /dev        -&gt; Dispositivos de hardware
-/etc        -&gt; Arquivos de configuracao
-/home       -&gt; Diretorios dos usuarios
+/etc        -&gt; Arquivos de configuração
+/home       -&gt; Diretórios dos usuários
 /lib        -&gt; Bibliotecas compartilhadas
 /media      -&gt; Midias removiveis
 /mnt        -&gt; Pontos de montagem
 /opt        -&gt; Softwares opcionais
-/proc       -&gt; Informacoes de processos
-/root       -&gt; Home do usuario root
-/sbin       -&gt; Binarios do sistema
-/tmp        -&gt; Arquivos temporarios
-/usr        -&gt; Programas do usuario
-/var        -&gt; Dados variaveis (logs, etc.)</code></pre>
+/proc       -&gt; Informações de processos
+/root       -&gt; Home do usuário root
+/sbin       -&gt; Binários do sistema
+/tmp        -&gt; Arquivos temporários
+/usr        -&gt; Programas do usuário
+/var        -&gt; Dados variáveis (logs, etc.)</code></pre>
       </div>
 
 <div class="card">
         <h3>3.2 Linux — Comandos Essenciais</h3>
+        <p class="antes">Comandos do dia a dia no Linux, com um comentário em cada linha. Teste na máquina do navegador os que não alteram nada primeiro.</p>
         <pre data-lang="bash"><code class="language-bash"># ============================================
-# NAVEGACAO
+# NAVEGAÇÃO
 # ============================================
-pwd              # "print working directory": exibe o caminho absoluto de onde voce esta
-ls -la           # -l = formato longo (permissoes, dono, tamanho, data)
-                 # -a = mostra tambem arquivos ocultos (que comecam com ".")
-cd /var/log      # muda o diretorio de trabalho; "cd .." sobe um nivel, "cd ~" vai para o home
+pwd              # "print working directory": exibe o caminho absoluto de onde você está
+ls -la           # -l = formato longo (permissões, dono, tamanho, data)
+                 # -a = mostra também arquivos ocultos (que começam com ".")
+cd /var/log      # muda o diretório de trabalho; "cd .." sobe um nível, "cd ~" vai para o home
 
 # ============================================
-# MANIPULACAO DE ARQUIVOS
+# MANIPULAÇÃO DE ARQUIVOS
 # ============================================
-touch arquivo.txt     # cria um arquivo vazio (ou atualiza a data de modificacao se ja existir)
-mkdir pasta           # cria um diretorio novo; use "mkdir -p a/b/c" para criar toda a arvore de uma vez
-cp origem destino     # copia arquivo/pasta; use "-r" para copiar diretorios recursivamente
+touch arquivo.txt     # cria um arquivo vazio (ou atualiza a data de modificação se já existir)
+mkdir pasta           # cria um diretório novo; use "mkdir -p a/b/c" para criar toda a árvore de uma vez
+cp origem destino     # copia arquivo/pasta; use "-r" para copiar diretórios recursivamente
 mv origem destino     # move OU renomeia (no Linux, renomear = mover para o mesmo lugar com outro nome)
-rm arquivo.txt        # remove um arquivo (sem lixeira — e definitivo)
-rm -rf pasta/         # -r = recursivo (entra em subpastas), -f = forca sem pedir confirmacao (CUIDADO!)
-cat arquivo.txt       # concatena e imprime o conteudo inteiro do arquivo na tela
-head -n 10 arquivo    # -n 10 = mostra apenas as 10 primeiras linhas (padrao seria 10 mesmo sem -n)
-tail -n 20 arquivo    # mostra as 20 ultimas linhas; "tail -f arquivo" acompanha o arquivo em tempo real
+rm arquivo.txt        # remove um arquivo (sem lixeira — é definitivo)
+rm -rf pasta/         # -r = recursivo (entra em subpastas), -f = força sem pedir confirmação (CUIDADO!)
+cat arquivo.txt       # concatena e imprime o conteúdo inteiro do arquivo na tela
+head -n 10 arquivo    # -n 10 = mostra apenas as 10 primeiras linhas (padrão seria 10 mesmo sem -n)
+tail -n 20 arquivo    # mostra as 20 últimas linhas; "tail -f arquivo" acompanha o arquivo em tempo real
 grep "erro" log.txt   # busca a palavra "erro" dentro do arquivo e imprime as linhas que combinam
 
 # ============================================
-# PERMISSOES
+# PERMISSÕES
 # ============================================
-chmod 755 script.sh   # altera as permissoes do arquivo para o valor octal informado (ver tabela abaixo)
+chmod 755 script.sh   # altera as permissões do arquivo para o valor octal informado (ver tabela abaixo)
 chown user:group file # troca o dono (user) e o grupo (group) do arquivo/pasta
-ls -la                # a primeira coluna do "ls -la" mostra as permissoes no formato rwxrwxrwx
+ls -la                # a primeira coluna do "ls -la" mostra as permissões no formato rwxrwxrwx
 
 # r = read (4), w = write (2), x = execute (1) — os valores se somam por bloco
 # 755 = rwxr-xr-x (dono: le+escreve+executa=7, grupo: le+executa=5, outros: le+executa=5)
@@ -139,76 +148,95 @@ ls -la                # a primeira coluna do "ls -la" mostra as permissoes no fo
 # ============================================
 # PROCESSOS
 # ============================================
-ps aux                # a = todos os processos, u = formato com usuario dono, x = inclui processos sem terminal
+ps aux                # a = todos os processos, u = formato com usuário dono, x = inclui processos sem terminal
 top                   # monitor interativo em tempo real de CPU/memoria por processo (pressione "q" para sair)
-kill -9 PID           # -9 = sinal SIGKILL, forca o encerramento imediato do processo pelo numero de PID
-systemctl status ssh  # mostra se o servico "ssh" esta ativo (active/running), parado ou com erro
+kill -9 PID           # -9 = sinal SIGKILL, força o encerramento imediato do processo pelo número de PID
+systemctl status ssh  # mostra se o serviço "ssh" está ativo (active/running), parado ou com erro
 
 # ============================================
 # REDE
 # ============================================
-ip addr               # lista interfaces de rede e seus enderecos IP (substitui o antigo "ifconfig")
+ip addr               # lista interfaces de rede e seus endereços IP (substitui o antigo "ifconfig")
 ping -c 4 google.com  # -c 4 = envia exatamente 4 pacotes ICMP e para (sem isso, o ping roda para sempre)
-netstat -tulpn        # t=TCP, u=UDP, l=apenas portas em escuta (listening), p=mostra o PID/programa, n=numerico (sem resolver DNS)
-ss -tulpn             # mesma ideia do netstat, porem mais rapido e moderno (usa a mesma sintaxe de flags)
-curl -I https://site.com  # -I = pede apenas os headers HTTP (HEAD request), sem baixar o corpo da pagina
-wget https://site.com/arquivo.zip  # baixa o arquivo da URL e salva no diretorio atual
-ssh user@192.168.1.10  # abre uma sessao de terminal remota autenticando como "user" no host informado
+netstat -tulpn        # t=TCP, u=UDP, l=apenas portas em escuta (listening), p=mostra o PID/programa, n=numérico (sem resolver DNS)
+ss -tulpn             # mesma ideia do netstat, porém mais rápido e moderno (usa a mesma sintaxe de flags)
+curl -I https://site.com  # -I = pede apenas os headers HTTP (HEAD request), sem baixar o corpo da página
+wget https://site.com/arquivo.zip  # baixa o arquivo da URL e salva no diretório atual
+ssh user@192.168.1.10  # abre uma sessão de terminal remota autenticando como "user" no host informado
 
 # ============================================
 # LOGS E SISTEMA
 # ============================================
 journalctl -xe        # -x = adiciona contexto explicativo aos eventos, -e = pula direto para o final do log
 cat /var/log/syslog   # exibe o log geral do sistema (em distros baseadas em systemd, prefira "journalctl")
-df -h                 # "disk free": espaco em disco por particao; -h = valores legiveis (GB/MB em vez de blocos)
-free -h               # memoria RAM total, usada e livre; -h = valores legiveis (GB/MB)
-du -sh /pasta         # "disk usage": -s = resume em um total (nao lista cada arquivo), -h = valores legiveis</code></pre>
+df -h                 # "disk free": espaço em disco por particao; -h = valores legíveis (GB/MB em vez de blocos)
+free -h               # memória RAM total, usada e livre; -h = valores legíveis (GB/MB)
+du -sh /pasta         # "disk usage": -s = resume em um total (não lista cada arquivo), -h = valores legíveis</code></pre>
       </div>
 
 <div class="card">
-        <h3>3.2 Linux — Bash Scripting Basico</h3>
+        <h3>3.2 Linux — Bash Scripting Básico</h3>
+        <p class="antes">Um script que testa se um endereço responde. Observe como ele confere o argumento e usa o código de saída do ping.</p>
         <pre data-lang="bash"><code class="language-bash">#!/bin/bash
-# A linha acima e o "shebang": diz ao sistema qual interpretador usar para rodar o script
+# A linha acima é o "shebang": diz ao sistema qual interpretador usar para rodar o script
 
 echo "=== Scanner de Ping ==="
 
-# $1 e o primeiro argumento passado na linha de comando (ex: ./script.sh 8.8.8.8 -&gt; $1 = "8.8.8.8")
-# -z "$1" testa se a string esta vazia (ou seja, se nenhum argumento foi passado)
+# $1 é o primeiro argumento passado na linha de comando (ex: ./script.sh 8.8.8.8 -&gt; $1 = "8.8.8.8")
+# -z "$1" testa se a string está vazia (ou seja, se nenhum argumento foi passado)
 if [ -z "$1" ]; then
-    echo "Uso: $0 &lt;IP&gt;"   # $0 e o nome do proprio script
-    exit 1                # encerra o script com codigo de erro 1 (qualquer valor != 0 = falha)
+    echo "Uso: $0 &lt;IP&gt;"   # $0 é o nome do próprio script
+    exit 1                # encerra o script com código de erro 1 (qualquer valor != 0 = falha)
 fi
 
-IP="$1"   # guarda o argumento numa variavel com nome mais claro
+IP="$1"   # guarda o argumento numa variável com nome mais claro
 
 # -c 1  = envia apenas 1 pacote ICMP
-# -W 2  = espera no maximo 2 segundos por resposta antes de desistir
-# &gt; /dev/null 2&gt;&amp;1  = descarta toda a saida (stdout e stderr), so nos interessa se o comando teve sucesso
-# O "if" aqui testa o CODIGO DE SAIDA do ping: 0 = sucesso (respondeu), != 0 = falhou
+# -W 2  = espera no máximo 2 segundos por resposta antes de desistir
+# &gt; /dev/null 2&gt;&amp;1  = descarta toda a saída (stdout e stderr), só nos interessa se o comando teve sucesso
+# O "if" aqui testa o CÓDIGO DE SAÍDA do ping: 0 = sucesso (respondeu), != 0 = falhou
 if ping -c 1 -W 2 "$IP" &gt; /dev/null 2&gt;&amp;1; then
     echo "[ONLINE] $IP esta respondendo"
 else
     echo "[OFFLINE] $IP nao responde"
 fi</code></pre>
+        <p class="antes">Um script de backup que compacta uma pasta. Observe a data no nome do arquivo e a checagem de erro no final.</p>
         <pre data-lang="bash"><code class="language-bash">#!/bin/bash
 # Script de backup automatizado
 
-DATA=$(date +%Y%m%d_%H%M%S)   # $(...) executa o comando "date" e guarda a saida formatada na variavel
+DATA=$(date +%Y%m%d_%H%M%S)   # $(...) executa o comando "date" e guarda a saída formatada na variável
 ORIGEM="/home/usuario/documentos"
-DESTINO="/backup/documentos_$DATA.tar.gz"   # interpolacao: o valor de $DATA entra no meio da string
+DESTINO="/backup/documentos_$DATA.tar.gz"   # interpolação: o valor de $DATA entra no meio da string
 
 echo "Iniciando backup em $DATA..."
 
 # tar cria um arquivo compactado a partir da pasta de ORIGEM
-# c = create (criar novo arquivo), z = compress com gzip, f = f de "file" (nome do arquivo de saida vem a seguir)
-# 2&gt;/dev/null descarta apenas mensagens de erro (stderr), mantendo a saida normal visivel
+# c = create (criar novo arquivo), z = compress com gzip, f = f de "file" (nome do arquivo de saída vem a seguir)
+# 2&gt;/dev/null descarta apenas mensagens de erro (stderr), mantendo a saída normal visível
 tar -czf "$DESTINO" "$ORIGEM" 2&gt;/dev/null
 
-# $? guarda o codigo de saida do ULTIMO comando executado (aqui, o tar)
-# -eq 0 verifica se esse codigo e igual a 0 (sucesso)
+# $? guarda o código de saída do ÚLTIMO comando executado (aqui, o tar)
+# -eq 0 verifica se esse código é igual a 0 (sucesso)
 if [ $? -eq 0 ]; then
     echo "Backup concluido: $DESTINO"
 else
     echo "Erro no backup!"
 fi</code></pre>
       </div>
+
+<div class="bloco">
+  <h3>Exercícios</h3>
+  <p><strong>A.</strong> Na máquina, crie uma pasta com um arquivo que só você possa ler e escrever. Confira com ls -l.</p>
+  <details><summary>Dica</summary><p>chmod com três dígitos: dono, grupo, outros.</p></details>
+  <p><strong>B.</strong> Liste os processos e descubra o PID do seu terminal.</p>
+  <details><summary>Dica</summary><p>ps aux; depois procure por sh na saída.</p></details>
+</div>
+
+<div class="bloco">
+  <h3>Erros comuns</h3>
+  <ul>
+    <li><strong>Usar rm -rf sem conferir o caminho.</strong> Rode ls no mesmo caminho antes.</li>
+    <li><strong>Resolver erro de permissão com chmod 777.</strong> Descubra quem é o dono e dê só o que falta.</li>
+    <li><strong>Esquecer que o Linux diferencia maiúsculas.</strong> Nota.txt e nota.txt são arquivos diferentes.</li>
+  </ul>
+</div>
