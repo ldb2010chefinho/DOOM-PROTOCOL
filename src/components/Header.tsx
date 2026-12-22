@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useProgresso } from '../hooks/useProgresso';
-import { LogoAlternada } from './Mascara';
+import { LogoAlternada } from './Arte';
 
 interface Props {
   menuAberto: boolean;

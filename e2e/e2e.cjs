@@ -8,7 +8,7 @@ const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
   const errs=[]; p.on('pageerror',e=>errs.push('PAGEERR '+e.message)); p.on('console',m=>{ if(m.type()==='error'&&!/ERR_|net::|Failed to load resource/.test(m.text())) errs.push('CONSOLE '+m.text()); });
   const ok=(n,c,x='')=>console.log((c?'PASS':'FAIL')+'  '+n+(x?'  '+x:''));
   await p.goto(U); await p.waitForTimeout(2800);
-  ok('home: máscara definida', await p.evaluate(()=>!!document.querySelector('#doom-mask')));
+  ok('home: cena do Doom e bandeira carregadas', await p.evaluate(()=>['.cena-doom img','.bandeira img'].every(q=>document.querySelector(q)?.naturalWidth>0)));
   ok('home: 17 cards de módulo', (await p.locator('.module-card').count())===17);
   ok('home: sidebar 18 links', (await p.locator('.sidebar-nav a').count())===18);
   ok('home: rank Súdito', sem(await p.textContent('.clearance-rank'))==='sudito');
