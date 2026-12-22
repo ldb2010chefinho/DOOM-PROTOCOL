@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { MODULOS } from '../data/modulos';
 import { TRILHAS } from '../data/trilhas';
 import { useProgresso } from '../hooks/useProgresso';
-import { CenaDoom } from '../components/Arte';
+import { CenaTrono } from '../components/Arte';
 import { IconeCheck } from '../components/Icones';
 import { abrirMaquina } from '../components/Maquina';
 import MissaoDiaria from '../components/MissaoDiaria';
@@ -42,7 +42,7 @@ export default function Home() {
           </div>
         </div>
         <div className="abertura-cena">
-          <CenaDoom />
+          <CenaTrono />
         </div>
       </section>
 
