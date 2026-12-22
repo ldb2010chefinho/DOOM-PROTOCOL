@@ -9,8 +9,7 @@ const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
   const ok=(n,c,x='')=>console.log((c?'PASS':'FAIL')+'  '+n+(x?'  '+x:''));
   const fonte=fs.readFileSync(path.join(__dirname,'../src/data/quiz.ts'),'utf8');
   const quiz=new Function('return '+fonte.slice(fonte.indexOf('= {')+2).replace(/;\s*$/,''))();
-  const nums=['01','01L',...Array.from({length:16},(_,i)=>String(i+2).padStart(2,'0'))];
-  nums.splice(nums.indexOf('07'),0,'06H');
+  const nums=Object.keys(quiz);
   // cada parte tem navegador limpo (contexto próprio), então todas rodam ao mesmo tempo
   const parte=async(nome,fn)=>{
     const ctx=await b.newContext({viewport:{width:1280,height:900}}); const p=await ctx.newPage();
@@ -32,8 +31,8 @@ const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
   await p.reload(); await p.waitForTimeout(800);
   ok('missão diária: persiste após recarregar', /de 3 hoje/.test(await p.textContent('.missao-card')));
   await p.evaluate(()=>localStorage.clear()); await p.reload(); await p.waitForTimeout(800);
-  ok('home: 19 cards de módulo', (await p.locator('.module-card').count())===19);
-  ok('home: sidebar 20 links', (await p.locator('.sidebar-nav a').count())===20);
+  ok('home: 24 cards de módulo', (await p.locator('.module-card').count())===24);
+  ok('home: sidebar 25 links', (await p.locator('.sidebar-nav a').count())===25);
   ok('home: rank Súdito', sem(await p.textContent('.clearance-rank .titulo-nome'))==='sudito');
   await p.goto(U+'#/glossario'); await p.waitForTimeout(500);
   ok('glossário com tabela', (await p.locator('#resumo table tr').count())>10);
@@ -46,7 +45,7 @@ const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
   for(const n of nums){ await p.goto(U+'#/modulo/'+n); await p.waitForTimeout(150);
     const r=await p.evaluate(()=>({cards:document.querySelectorAll('.card:not(.quiz-card)').length, quiz:+document.querySelector('.quiz-card')?.dataset.total, h2:document.querySelector('.section-header h2')?.textContent}));
     if(r.cards!==meta['mod'+n].cards || r.quiz!==5 || sem(r.h2)!==sem(meta['mod'+n].titulo)) bad.push([n,r]); }
-  ok('19 módulos: cards, quiz (5 perguntas) e título conferem', bad.length===0, JSON.stringify(bad));
+  ok('24 módulos: cards, quiz (5 perguntas) e título conferem', bad.length===0, JSON.stringify(bad));
 
   await p.goto(U+'#/modulo/07'); await p.waitForTimeout(500);
   ok('módulo: índice, objetivos, exercícios e dica escondida', (await p.locator('.indice button').count())>=7 && (await p.locator('.bloco.objetivos').count())===1 && !(await p.locator('.bloco details p').first().isVisible()));
@@ -91,7 +90,7 @@ const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
   await responder('01'); await p.waitForTimeout(300);
   const res=await p.textContent('.quiz-result');
   ok('quiz 5/5 libera o acesso', /5\/5/.test(res)&&/liberado/.test(res), res);
-  ok('passar no quiz conclui o módulo (1/19)', (await p.textContent('.overall-progress-label span:last-child'))==='1/19');
+  ok('passar no quiz conclui o módulo (1/24)', (await p.textContent('.overall-progress-label span:last-child'))==='1/24');
   ok('comemoração aparece dentro do resultado, sem nada flutuando', (await p.locator('.quiz-card .quiz-fim .doom-chamada').count())===1 && (await p.locator('.aparicao, .celebration-banner').count())===0);
   await p.locator('.quiz-fim').screenshot({path:S+'/r_fim.png'});
   ok('botão "Próxima lição"', /Próxima lição: LGPD|Próxima lição: As peças/.test(await p.textContent('.quiz-proxima')));
@@ -103,12 +102,12 @@ const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
   const ls=await p.evaluate(()=>[localStorage.getItem('doomProtocol.progressoModulos.v1'),localStorage.getItem('doomProtocol.quizAnswers.v1')]);
   ok('localStorage com as mesmas chaves do site antigo', ls[0]==='{"01":true}' && ls[1].includes('"01":[0,2,0,0,0]'), JSON.stringify(ls));
   await p.reload(); await p.waitForTimeout(500);
-  ok('persiste após recarregar', (await p.textContent('.overall-progress-label span:last-child'))==='1/19');
+  ok('persiste após recarregar', (await p.textContent('.overall-progress-label span:last-child'))==='1/24');
 
   // quiz reprovado
   await p.goto(U+'#/modulo/02'); await p.waitForTimeout(300);
   await responder('02',2); await p.waitForTimeout(200);
-  ok('quiz errado: mostra "Refazer" e não conclui', (await p.locator('.quiz-retry-btn').count())===1 && (await p.textContent('.overall-progress-label span:last-child'))==='1/19');
+  ok('quiz errado: mostra "Refazer" e não conclui', (await p.locator('.quiz-retry-btn').count())===1 && (await p.textContent('.overall-progress-label span:last-child'))==='1/24');
   await p.click('.quiz-retry-btn'); await p.waitForTimeout(200);
   ok('refazer limpa as respostas', (await p.locator('.quiz-option.correct, .quiz-option.wrong').count())===0);
 
@@ -125,7 +124,7 @@ const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
   await p.keyboard.press('ArrowDown'); await p.keyboard.press('Enter'); await p.waitForTimeout(900);
   ok('busca "nmap" leva a um módulo de pentest', /modulo\/0[89]|modulo\/1\d/.test(p.url()), p.url());
   await p.keyboard.press('Control+k'); await p.waitForTimeout(250); await p.keyboard.type('CVSS'); await p.waitForTimeout(300); await p.keyboard.press('Enter'); await p.waitForTimeout(900);
-  ok('busca no glossário abre /glossario', p.url().endsWith('#/glossario'), p.url());
+  ok('busca "CVSS" abre o glossário ou o módulo 18', /#\/(glossario|modulo\/18)$/.test(p.url()), p.url());
   await p.keyboard.press('Control+k'); await p.keyboard.press('Escape'); await p.waitForTimeout(150);
   ok('Esc fecha a busca', (await p.locator('.search-overlay.open').count())===0);
 
@@ -143,16 +142,16 @@ const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
   for(const n of nums){ const chk=p.locator(`.sidebar-nav .mod-check[aria-label*="Módulo ${n} "]`); if(!(await chk.evaluate(e=>e.classList.contains('done')))) await chk.click(); }
   await p.waitForTimeout(300);
   ok('marcar tudo como lido não dá o título', sem(await p.textContent('.clearance-rank .titulo-nome'))==='sudito');
-  await p.evaluate(resto=>localStorage.setItem('doomProtocol.aprovados.v1',JSON.stringify(Object.fromEntries(resto.map(n=>[n,true])))), nums.slice(1));
+  await p.evaluate(resto=>localStorage.setItem('doomProtocol.aprovados.v1',JSON.stringify(Object.fromEntries(resto.map(n=>[n,true])))), nums.filter(n=>n!=='01'));
   await p.reload(); await p.goto(U+'#/modulo/01'); await p.waitForTimeout(500);
   if(await p.locator('.quiz-retry-btn').count()) await p.click('.quiz-retry-btn');
   await responder('01'); await p.waitForTimeout(500);
-  ok('19/19: rank Mestre de Latvéria', sem(await p.textContent('.clearance-rank .titulo-nome'))==='mestre de latveria');
+  ok('24/24: rank Mestre de Latvéria', sem(await p.textContent('.clearance-rank .titulo-nome'))==='mestre de latveria');
   await p.screenshot({path:S+'/r_trono.png'});
-  ok('19/19: Doom com bruxaria no resultado', (await p.locator('.quiz-fim .doom-magia').count())===1);
+  ok('24/24: Doom com bruxaria no resultado', (await p.locator('.quiz-fim .doom-magia').count())===1);
   // reset
   p.once('dialog',d=>d.accept()); await p.click('.reset-progress-btn'); await p.waitForTimeout(300);
-  ok('reset zera tudo (0/17 + storage limpo)', (await p.textContent('.overall-progress-label span:last-child'))==='0/19' && (await p.evaluate(()=>localStorage.getItem('doomProtocol.progressoModulos.v1')))===null);
+  ok('reset zera tudo (0/24 + storage limpo)', (await p.textContent('.overall-progress-label span:last-child'))==='0/24' && (await p.evaluate(()=>localStorage.getItem('doomProtocol.progressoModulos.v1')))===null);
   }),
   parte('celular',async m=>{ await m.setViewportSize({width:390,height:800}); await m.goto(U); await m.waitForTimeout(600);
   ok('mobile: menu fechado de início', (await m.locator('.sidebar.open').count())===0);

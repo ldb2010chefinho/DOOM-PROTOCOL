@@ -1,6 +1,6 @@
 import type { Pergunta } from './quiz';
 
-// Lições curtas (5 a 10 min) tiradas dos módulos 01 a 04: uma ideia, um exemplo, 3 perguntas.
+// Lições curtas (5 a 10 min) dos módulos 01 a 04 e do 14 (SOC): uma ideia, um exemplo, 3 perguntas.
 export interface Licao {
   id: string;        // "01-2" = segunda lição do módulo 01
   mod: string;
@@ -188,6 +188,48 @@ icmp                     só ping</code></pre>
       p('Qual filtro mostra apenas consultas de nomes?', 'dns', ['icmp', 'tcp.port == 22', 'name'], 'O filtro leva o nome do protocolo.'),
       p('Por que uma senha enviada por HTTP é um problema?', 'Vai em texto legível pela rede', ['Fica longa demais', 'O servidor não recebe', 'Só funciona no Wi-Fi'], 'Sem TLS, quem captura lê.'),
       p('Capturar tráfego de uma rede alheia sem autorização é:', 'Proibido, não faça', ['Liberado se for para estudar', 'Liberado em Wi-Fi aberto', 'Obrigatório'], 'Pratique só no que é seu ou autorizado.'),
+    ] },
+  { id: '14-1', mod: '14', titulo: "O que um SOC olha", min: 6,
+    html: "<p>O SOC vigia os sistemas. A matéria-prima são os <strong>logs</strong>: firewall, Windows, proxy, DNS. O <strong>SIEM</strong> junta tudo e dispara alertas.</p><p><strong>Exemplo:</strong> sozinho, um login às 3h diz pouco; junto com um download estranho, diz mais.</p>",
+    perguntas: [
+      p("Para que serve um SIEM?", "Juntar logs e gerar alertas", ["Editar fotos", "Substituir o backup", "Criar senhas"], "Ele correlaciona fontes."),
+      p("Onde procurar um domínio suspeito acessado?", "Logs de DNS e proxy", ["Na BIOS", "No papel de parede", "No monitor"], "Eles registram o destino."),
+      p("Um alerta é:", "Um evento que uma regra marcou", ["Sempre uma invasão", "Um vírus", "Um relatório anual"], "Precisa ser analisado."),
+    ] },
+  { id: '14-2', mod: '14', titulo: "Analisar um log", min: 6, maquina: true,
+    html: "<p>Cinco perguntas: <strong>quem, de onde, quando, o quê e o que veio depois</strong>.</p><pre><code>10:01:02 Failed password for admin from 203.0.113.50\n10:01:09 Accepted password for admin from 203.0.113.50</code></pre><p><strong>Teste:</strong> na máquina, leia <code>/var/log/auth.log</code> com <code>grep</code>.</p>",
+    perguntas: [
+      p("No trecho, o que mudou na segunda linha?", "A senha foi aceita", ["O servidor desligou", "O IP mudou", "A conta foi criada"], "Falha seguida de sucesso."),
+      p("Qual comando filtra só as falhas?", "grep Failed auth.log", ["rm auth.log", "cd Failed", "chmod auth.log"], "grep filtra linhas."),
+      p("O que conferir depois de um sucesso suspeito?", "O que a conta fez em seguida", ["A cor do terminal", "O preço do servidor", "Nada"], "O depois mostra o alcance."),
+    ] },
+  { id: '14-3', mod: '14', titulo: "Verdadeiro ou falso positivo", min: 6,
+    html: "<p><strong>Falso positivo:</strong> o alerta disparou, mas a atividade é legítima. Antes de decidir, confira usuário, origem, horário e mudanças programadas.</p><p><strong>Exemplo:</strong> um backup noturno transfere muitos dados todo dia, do mesmo servidor, no mesmo horário.</p>",
+    perguntas: [
+      p("Alerta de muitos dados às 2h, e é o backup agendado. É:", "Falso positivo", ["Verdadeiro positivo", "Ransomware", "Phishing"], "Atividade esperada e confirmada."),
+      p("Antes de fechar um alerta você deve:", "Anotar o que conferiu", ["Apagar o log", "Desligar a regra", "Ignorar"], "Outra pessoa precisa entender."),
+      p("O mesmo falso positivo toda noite pede:", "Ajustar a regra, com aprovação", ["Desligar o SIEM", "Parar o backup", "Bloquear o servidor"], "Ruído esconde o que importa."),
+    ] },
+  { id: '14-4', mod: '14', titulo: "Severidade e escalonamento", min: 6,
+    html: "<p>A severidade considera <strong>o que foi atingido</strong> e <strong>quanto já aconteceu</strong>. Cada empresa tem sua tabela.</p><p><strong>Exemplo:</strong> varredura bloqueada é baixa; conta de administrador comprometida é crítica.</p>",
+    perguntas: [
+      p("Qual é mais grave?", "Administrador com acesso indevido", ["Varredura bloqueada", "Um e-mail de propaganda", "Uma senha errada isolada"], "Privilégio alto, dano alto."),
+      p("Você não tem certeza e o risco é alto. O que fazer?", "Escalar com o que já sabe", ["Esperar ter certeza", "Fechar o alerta", "Testar no servidor"], "Demora custa caro."),
+      p("Severidade depende de:", "Impacto e alcance", ["Tamanho do arquivo de log", "Humor do analista", "Cor do alerta no seu gosto"], "É sobre o que pode ser afetado."),
+    ] },
+  { id: '14-5', mod: '14', titulo: "Escrever o chamado", min: 6,
+    html: "<p>Um bom chamado permite agir sem perguntar de novo: título, severidade, quando, o que você viu, o alcance, o que já fez e o que pede. Separe <strong>fato</strong> de <strong>suspeita</strong>.</p>",
+    perguntas: [
+      p("Qual é um fato?", "3 falhas e 1 sucesso do IP 203.0.113.50", ["O atacante é experiente", "Deve ser alguém de fora do país", "Acho que foi vírus"], "Está no log."),
+      p("O que não pode faltar?", "Horário e sistema afetado", ["Sua opinião sobre a empresa", "A senha do usuário", "Um meme"], "Sem isso não dá para investigar."),
+      p("Colar a senha do usuário no chamado é:", "Errado", ["Recomendado", "Obrigatório", "Indiferente"], "Chamado é lido por várias pessoas."),
+    ] },
+  { id: '14-6', mod: '14', titulo: "Caso de SIEM", min: 6,
+    html: "<p>Em 4 minutos o SIEM mostra: falhas de login, um sucesso e a criação de um usuário novo. Separados parecem comuns; juntos indicam invasão com <strong>persistência</strong>.</p>",
+    perguntas: [
+      p("Criar um usuário novo depois de invadir serve para:", "Manter o acesso", ["Economizar disco", "Melhorar a rede", "Fazer backup"], "É persistência."),
+      p("A severidade desse caso é:", "Alta ou crítica", ["Baixa", "Nenhuma", "Média, sempre"], "Há acesso e persistência."),
+      p("O que preservar?", "Os logs", ["O papel de parede", "Os favoritos", "O cache do navegador do analista"], "São a evidência."),
     ] },
 ];
 

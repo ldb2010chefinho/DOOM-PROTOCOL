@@ -281,7 +281,7 @@ DOOM-PROTOCOL
 └── src/
     ├── main.tsx  App.tsx       # ponto de entrada e rotas
     ├── data/
-    │   ├── modulos.ts          # lista dos 19 módulos (fonte única)
+    │   ├── modulos.ts          # lista dos 24 módulos (fonte única)
     │   └── quiz.ts             # perguntas dos quizzes (tipadas)
     ├── content/                # conteúdo de cada módulo (modNN.html) + resumo.html
     ├── components/             # Layout, Header, Sidebar, Busca, Quiz, ConteudoHtml...

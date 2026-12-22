@@ -32,6 +32,27 @@
         </div>
       </div>
 
+<div class="card">
+  <h3>5.3 Como um programa pensa</h3>
+<p>Quase todo script de segurança faz três coisas: <strong>ler</strong> algo (arquivo, rede), <strong>decidir</strong> (se, para cada) e <strong>registrar</strong> o resultado.</p>
+<p class="antes">Conta falhas de login em um log. Observe o filtro, a ordenação e a contagem.</p>
+<pre data-lang="bash"><code class="language-bash">grep Failed /var/log/auth.log |
+  awk '{print $NF}' |
+  sort | uniq -c | sort -rn</code></pre>
+</div>
+
+<div class="card">
+  <h3>5.4 Primeiro programa em Python</h3>
+<p>A mesma ideia com mais controle.</p>
+<p class="antes">Lê o log e conta por endereço. Observe o dicionário que acumula.</p>
+<pre data-lang="python"><code class="language-python">contagem = {}
+for linha in open("auth.log"):
+    if "Failed" in linha:
+        ip = linha.split()[-1]
+        contagem[ip] = contagem.get(ip, 0) + 1
+print(contagem)</code></pre>
+</div>
+
 <div class="bloco">
   <h3>Exercícios</h3>
   <p><strong>A.</strong> Escreva em português os passos de um programa que verifica se uma senha é forte.</p>

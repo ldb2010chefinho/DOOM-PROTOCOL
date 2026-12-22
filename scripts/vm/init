@@ -40,6 +40,36 @@ chmod +x /tmp/.minerador
 # 5. serviço escondido numa porta local
 ( while true; do echo "DP{porta_aberta}" | nc -l -p 4444 >/dev/null 2>&1; done ) &
 
+# 6. SOC: varredura em um servidor web (IPs e domínios fictícios, reservados para exemplo)
+mkdir -p $H/soc $H/incidente $H/phishing
+{
+  for c in /admin /login /.env /config /wp-admin /teste; do
+    echo "203.0.113.9 03/Mar 03:12 \"GET $c\" 404"
+  done
+  echo "192.0.2.10 03/Mar 03:13 \"GET /index.html\" 200"
+  echo "203.0.113.9 03/Mar 03:14 \"GET /backup.zip\" 200"
+} > $H/soc/acessos.log
+
+# 7. incidente: arquivos trancados e o registro de quem rodou o quê (tudo de mentira)
+for f in notas folha contratos; do echo "conteudo embaralhado" > $H/incidente/$f.xlsx.trancado; done
+echo "Pague para ter seus arquivos de volta. (exercício)" > $H/incidente/LEIA.txt
+{
+  echo "08:01 conta=secretaria programa=planilha.exe"
+  echo "08:05 conta=financeiro programa=anexo.pdf.exe"
+  echo "08:06 conta=financeiro programa=cifrador.exe arquivos=312"
+  echo "08:09 conta=diretoria programa=navegador.exe"
+} > $H/incidente/processos.log
+
+# 8. phishing: cabeçalho de um e-mail suspeito
+cat > $H/phishing/email.txt <<'FIM'
+From: "Banco de Latveria" <seguranca@banco-latveria.example>
+Return-Path: <envio@latverla-seguro.example>
+Authentication-Results: mx.latveria.example; spf=fail; dkim=none; dmarc=fail
+Subject: Sua conta sera bloqueada HOJE
+
+Clique para confirmar: http://banco-latveria.example.latverla-seguro.example/entrar
+FIM
+
 chown -R 1000:1000 $H
 chmod 644 $H/tarefas/relatorio.sh /var/log/auth.log
 

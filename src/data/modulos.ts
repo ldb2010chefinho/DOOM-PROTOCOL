@@ -31,9 +31,14 @@ export const MODULOS: Modulo[] = [
   { num: "12", curto: "Criptografia", titulo: "Criptografia Aplicada", tituloCompleto: "Módulo 12 — Criptografia Aplicada", nivel: "Interm → Avançado", classe: "danger", rotulo: "Interm.+", tempo: "~45 min" },
   { num: "13", curto: "Nuvem", titulo: "Cloud Security", tituloCompleto: "Módulo 13 — Cloud Security", nivel: "Avançado", classe: "danger", rotulo: "Avançado", tempo: "~45 min" },
   { num: "14", curto: "SOC", titulo: "Blue Team e SOC", tituloCompleto: "Módulo 14 — Blue Team & SOC", nivel: "Avançado", classe: "danger", rotulo: "Avançado", tempo: "~40 min" },
+  { num: "14R", curto: "Incidentes", titulo: "Resposta a Incidentes", tituloCompleto: "Módulo 14R — Resposta a Incidentes", nivel: "Intermediário", classe: "", rotulo: "Interm.", tempo: "~30 min" },
+  { num: "14P", curto: "Phishing", titulo: "Phishing e E-mail", tituloCompleto: "Módulo 14P — Phishing e E-mail", nivel: "Intermediário", classe: "", rotulo: "Interm.", tempo: "~30 min" },
+  { num: "14W", curto: "Windows e AD", titulo: "Windows e Active Directory", tituloCompleto: "Módulo 14W — Windows e Active Directory", nivel: "Intermediário", classe: "", rotulo: "Interm.", tempo: "~35 min" },
   { num: "15", curto: "Red Team", titulo: "Red Team Avançado", tituloCompleto: "Módulo 15 — Red Team Avançado", nivel: "Avançado", classe: "danger", rotulo: "Avançado", tempo: "~40 min" },
   { num: "16", curto: "Portfólio", titulo: "Projetos Completos", tituloCompleto: "Módulo 16 — Projetos Completos (Checklist Profissional)", nivel: "Profissional", classe: "gold", rotulo: "Profis.", tempo: "~15 min" },
-  { num: "17", curto: "Carreira", titulo: "Roadmap de Carreira", tituloCompleto: "Módulo 17 — Roadmap de Carreira", nivel: "Profissional", classe: "gold", rotulo: "Profis.", tempo: "~25 min" }
+  { num: "17", curto: "Carreira", titulo: "Roadmap de Carreira", tituloCompleto: "Módulo 17 — Roadmap de Carreira", nivel: "Profissional", classe: "gold", rotulo: "Profis.", tempo: "~25 min" },
+  { num: "18", curto: "Vulnerabilidades", titulo: "Vulnerabilidades e GRC", tituloCompleto: "Módulo 18 — Vulnerabilidades e GRC", nivel: "Intermediário", classe: "", rotulo: "Interm.", tempo: "~30 min" },
+  { num: "19", curto: "IAM e IA", titulo: "Identidade e Segurança em IA", tituloCompleto: "Módulo 19 — Identidade e Segurança em IA", nivel: "Intermediário", classe: "", rotulo: "Interm.", tempo: "~25 min" }
 ];
 
 export const TOTAL_MODULOS = MODULOS.length;

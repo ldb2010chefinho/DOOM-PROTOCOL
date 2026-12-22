@@ -141,5 +141,40 @@ export const quizData: Record<string, Pergunta[]> = {
     { q: "Qual área trata de LGPD, ISO 27001 e auditorias?", options: ["GRC", "Red Team", "Forense de memória", "Desenvolvimento de exploits"], correct: 0, explain: "GRC significa Governança, Risco e Compliance." },
     { q: "Uma vaga júnior pede análise de logs. Como demonstrar isso sem experiência formal?", options: ["Publicar o relatório de um laboratório que você analisou", "Dizer apenas que gosta da área", "Listar ferramentas que nunca usou", "Copiar o relatório de outra pessoa"], correct: 0, explain: "Evidência do que você fez vale mais que uma lista." },
     { q: "Por que praticar em plataformas como TryHackMe ou PortSwigger Academy?", options: ["São ambientes feitos para treinar de forma legal", "Permitem atacar qualquer site", "Substituem a autorização de empresas", "Servem só para quem é avançado"], correct: 0, explain: "Laboratórios próprios para treino evitam atingir sistemas de terceiros." }
-  ]
+  ],
+  "14R": [
+    {"q": "Um PC começa a cifrar arquivos agora. Qual a primeira ação?", "options": ["Isolar o PC da rede", "Formatar na hora", "Pagar o resgate", "Esperar o fim do dia"], "correct": 0, "explain": "Conter antes de o estrago se espalhar."},
+    {"q": "Em que fase se testa o backup?", "options": ["Preparação", "Contenção", "Erradicação", "Só depois do ataque"], "correct": 0, "explain": "Backup sem teste é esperança."},
+    {"q": "Restaurar antes de fechar a entrada causa o quê?", "options": ["O ataque pode se repetir", "Nada", "Mais velocidade", "Multa automática"], "correct": 0, "explain": "Primeiro erradicar."},
+    {"q": "A ANPD indica comunicar incidente com risco relevante em:", "options": ["3 dias úteis", "1 hora", "30 dias corridos", "1 ano"], "correct": 0, "explain": "Salvo prazo em lei específica."},
+    {"q": "Para que serve a fase pós-incidente?", "options": ["Aprender e mudar o que falhou", "Achar um culpado", "Apagar os registros", "Encerrar o backup"], "correct": 0, "explain": "O objetivo é não repetir."},
+  ],
+  "14P": [
+    {"q": "O que o SPF verifica?", "options": ["Se o servidor pode enviar por aquele domínio", "Se o texto é verdadeiro", "Se o anexo tem vírus", "Se o usuário leu"], "correct": 0, "explain": "É uma autorização publicada no DNS."},
+    {"q": "O DKIM acrescenta à mensagem:", "options": ["Uma assinatura do domínio", "Um antivírus", "Uma senha", "Um cadeado no navegador"], "correct": 0, "explain": "A chave pública fica no DNS."},
+    {"q": "p=reject no DMARC pede para:", "options": ["Recusar a mensagem que não passa", "Aceitar tudo", "Só observar", "Apagar o domínio"], "correct": 0, "explain": "none observa, quarantine separa, reject recusa."},
+    {"q": "Em loja.example.pagar.golpe.example, o domínio dono é:", "options": ["golpe.example", "loja.example", "example.pagar", "pagar.loja"], "correct": 0, "explain": "Vale o final do nome."},
+    {"q": "SPF, DKIM e DMARC passaram. O e-mail é seguro?", "options": ["Não necessariamente", "Sim, sempre", "Sim, se tiver logotipo", "Só de manhã"], "correct": 0, "explain": "O golpista pode configurar o próprio domínio."},
+  ],
+  "14W": [
+    {"q": "Qual evento indica falha de logon?", "options": ["4625", "4624", "4720", "1102"], "correct": 0, "explain": "4624 é sucesso."},
+    {"q": "Logon do tipo 10 significa:", "options": ["Área de Trabalho Remota", "Teclado local", "Pasta compartilhada", "Desligamento"], "correct": 0, "explain": "RemoteInteractive."},
+    {"q": "O evento 1102 merece atenção porque:", "options": ["O log de auditoria foi apagado", "Uma impressora parou", "Alguém fez logoff", "O relógio mudou"], "correct": 0, "explain": "Apagar rastro é sinal de alerta."},
+    {"q": "Para que serve uma GPO?", "options": ["Aplicar configurações a usuários e computadores", "Aumentar o disco", "Cifrar e-mails", "Criar sites"], "correct": 0, "explain": "Gestão centralizada."},
+    {"q": "No Kerberos, quem emite os bilhetes?", "options": ["O KDC no controlador de domínio", "O roteador", "O navegador", "O antivírus"], "correct": 0, "explain": "Primeiro o TGT, depois os de serviço."},
+  ],
+  "18": [
+    {"q": "O que é um CVE?", "options": ["O identificador de uma vulnerabilidade", "Um antivírus", "Um tipo de firewall", "Uma certificação"], "correct": 0, "explain": "Cada falha recebe o seu."},
+    {"q": "Nota CVSS 9,3 é classificada como:", "options": ["Crítica", "Alta", "Média", "Baixa"], "correct": 0, "explain": "De 9,0 a 10,0."},
+    {"q": "O que mais pesa junto com a nota?", "options": ["Exposição e exploração conhecida", "A cor do alerta", "O nome do produto", "O dia da semana"], "correct": 0, "explain": "O contexto muda a prioridade."},
+    {"q": "Qual não é uma função do NIST CSF 2.0?", "options": ["Vender", "Governar", "Detectar", "Recuperar"], "correct": 0, "explain": "São governar, identificar, proteger, detectar, responder e recuperar."},
+    {"q": "Comprar um seguro contra o risco é:", "options": ["Transferir o risco", "Eliminar o risco", "Ignorar o risco", "Criar o risco"], "correct": 0, "explain": "Outras opções: reduzir, aceitar, evitar."},
+  ],
+  "19": [
+    {"q": "Dizer o que a pessoa pode fazer é:", "options": ["Autorização", "Autenticação", "Criptografia", "Backup"], "correct": 0, "explain": "Autenticação prova quem é."},
+    {"q": "Alguém saiu da empresa. A conta deve ser:", "options": ["Desativada", "Mantida por garantia", "Passada a um colega", "Divulgada"], "correct": 0, "explain": "Conta órfã é porta aberta."},
+    {"q": "Segundo o NIST, a troca de senha deve ser exigida:", "options": ["Quando há sinal de comprometimento", "Todo mês", "Toda semana", "Nunca, em nenhum caso"], "correct": 0, "explain": "Sem troca periódica obrigatória."},
+    {"q": "Injeção de prompt é:", "options": ["Um texto que muda o comportamento do modelo", "Um cabo com defeito", "Uma injeção SQL em impressora", "Um tipo de backup"], "correct": 0, "explain": "Pode vir escondida em um documento."},
+    {"q": "Um assistente de IA com acesso ao e-mail deve:", "options": ["Pedir confirmação antes de agir", "Ter acesso total", "Guardar todas as senhas", "Executar qualquer pedido"], "correct": 0, "explain": "Menor privilégio e revisão humana."},
+  ],
 };
