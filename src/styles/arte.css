@@ -88,14 +88,7 @@ pre::before { right: 76px; }
 .abertura h1 { font-family: 'Orbitron', sans-serif; font-size: clamp(1.9rem, 4vw, 3.1rem); line-height: 1.15; color: var(--t1); margin: 0 0 var(--e4); text-wrap: balance; }
 .abertura p { color: var(--t2); font-size: 1.125rem; margin: 0; }
 .abertura button.btn-primary { border: 0; cursor: pointer; font-family: inherit; }
-.abertura-cena { display: flex; align-items: flex-end; }
-.mini-terminal { flex: 1; min-width: 0; min-height: 190px; text-align: left; cursor: pointer; background: #030605; border: 2px solid var(--ouro-suave); border-radius: 10px; padding: 0 var(--e4) var(--e6); color: #d8f5dc; font: 0.8rem/2 'JetBrains Mono', monospace; }
-.mini-terminal:hover { border-color: var(--ouro); }
-.mini-barra { display: flex; gap: 6px; padding: var(--e3) 0; }
-.mini-barra i { width: 10px; height: 10px; border-radius: 50%; background: var(--doom-accent); }
-.mini-terminal b { display: inline-block; width: 8px; height: 1em; vertical-align: middle; background: var(--ouro); animation: pisca 1s steps(1) infinite; }
-@keyframes pisca { 50% { opacity: 0; } }
-.abertura-cena .guardiao { margin: 0 0 0 calc(-1 * var(--e6)); position: relative; z-index: 1; }
+.abertura-cena { display: flex; justify-content: center; }
 
 .titulo-simples { font-size: 1.5rem; color: var(--t1); margin: 0 0 var(--e6); }
 .trilhas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--e4); }
@@ -121,12 +114,15 @@ pre::before { right: 76px; }
 .aviso-curto { font-size: 0.8125rem; color: var(--t3); text-align: center; margin: var(--e8) auto; }
 
 @media (max-width: 860px) {
-  .abertura { grid-template-columns: minmax(0, 1fr); padding: var(--e6) 0; }
+  .abertura { grid-template-columns: minmax(0, 1fr); padding: var(--e4) 0 var(--e6); text-align: center; }
+  /* no celular o protagonista vem primeiro */
+  .abertura-cena { order: -1; }
+  .abertura .cena-doom { width: 200px; }
+  .abertura .hero-actions { justify-content: center; }
   .trilhas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 480px) {
   .sala-tempo { display: none; }
-  .abertura-cena .guardiao { width: 62px !important; }
 }
 
 /* ---------- Máquina virtual ---------- */
@@ -158,3 +154,14 @@ pre::before { right: 76px; }
 .maquina-tela .terminal { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; margin: 0; height: 100%; overflow: hidden; font-size: inherit; line-height: normal; }
 .maquina-tela .terminal::before { content: none; }
 .maquina-tela { overflow: hidden; }
+
+/* ---------- Aparições do Doom ---------- */
+.aparicao { position: fixed; right: var(--e4); bottom: 80px; z-index: 1500; display: flex; align-items: flex-end; gap: var(--e3); max-width: calc(100vw - 2 * var(--e4)); animation: aparece 0.5s var(--ease); }
+.aparicao .cena-doom { width: 132px; flex-shrink: 0; border: 2px solid var(--ouro-suave); border-radius: 6px; }
+.aparicao-fala { min-width: 0; max-width: 240px; background: var(--doom-bg-secondary); border: 1px solid var(--ouro); border-radius: 10px 10px 10px 2px; padding: var(--e3) var(--e4); color: var(--t1); font-size: 0.875rem; }
+.aparicao-fala strong { display: block; color: var(--ouro); margin-bottom: 4px; }
+.aparicao-fala button { margin-top: var(--e2); background: none; border: 1px solid var(--ouro-suave); border-radius: 6px; color: var(--t1); padding: 4px 12px; cursor: pointer; }
+@keyframes aparece { from { opacity: 0; transform: translateY(24px); } }
+@media (max-width: 480px) { .aparicao .cena-doom { width: 96px; } }
+.aparicao.grande .cena-doom { width: 200px; }
+@media (max-width: 480px) { .aparicao.grande .cena-doom { width: 140px; } }

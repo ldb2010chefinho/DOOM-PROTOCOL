@@ -694,6 +694,75 @@ def trilhas():
     return {'base': a, 'web': b, 'ataque': c, 'defesa': e}
 
 
+def trono(q):
+    """Salão do trono (168x224): a Regente de Latvéria, personagem original deste site."""
+    im = Image.new('RGBA', (168, 224), rgb('#06100c'))
+    d = ImageDraw.Draw(im)
+    for x in range(0, 168, 12):  # colunas ao fundo
+        d.line([(x, 0), (x, 168)], fill=rgb('#0b1a14'), width=3)
+    luz = [rgb(c) for c in ('#e9dc8a', '#cfc267', '#9fa552', '#6d8446', '#44663c')]
+    for x0 in (20, 110):  # dois vitrais altos em arco
+        vit = Image.new('1', im.size, 0); v = ImageDraw.Draw(vit)
+        v.pieslice([x0, 8, x0 + 38, 46], 180, 360, fill=1); v.rectangle([x0, 27, x0 + 38, 158], fill=1)
+        cor = Image.new('RGBA', im.size, luz[0]); c = ImageDraw.Draw(cor)
+        for i, y in enumerate((48, 78, 106, 132)):
+            c.rectangle([x0, y, x0 + 38, y + 32], fill=luz[i + 1])
+        for dx in (9, 29):
+            c.line([(x0 + dx, 8), (x0 + dx, 158)], fill=V2)
+        c.arc([x0 - 14, 20, x0 + 22, 92], 270, 90, fill=V2, width=2)
+        c.arc([x0 + 16, 58, x0 + 52, 140], 90, 270, fill=V2, width=2)
+        for y in (60, 100, 128):
+            c.line([(x0, y), (x0 + 38, y)], fill=V2)
+        im.paste(cor, (0, 0), vit)
+        d.arc([x0 - 2, 6, x0 + 40, 48], 180, 360, fill=A2, width=2)
+        d.line([(x0 - 1, 27), (x0 - 1, 159)], fill=A2, width=2); d.line([(x0 + 39, 27), (x0 + 39, 159)], fill=A2, width=2)
+    # encosto do trono
+    parte(im, [[(66, 66), (84, 50), (102, 66), (102, 152), (66, 152)]], A1,
+          [('l', [(70, 68), (84, 56)], OU1), ('l', [(84, 56), (98, 68)], OU1), ('l', [(70, 68), (70, 150)], OU1), ('l', [(98, 68), (98, 150)], OU1)])
+    for i, (meia, y) in enumerate(((34, 158), (46, 166), (58, 174), (70, 182))):  # degraus
+        parte(im, [[(84 - meia, y), (84 + meia, y), (84 + meia + 4, y + 8), (84 - meia - 4, y + 8)]], A1,
+              [('l', [(84 - meia, y), (84 + meia, y)], OU1 if i % 2 == 0 else A2)])
+    pulso = (0, 1, 2, 3, 3, 2, 1, 0)[q]
+    # chão polido com linhas que acendem
+    d.rectangle([0, 191, 167, 223], fill=rgb('#040d07'))
+    for x in range(-60, 230, 28):
+        d.line([(x, 192), (x + 44, 223)], fill=V3); d.line([(x + 44, 192), (x, 223)], fill=V3)
+    r = random.Random(7)
+    for i in range(55):
+        x, y, fase = r.randrange(2, 166), r.randrange(194, 221), r.randrange(Q)
+        k = (q + fase) % Q
+        if k < 5:
+            d.point((x, y - k), fill=(OLHO1, OLHO2, OLHO2, OLHO3, OLHO3)[k])
+    # braços do trono
+    for cx0 in (52, 104):
+        parte(im, [[(cx0, 118), (cx0 + 12, 118), (cx0 + 11, 156), (cx0 + 1, 156)]], A2, [('l', [(cx0 + 1, 119), (cx0 + 11, 119)], OU2)])
+    # vestido (sentada: colo largo e saia que desce pelos degraus)
+    parte(im, [[(73, 98), (95, 98), (100, 122), (108, 132), (104, 142), (114, 168), (54, 168), (64, 142), (60, 132), (68, 122)]], V3,
+          [('p', [(84, 130), (90, 168), (78, 168)], V2), ('l', [(72, 140), (66, 166)], V5), ('l', [(96, 140), (102, 166)], V5),
+           ('l', [(56, 165), (112, 165)], OU2), ('l', [(68, 122), (100, 122)], OU1)])
+    parte(im, [[(62, 130), (106, 130), (102, 138), (66, 138)]], V4)  # joelhos
+    # capa dos ombros e tronco
+    parte(im, [[(66, 98), (84, 92), (102, 98), (98, 110), (84, 106), (70, 110)]], V2, [('l', [(70, 101), (84, 96)], OU2), ('l', [(84, 96), (98, 101)], OU2)])
+    d.ellipse([81, 102, 87, 108], fill=OLHO2, outline=LINHA); d.point((83, 104), fill=OLHO1)
+    # cabelo, rosto e coroa
+    pele, sombra_pele, cabelo = rgb('#c9946f'), rgb('#9c6c50'), rgb('#d9dfe4')
+    parte(im, [[(74, 72), (94, 72), (98, 84), (99, 100), (92, 96), (76, 96), (69, 100), (70, 84)]], cabelo, [('l', [(73, 80), (71, 96)], A4), ('l', [(95, 80), (97, 96)], A4)])
+    parte(im, [[(77, 76), (91, 76), (91, 86), (87, 92), (81, 92), (77, 86)]], pele, [('d', [(84, 85), (84, 86)], sombra_pele), ('l', [(82, 89), (86, 89)], VM2)])
+    for ex in (80, 87):
+        d.line([(ex, 82), (ex + 1, 82)], fill=OLHO2 if pulso > 1 else LINHA)
+    parte(im, [[(75, 75), (75, 66), (79, 71), (84, 62), (89, 71), (93, 66), (93, 75)]], OU2, [('l', [(76, 74), (92, 74)], OU3), ('d', [(84, 68)], OLHO1)])
+    # braços estendidos e a magia nas mãos
+    for lado in (-1, 1):
+        ox = 84 + lado * 14
+        parte(im, [[(ox, 101), (ox + lado * 6, 106), (ox + lado * 22, 108), (ox + lado * 22, 114), (ox + lado * 4, 116), (ox - lado * 2, 108)]], V4,
+              [('l', [(ox + lado * 18, 108), (ox + lado * 18, 114)], OU2)])
+        mx = ox + lado * 25
+        d.rectangle([mx - 2, 108, mx + 2, 112], fill=pele)
+        energia(im, mx, 99 - pulso, 5 + pulso, (q + (lado > 0) * 4) % Q)
+    moldura(im)
+    return im
+
+
 if __name__ == '__main__':
     SAIDA.mkdir(parents=True, exist_ok=True)
     cena().save(SAIDA / 'cena-doom.png', optimize=True)
@@ -717,6 +786,7 @@ if __name__ == '__main__':
         icone.save(publico / f'icone-{lado}.png', optimize=True)
     for nome, im in trilhas().items():
         im.save(SAIDA / f'trilha-{nome}.png', optimize=True)
+    tira([trono(q) for q in range(Q)]).save(SAIDA / 'cena-trono.png', optimize=True)
     plana = bandeira_plana()
     tira([bandeira_quadro(q, plana) for q in range(Q)]).save(SAIDA / 'bandeira.png', optimize=True)
     selo_doom().save(SAIDA / 'selo-doom.png', optimize=True)
