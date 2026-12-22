@@ -101,12 +101,6 @@ header {
   gap: 12px;
 }
 
-.logo-emblem {
-  width: 30px;
-  height: 30px;
-  flex-shrink: 0;
-  filter: drop-shadow(0 0 6px rgba(122, 169, 92, 0.5));
-}
 
 .logo span { color: var(--doom-text-secondary); font-weight: 400; font-size: 0.75rem; }
 
@@ -327,14 +321,6 @@ main {
   pointer-events: none;
 }
 
-.hero-emblem {
-  width: 88px;
-  height: 88px;
-  margin: 0 auto 24px;
-  filter: drop-shadow(0 0 18px rgba(122, 169, 92, 0.35));
-  position: relative;
-  z-index: 1;
-}
 
 .hero h1 {
   font-family: 'Orbitron', sans-serif;
@@ -891,11 +877,9 @@ p code, li code, td code {
   50% { transform: translateY(-6px); }
 }
 
-.hero-emblem { animation: float 4s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1 !important; transform: none !important; }
-  .hero-emblem { animation: none !important; }
   .progress-fill::after { animation: none !important; }
 }
 

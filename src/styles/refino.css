@@ -20,8 +20,6 @@
 /* ---------- 1. Fundo e superfícies: sem brilho, sem linhas de varredura ---------- */
 body { background: var(--doom-bg-primary); font-size: 1rem; }
 .hero::before, .hero::after { display: none; }
-.logo-emblem, .hero-emblem { filter: none; }
-.doom-eye { animation: none; }
 
 :focus-visible { outline: 2px solid var(--ouro); outline-offset: 2px; }
 
@@ -109,7 +107,6 @@ th { color: var(--aco); font-weight: 500; font-size: 0.875rem; }
 }
 .hero-text { position: relative; z-index: 1; }
 .hero-visual { display: flex; justify-content: center; }
-.hero-emblem { width: 200px; height: 240px; margin: 0; animation: none !important; }
 .hero-foot { grid-column: 1 / -1; display: grid; gap: var(--e6); border-top: 1px solid var(--linha); padding-top: var(--e6); }
 .hero-foot .alert { max-width: none; margin: 0; }
 .hero-rule { display: flex; align-items: center; gap: var(--e3); margin: 0 0 var(--e5); justify-content: flex-start; }
@@ -140,7 +137,6 @@ th { color: var(--aco); font-weight: 500; font-size: 0.875rem; }
   .hero { grid-template-columns: 1fr; padding: var(--e8) var(--e4) var(--e8); }
   .hero-visual { order: 2; justify-content: flex-start; }
   .hero-foot { order: 3; }
-  .hero-emblem { width: 120px; height: 144px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .reveal { transition: none; transform: none; }
