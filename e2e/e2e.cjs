@@ -1,0 +1,102 @@
+const { chromium } = require('playwright'); const fs=require('fs');
+const path=require('path'); const meta = JSON.parse(fs.readFileSync(path.join(__dirname,'esperado.json'),'utf8'));
+const sem=t=>(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const S=process.env.E2E_SHOTS||require('os').tmpdir();
+const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
+(async()=>{
+  const b=await chromium.launch(); const ctx=await b.newContext({viewport:{width:1280,height:900}}); const p=await ctx.newPage();
+  const errs=[]; p.on('pageerror',e=>errs.push('PAGEERR '+e.message)); p.on('console',m=>{ if(m.type()==='error'&&!/ERR_|net::|Failed to load resource/.test(m.text())) errs.push('CONSOLE '+m.text()); });
+  const ok=(n,c,x='')=>console.log((c?'PASS':'FAIL')+'  '+n+(x?'  '+x:''));
+  await p.goto(U); await p.waitForTimeout(2800);
+  ok('home: máscara definida', await p.evaluate(()=>!!document.querySelector('#doom-mask')));
+  ok('home: 17 cards de módulo', (await p.locator('.module-card').count())===17);
+  ok('home: sidebar 18 links', (await p.locator('.sidebar-nav a').count())===18);
+  ok('home: rank Súdito', sem(await p.textContent('.clearance-rank'))==='sudito');
+  ok('home: glossário (resumo) com tabela', (await p.locator('#resumo table tr').count())>10);
+  await p.screenshot({path:S+'/r_home.png'});
+
+  // todos os módulos: nº de cards e quiz batem com o original
+  let bad=[];
+  for(let i=1;i<=17;i++){ const n=String(i).padStart(2,'0'); await p.goto(U+'#/modulo/'+n); await p.waitForTimeout(150);
+    const r=await p.evaluate(()=>({cards:document.querySelectorAll('.card:not(.quiz-card)').length, quiz:document.querySelectorAll('.quiz-question').length, h2:document.querySelector('.section-header h2')?.textContent}));
+    if(r.cards!==meta['mod'+n].cards || r.quiz!==2 || sem(r.h2)!==sem(meta['mod'+n].titulo)) bad.push([n,r]); }
+  ok('17 módulos: cards, quiz (2 perguntas) e título conferem', bad.length===0, JSON.stringify(bad));
+
+  // realce de código e botão de copiar
+  await p.goto(U+'#/modulo/06'); await p.waitForTimeout(400);
+  ok('mod06: código com realce (hljs) e botão copiar', (await p.locator('pre code.hljs').count())>0 && (await p.locator('.copy-btn').count())>0, 'pre='+await p.locator('pre').count()+' hljs='+await p.locator('pre code.hljs').count());
+
+  // navegação + quiz
+  await p.goto(U); await p.waitForTimeout(500);
+  await p.click('.module-card[href$="/modulo/01"]'); await p.waitForTimeout(400);
+  ok('clique no card abre /modulo/01', p.url().endsWith('#/modulo/01'));
+  ok('sidebar: módulo 01 ativo', /Módulo 01/.test(await p.textContent('.sidebar-nav a.active')));
+  const respostas = await p.evaluate(()=>1);
+  // acerta as 2 respostas (índices corretos vêm do código-fonte: 01 -> [0,2])
+  const certos=[0,2];
+  for(let q=0;q<2;q++) await p.locator('.quiz-question').nth(q).locator('.quiz-option').nth(certos[q]).click();
+  await p.click('.quiz-submit-btn'); await p.waitForTimeout(300);
+  const res=await p.textContent('.quiz-result');
+  ok('quiz 2/2 libera o acesso', /2\/2/.test(res)&&/liberado/.test(res), res);
+  ok('passar no quiz conclui o módulo (1/17)', (await p.textContent('.overall-progress-label span:last-child'))==='1/17');
+  ok('botão do módulo mostra Concluído', /Concluído/.test(await p.textContent('.mark-complete-btn')));
+  const ls=await p.evaluate(()=>[localStorage.getItem('doomProtocol.progressoModulos.v1'),localStorage.getItem('doomProtocol.quizAnswers.v1')]);
+  ok('localStorage com as mesmas chaves do site antigo', ls[0]==='{"01":true}' && ls[1].includes('"01":[0,2]'), JSON.stringify(ls));
+  await p.reload(); await p.waitForTimeout(500);
+  ok('persiste após recarregar', (await p.textContent('.overall-progress-label span:last-child'))==='1/17');
+
+  // quiz reprovado
+  await p.goto(U+'#/modulo/02'); await p.waitForTimeout(300);
+  await p.locator('.quiz-question').nth(0).locator('.quiz-option').nth(0).click(); await p.locator('.quiz-question').nth(1).locator('.quiz-option').nth(1).click();
+  await p.click('.quiz-submit-btn'); await p.waitForTimeout(200);
+  ok('quiz errado: mostra "Refazer" e não conclui', (await p.locator('.quiz-retry-btn').count())===1 && (await p.textContent('.overall-progress-label span:last-child'))==='1/17');
+  await p.click('.quiz-retry-btn'); await p.waitForTimeout(200);
+  ok('refazer limpa as respostas', (await p.locator('.quiz-option.selected').count())===0);
+
+  // busca
+  await p.keyboard.press('Control+k'); await p.waitForTimeout(200);
+  ok('Ctrl+K abre a busca com foco no campo', await p.evaluate(()=>document.activeElement?.tagName==='INPUT' && !!document.querySelector('.search-overlay.open')));
+  await p.keyboard.type('triad'); await p.waitForTimeout(300);
+  const r1=await p.$$eval('.search-result-meta',e=>e.map(x=>x.textContent));
+  ok('busca "triad" acha o módulo 01', r1.some(t=>/Módulo 01/.test(t)), JSON.stringify(r1.slice(0,2)));
+  await p.keyboard.press('Enter'); await p.waitForTimeout(900);
+  ok('Enter abre /modulo/01', p.url().endsWith('#/modulo/01'));
+  ok('busca fechou', (await p.locator('.search-overlay.open').count())===0);
+  await p.keyboard.press('Control+k'); await p.waitForTimeout(250); await p.keyboard.type('nmap'); await p.waitForTimeout(300);
+  await p.keyboard.press('ArrowDown'); await p.keyboard.press('Enter'); await p.waitForTimeout(900);
+  ok('busca "nmap" leva a um módulo de pentest', /modulo\/0[89]|modulo\/1\d/.test(p.url()), p.url());
+  await p.keyboard.press('Control+k'); await p.waitForTimeout(250); await p.keyboard.type('CVSS'); await p.waitForTimeout(300); await p.keyboard.press('Enter'); await p.waitForTimeout(900);
+  ok('busca no glossário volta ao índice', p.url().endsWith('#/') || p.url().endsWith('/DOOM-PROTOCOL/#/'), p.url());
+  await p.keyboard.press('Control+k'); await p.keyboard.press('Escape'); await p.waitForTimeout(150);
+  ok('Esc fecha a busca', (await p.locator('.search-overlay.open').count())===0);
+
+  // header: links
+  await p.click('.nav-links a:has-text("Arsenal")'); await p.waitForTimeout(300);
+  ok('header "Arsenal" -> módulo 16', p.url().endsWith('/modulo/16'));
+  await p.click('.nav-links a:has-text("Protocolos")'); await p.waitForTimeout(1200);
+  ok('header "Protocolos" -> índice rolando até a grade', p.url().endsWith('#/') && (await p.evaluate(()=>document.querySelector('#modulos').getBoundingClientRect().top))<300);
+  // rota inválida
+  await p.goto(U+'#/modulo/99'); await p.waitForTimeout(300); ok('módulo inexistente volta ao índice', p.url().endsWith('#/'));
+
+  // celebração com os 17
+  await p.goto(U); await p.waitForTimeout(300);
+  for(let i=1;i<=17;i++){ const n=String(i).padStart(2,'0'); const chk=p.locator(`.sidebar-nav .mod-check[aria-label*="Módulo ${n}"]`); if(!(await chk.evaluate(e=>e.classList.contains('done')))) await chk.click(); }
+  await p.waitForTimeout(400);
+  ok('17/17: rank Mestre de Latvéria', sem(await p.textContent('.clearance-rank'))==='mestre de latveria');
+  ok('17/17: banner de celebração', (await p.locator('.celebration-banner.shown').count())===1);
+  // reset
+  p.once('dialog',d=>d.accept()); await p.click('.reset-progress-btn'); await p.waitForTimeout(300);
+  ok('reset zera tudo (0/17 + storage limpo)', (await p.textContent('.overall-progress-label span:last-child'))==='0/17' && (await p.evaluate(()=>localStorage.getItem('doomProtocol.progressoModulos.v1')))===null);
+
+  // mobile
+  const m=await ctx.newPage(); await m.setViewportSize({width:390,height:800}); await m.goto(U); await m.waitForTimeout(600);
+  ok('mobile: menu fechado de início', (await m.locator('.sidebar.open').count())===0);
+  await m.click('.menu-toggle'); await m.waitForTimeout(300);
+  ok('mobile: hambúrguer abre a sidebar', (await m.locator('.sidebar.open').count())===1);
+  await m.click('.sidebar-nav a:has-text("Módulo 03")'); await m.waitForTimeout(400);
+  ok('mobile: navegar fecha o menu', (await m.locator('.sidebar.open').count())===0 && m.url().endsWith('/modulo/03'));
+  await m.screenshot({path:S+'/r_mobile.png'});
+
+  await p.goto(U+'#/modulo/03'); await p.waitForTimeout(900); await p.screenshot({path:S+'/r_mod.png'});
+  console.log('ERROS DE JS:', errs.length?errs:'nenhum'); await b.close();
+})();
