@@ -221,3 +221,33 @@ header .titulo-explica { position: absolute; right: 0; top: calc(100% + 8px); wi
 
 /* ---------- Toque mínimo de 44x44 ---------- */
 .menu-toggle, .search-trigger { min-width: 44px; min-height: 44px; justify-content: center; align-items: center; }
+
+/* ---------- Lições e caminho ---------- */
+.licao-onde { color: var(--t2); font-size: 0.875rem; margin-bottom: var(--e2); }
+.licao-texto { color: var(--t1); line-height: 1.7; max-width: 70ch; }
+.licao-texto ul { padding-left: 1.2em; margin: var(--e3) 0; }
+.licao-texto p { margin: var(--e3) 0; }
+.licao-texto pre { overflow-x: auto; white-space: pre; }
+.licao-texto pre::before { content: none; }
+.licao-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e4); margin-top: var(--e4); }
+.licao-link { display: inline-flex; align-items: center; min-height: 44px; background: none; border: 0; border-bottom: 1px solid var(--linha); color: var(--t2); cursor: pointer; font: inherit; }
+.licao-placar { color: var(--t1); }
+.quiz-barra { height: 8px; border-radius: 4px; background: var(--linha); overflow: hidden; margin-bottom: var(--e4); }
+.quiz-barra i { display: block; height: 100%; background: var(--doom-highlight); transition: width 0.3s var(--ease); }
+.quiz-option, .quiz-submit-btn, .quiz-retry-btn { min-height: 44px; }
+.revisar { align-self: stretch; margin-top: var(--e4); color: var(--t1); }
+.revisar ul { list-style: none; padding: 0; margin: var(--e2) 0; }
+.revisar li { border-left: 3px solid var(--doom-danger); padding-left: var(--e3); margin-bottom: var(--e3); }
+.revisar li span, .revisar p { display: block; color: var(--t2); font-size: 0.875rem; }
+.salas li { flex-wrap: wrap; }
+.caminho { list-style: none; flex-basis: 100%; margin: var(--e2) 0 var(--e4) var(--e6); padding: 0 0 0 var(--e3); border-left: 2px solid var(--linha); }
+.caminho a { display: flex; align-items: center; gap: var(--e3); min-height: 44px; color: var(--t2); text-decoration: none; }
+.caminho i { font-style: normal; width: 1.2em; text-align: center; }
+.caminho .feita a { color: var(--doom-highlight); }
+.caminho .atual a { color: var(--ouro); font-weight: 600; }
+.backup { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--e3); margin: var(--e6) 0; color: var(--t2); font-size: 0.875rem; text-align: center; }
+.backup p { flex-basis: 100%; margin: 0; }
+.backup p:empty { display: none; }
+.backup button, .backup label { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--e4); border: 1px solid var(--linha); border-radius: 6px; background: none; color: var(--t1); cursor: pointer; font: inherit; }
+.backup input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.backup label:focus-within { outline: 2px solid var(--ouro); outline-offset: 2px; }

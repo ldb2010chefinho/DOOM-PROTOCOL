@@ -52,7 +52,7 @@ export const quizData: Record<string, Pergunta[]> = {
     { q: "Por que um profissional de defesa deve saber programar?", options: ["Para automatizar tarefas e entender como ataques funcionam", "Para não precisar estudar redes", "Porque antivírus não existem", "Apenas para criar sites"], correct: 0, explain: "Programar ajuda a automatizar, analisar malware e criar defesas." }
   ],
   "06": [
-    { q: "Qual módulo Python foi usado no curso para criptografia simétrica (AES) via Fernet?", options: ["hashlib", "cryptography", "secrets", "socket"], correct: 1, explain: "A classe Fernet, usada para AES simétrico, vem do pacote 'cryptography'." },
+    { q: "Você vai cifrar um arquivo em Python com a classe Fernet. De qual pacote ela vem?", options: ["hashlib", "cryptography", "secrets", "socket"], correct: 1, explain: "A classe Fernet, usada para AES simétrico, vem do pacote 'cryptography'." },
     { q: "Em Python, o que significa `s.connect_ex((ip, porta))` retornar 0?", options: ["Que a porta está fechada", "Que houve erro de DNS", "Que a conexão foi bem-sucedida (porta aberta)", "Que o host está offline"], correct: 2, explain: "connect_ex retorna 0 quando a conexão é estabelecida com sucesso — ou seja, a porta está aberta." },
     { q: "Um scanner feito em Python testa uma porta por vez e está lento. O que costuma acelerar?", options: ["Usar threads", "Trocar os nomes das variáveis", "Adicionar comentários", "Usar print com mais frequência"], correct: 0, explain: "Threads permitem esperar várias conexões ao mesmo tempo." },
     { q: "Qual biblioteca é usada para fazer requisições HTTP de forma simples?", options: ["requests", "csv", "struct", "textwrap"], correct: 0, explain: "requests facilita chamadas GET e POST." },

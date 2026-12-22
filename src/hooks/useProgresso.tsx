@@ -2,11 +2,13 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { TOTAL_MODULOS } from '../data/modulos';
 import { obterRank, type Rank } from '../lib/ranks';
 import { quizData } from '../data/quiz';
+import { CHAVE_REVISAO } from '../lib/revisao';
 
 // Mesmas chaves do site antigo: quem já tinha progresso salvo não perde nada.
 const CHAVE_PROGRESSO = 'doomProtocol.progressoModulos.v1';
 const CHAVE_QUIZ = 'doomProtocol.quizAnswers.v1';
 const CHAVE_APROVADOS = 'doomProtocol.aprovados.v1';
+const CHAVE_LICOES = 'doomProtocol.licoes.v1';
 
 type Progresso = Record<string, boolean>;
 type Respostas = Record<string, (number | null)[]>;
@@ -34,6 +36,7 @@ interface ProgressoContexto {
   progresso: Progresso; // módulos marcados como lidos
   aprovados: Progresso; // módulos com o quiz aprovado
   totalAprovados: number;
+  licoes: Progresso; // lições curtas concluídas
   respostas: Respostas;
   concluidos: number;
   fracao: number;
@@ -44,6 +47,7 @@ interface ProgressoContexto {
   aprovarModulo: (mod: string) => void;
   definirResposta: (mod: string, pergunta: number, opcao: number, total: number) => void;
   limparQuiz: (mod: string) => void;
+  concluirLicao: (id: string) => void;
   resetarTudo: () => void;
 }
 
@@ -74,6 +78,7 @@ export function ProgressoProvider({ children }: { children: ReactNode }) {
   const [progresso, setProgresso] = useState<Progresso>(() => ler<Progresso>(CHAVE_PROGRESSO));
   const [respostas, setRespostas] = useState<Respostas>(() => ler<Respostas>(CHAVE_QUIZ));
   const [aprovados, setAprovados] = useState<Progresso>(lerAprovados);
+  const [licoes, setLicoes] = useState<Progresso>(() => ler<Progresso>(CHAVE_LICOES));
   const [salvoVisivel, setSalvoVisivel] = useState(false);
 
   const concluidos = useMemo(() => Object.values(progresso).filter(Boolean).length, [progresso]);
@@ -96,6 +101,14 @@ export function ProgressoProvider({ children }: { children: ReactNode }) {
     const t = setTimeout(() => setSalvoVisivel(false), 2000);
     return () => clearTimeout(t);
   }, [progresso, respostas, aprovados]);
+
+  const concluirLicao = useCallback((id: string) => {
+    setLicoes((l) => {
+      const novo = { ...l, [id]: true };
+      gravar(CHAVE_LICOES, novo);
+      return novo;
+    });
+  }, []);
 
   const alternarModulo = useCallback((mod: string) => {
     setProgresso((p) => ({ ...p, [mod]: !p[mod] }));
@@ -125,12 +138,16 @@ export function ProgressoProvider({ children }: { children: ReactNode }) {
     setProgresso({});
     setRespostas({});
     setAprovados({});
+    setLicoes({});
+    gravar(CHAVE_LICOES, {});
+    try { localStorage.removeItem(CHAVE_REVISAO); } catch { /* nada a apagar */ }
   }, []);
 
   const valor: ProgressoContexto = {
     progresso,
     aprovados,
     totalAprovados,
+    licoes,
     respostas,
     concluidos,
     fracao,
@@ -141,6 +158,7 @@ export function ProgressoProvider({ children }: { children: ReactNode }) {
     aprovarModulo,
     definirResposta,
     limparQuiz,
+    concluirLicao,
     resetarTudo,
   };
 

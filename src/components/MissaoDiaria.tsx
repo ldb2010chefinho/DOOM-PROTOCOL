@@ -1,9 +1,13 @@
 import { useMemo, useState } from 'react';
-import { perguntasDoDia, responder, PERGUNTAS_POR_DIA, type Diario } from '../lib/diario';
+import { missaoDoDia, responder, PERGUNTAS_POR_DIA, type Diario } from '../lib/diario';
+import { registrarResposta } from '../lib/revisao';
+import { useProgresso } from '../hooks/useProgresso';
 import { Guardiao } from './Arte';
 
 export default function MissaoDiaria({ diario, setDiario }: { diario: Diario; setDiario: (d: Diario) => void }) {
-  const perguntas = useMemo(() => perguntasDoDia(diario.dia), [diario.dia]);
+  const { progresso, licoes } = useProgresso();
+  // sorteia uma vez por dia; estudar mais no mesmo dia não troca as perguntas
+  const perguntas = useMemo(() => missaoDoDia(diario, progresso, licoes), [diario.dia]); // eslint-disable-line react-hooks/exhaustive-deps
   // índice da pergunta na tela: fica nela depois de responder, até clicar em "Próxima"
   const [atual, setAtual] = useState(diario.escolhas.length);
 
@@ -26,7 +30,7 @@ export default function MissaoDiaria({ diario, setDiario }: { diario: Diario; se
   const tarefas = [
     { feita: cumprida, texto: `Responder ${PERGUNTAS_POR_DIA} perguntas (${Math.min(respondidas, PERGUNTAS_POR_DIA)}/${PERGUNTAS_POR_DIA})` },
     { feita: acertos >= 2, texto: `Acertar pelo menos 2 (${acertos}/2)` },
-    { feita: diario.checkpoint, texto: 'Corrigir um checkpoint de módulo' },
+    { feita: diario.checkpoint, texto: 'Concluir uma lição ou prova' },
   ];
 
   const feliz = acertou || (!pergunta && acertos >= 2);
@@ -66,7 +70,7 @@ export default function MissaoDiaria({ diario, setDiario }: { diario: Diario; se
                     else if (oi === escolha) classe += ' wrong';
                   }
                   return (
-                    <button key={oi} type="button" className={classe} disabled={respondida} onClick={() => setDiario(responder(diario, oi))}>
+                    <button key={oi} type="button" className={classe} disabled={respondida} onClick={() => { registrarResposta(pergunta, oi === pergunta.correct); setDiario(responder({ ...diario, ids: perguntas.map((x) => x.q) }, oi)); }}>
                       <span className="quiz-option-marker" />
                       <span>{pergunta.options[oi]}</span>
                     </button>
