@@ -3,7 +3,7 @@
 
 Uso:  python3 scripts/pixel-art.py      (precisa de Pillow)
 Saída em src/assets/pixel/: cena-doom.png, bandeira.png (tiras de quadros),
-selo-doom.png e brasao.png (32x32).
+os guardiões (autômato e bruxa), selo-doom.png e brasao.png (32x32).
 """
 import math, random
 from pathlib import Path
@@ -424,6 +424,204 @@ def cena():
     return tira(quadros)
 
 
+def segmento(tela, a, b, l1, l2, base, brilho, rebites=True):
+    """Peça de armadura (braço ou antebraço) entre dois pontos quaisquer."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    n = math.hypot(dx, dy) or 1
+    nx, ny = -dy / n, dx / n
+    if nx + ny > 0:  # normal voltada para a luz (cima/esquerda)
+        nx, ny = -nx, -ny
+    em = lambda t, k: (round(a[0] + dx * t + nx * k), round(a[1] + dy * t + ny * k))
+    det = [('l', [em(.08, l1 - 2), em(.92, l2 - 2)], brilho), ('l', [em(.8, l2), em(.8, -l2)], A1),
+           ('l', [em(.1, 1 - l1), em(.9, 1 - l2)], A1)]
+    if rebites:
+        det.append(('d', [em(.3, 0), em(.6, 0), em(.9, 2), em(.9, -2)], A6))
+    parte(tela, [[em(0, l1), em(1, l2), em(1, -l2), em(0, -l1)]], base, det)
+
+
+def cotoveleira(tela, x, y):
+    parte(tela, [[(x - 7, y), (x, y - 6), (x + 7, y), (x, y + 6)]], A4, [('l', [(x - 5, y - 1), (x, y - 5)], A6), ('d', [(x, y)], A6)])
+
+
+def punho_em(tela, x, y, base, brilho):
+    parte(tela, [[(x - 6, y - 4), (x - 3, y - 6), (x + 4, y - 6), (x + 6, y - 3), (x + 6, y + 4), (x + 3, y + 6), (x - 4, y + 6), (x - 6, y + 3)]],
+          base, [('l', [(x - 4, y - 4), (x + 3, y - 4)], brilho), ('l', [(x - 3, y), (x - 3, y + 4)], A1),
+                 ('l', [(x, y), (x, y + 5)], A1), ('l', [(x + 3, y), (x + 3, y + 4)], A1), ('d', [(x - 4, y - 1), (x - 1, y - 1), (x + 2, y - 1)], A6)])
+
+
+def energia(tela, x, y, raio, q):
+    """Esfera de energia com raios que mudam a cada quadro."""
+    if raio < 1:
+        return
+    sorte = random.Random(q * 31 + 5)
+    halo = Image.new('RGBA', tela.size, (0, 0, 0, 0))
+    ImageDraw.Draw(halo).ellipse([x - raio * 2, y - raio * 2, x + raio * 2, y + raio * 2], fill=(77, 255, 99, 46))
+    tela.alpha_composite(halo)
+    d = ImageDraw.Draw(tela)
+    for _ in range(raio):
+        ang, px, py = sorte.uniform(0, 2 * math.pi), x, y
+        for passo in range(3):
+            nx = round(px + math.cos(ang) * raio * .9); ny = round(py + math.sin(ang) * raio * .9)
+            d.line([(px, py), (nx, ny)], fill=OLHO2 if passo < 2 else OLHO3)
+            px, py, ang = nx, ny, ang + sorte.uniform(-1, 1)
+    for r, cor in ((raio, OLHO3), (raio - 1, OLHO2), (raio - 3, OLHO1)):
+        if r > 0:
+            d.ellipse([x - r, y - r, x + r, y + r], fill=cor)
+
+
+# ------------------------------------------------------------ guardiões ------
+# Mesma dupla de testes-skills/pixelcore/guardioes, redesenhada no traço do Doom.
+def sombra(tela, meia):
+    s = Image.new('RGBA', tela.size, (0, 0, 0, 0))
+    ImageDraw.Draw(s).ellipse([CX - meia, 192, CX + meia, 204], fill=(0, 0, 0, 150))
+    tela.alpha_composite(s)
+
+
+def automato(tela, q, pose="parado"):
+    """Sentinela de aço: cúpula com antena, lentes que varrem a sala e núcleo pulsando."""
+    c = CX
+    olhar = (-2, -2, -1, 0, 2, 2, 1, 0)[q]
+    b = (0, 0, 1, 1, 0, 0, 1, 1)[q]  # respiro dos pistões
+    sombra(tela, 38)
+    capa = [(62, 88), (106, 88), (116, 130), (118, 176), (106, 170), (94, 178), (84, 172), (74, 178), (62, 170), (50, 176), (52, 130)]
+    parte(tela, [capa], V2, [('p', [(62, 90), (54, 130), (52, 172), (60, 168), (66, 120)], V4), ('p', [(104, 92), (108, 168), (100, 172), (98, 110)], V1)])
+    for lado in (-1, 1):
+        m = (lambda p: p) if lado < 0 else (lambda p: esp(p, c))
+        base, brilho = (A3, A5) if lado < 0 else (A2, A4)
+        # perna: pistão, canela blindada e pé largo
+        parte(tela, [m([(70, 136), (79, 136), (78, 160), (71, 160)])], A1, [('l', m([(74, 138), (74, 158)]), A4)])
+        parte(tela, [m([(66, 160), (81, 160), (82, 188), (65, 188)])], base,
+              [('l', m([(68, 162), (67, 186)]), brilho), ('l', m([(66, 174), (81, 174)]), A1), ('l', m([(66, 175), (81, 175)]), brilho),
+               ('d', m([(70, 165), (77, 165), (70, 184), (77, 184)]), A6)])
+        parte(tela, [m([(66, 152), (74, 148), (82, 152), (81, 163), (74, 167), (67, 163)])], A4, [('l', m([(68, 153), (74, 150)]), A6), ('d', m([(74, 158)]), OU3)])
+        parte(tela, [m([(62, 188), (82, 188), (83, 199), (57, 199), (57, 194)])], A2, [('l', m([(60, 192), (80, 190)]), A5), ('l', m([(58, 198), (82, 198)]), A1)])
+    # quadril com saiote de placas
+    parte(tela, [[(64, 122), (104, 122), (107, 142), (96, 146), (84, 142), (72, 146), (61, 142)]], A2,
+          [('l', [(66, 124), (102, 124)], A4), ('l', [(74, 126), (72, 144)], A1), ('l', [(84, 126), (84, 141)], A1), ('l', [(94, 126), (96, 144)], A1),
+           ('d', [(68, 138), (79, 138), (89, 138), (100, 138)], A6)])
+    # tronco-couraça com núcleo
+    t = [(56, 82 + b), (112, 82 + b), (110, 108), (102, 124), (66, 124), (58, 108)]
+    parte(tela, [t], A3, [('p', [(58, 84 + b), (82, 84 + b), (80, 120), (68, 122), (60, 108)], A4), ('p', [(104, 84 + b), (111, 84 + b), (108, 108), (101, 122), (98, 110)], A2),
+                          ('l', [(58, 84 + b), (110, 84 + b)], A6), ('l', [(60, 108), (68, 114), (100, 114), (108, 108)], A1),
+                          ('d', [(62, 90), (62, 100), (106, 90), (106, 100), (72, 119), (84, 120), (96, 119)], A6)])
+    d = ImageDraw.Draw(tela)
+    d.ellipse([75, 90 + b, 93, 108 + b], fill=OU2, outline=LINHA)
+    d.ellipse([78, 93 + b, 90, 105 + b], fill=LINHA)
+    r = (3, 4, 5, 4, 3, 4, 5, 4)[q]
+    d.ellipse([84 - r, 99 + b - r, 84 + r, 99 + b + r], fill=OLHO3)
+    d.ellipse([84 - r + 2, 99 + b - r + 2, 84 + r - 2, 99 + b + r - 2], fill=OLHO2 if r < 5 else OLHO1)
+    for x, y in ((84, 91), (76, 99), (92, 99), (84, 107)):
+        d.point((x, y + b), fill=OU3)
+    # braços
+    for lado, cores in ((-1, (A3, A5)), (1, (A2, A4))):
+        x = lambda v: c + lado * v
+        if pose == 'festa':  # braços para o alto, pulando no ritmo
+            sobe = (0, 3, 6, 8, 6, 3, 0, 0)[q]
+            segmento(tela, (x(31), 90), (x(44), 76 - sobe // 2), 5, 5, *cores)
+            segmento(tela, (x(44), 76 - sobe // 2), (x(47), 52 - sobe), 7, 8, *cores)
+            cotoveleira(tela, x(44), 76 - sobe // 2); punho_em(tela, x(47), 45 - sobe, *cores)
+        else:
+            segmento(tela, (x(31), 92 + b), (x(35), 112 + b), 5, 5, *cores)
+            segmento(tela, (x(35), 114 + b), (x(35), 138 + b), 7, 8, *cores)
+            cotoveleira(tela, x(35), 113 + b); punho_em(tela, x(35), 145 + b, *cores)
+        m = (lambda p: p) if lado < 0 else (lambda p: esp(p, c))
+        parte(tela, [m([(42, 92 + b), (43, 82 + b), (50, 76 + b), (60, 76 + b), (65, 83 + b), (62, 94 + b)])], cores[0],
+              [('p', m([(46, 82 + b), (51, 78 + b), (59, 78 + b), (56, 82 + b), (47, 86 + b)]), cores[1]), ('d', m([(46, 90 + b), (52, 91 + b), (58, 91 + b)]), A6)])
+    # pescoço, antena e cúpula
+    parte(tela, [[(77, 74 + b), (91, 74 + b), (94, 84 + b), (74, 84 + b)]], A1, [('l', [(77, 78 + b), (91, 78 + b)], A4)])
+    d.line([(84, 26 + b), (84, 42 + b)], fill=A4); d.line([(85, 26 + b), (85, 42 + b)], fill=LINHA)
+    d.ellipse([82, 22 + b, 87, 27 + b], fill=VM2 if q % 4 < 2 else OU3, outline=LINHA)
+    y = b
+    cup = [(77, 40), (91, 40), (99, 46), (102, 55), (101, 66), (95, 77), (73, 77), (67, 66), (66, 55), (69, 46)]
+    parte(tela, [[(px_, py + y) for px_, py in cup]], A4,
+          [('p', [(77, 42 + y), (84, 41 + y), (84, 50 + y), (69, 53 + y), (71, 46 + y)], A5), ('p', [(94, 44 + y), (101, 55 + y), (99, 66 + y), (94, 76 + y), (92, 60 + y)], A3),
+           ('l', [(84, 41 + y), (84, 52 + y)], A2), ('l', [(68, 53 + y), (100, 53 + y)], A1), ('l', [(68, 52 + y), (100, 52 + y)], A6),
+           ('d', [(x_, 50 + y) for x_ in range(71, 100, 4)], A2), ('d', [(70, 68 + y), (98, 68 + y), (75, 75 + y), (93, 75 + y)], A6)])
+    for x in (76, 92):  # lentes
+        d.ellipse([x - 6, 54 + y, x + 6, 66 + y], fill=A2, outline=LINHA)
+        d.ellipse([x - 4, 56 + y, x + 4, 64 + y], fill=VAZIO)
+        d.ellipse([x - 3 + olhar // 2, 57 + y, x + 3 + olhar // 2, 63 + y], fill=OLHO3)
+        d.ellipse([x - 2 + olhar, 58 + y, x + 2 + olhar, 62 + y], fill=OLHO2)
+        d.point([(x - 1 + olhar, 59 + y), (x + olhar, 59 + y)], fill=OLHO1)
+    d.rectangle([76, 69 + y, 92, 74 + y], fill=VAZIO, outline=A2)
+    for x in range(78, 92, 3):
+        d.line([(x, 70 + y), (x, 73 + y)], fill=A5)
+
+
+def bruxa(tela, q, pose="parado"):
+    """Bruxa de máscara cinza: capuz de ponta caída, manto bordado e cajado com crescente."""
+    c, sw = CX, (0, 1, 1, 0, 0, -1, -1, 0)[q]
+    sombra(tela, 36)
+    manto = [(70, 84), (98, 84), (106, 112), (112 + sw, 150), (120 + sw, 197), (108 + sw, 193), (97, 199), (84, 195), (71, 199), (60 + sw, 193), (48 + sw, 197), (56 + sw, 150), (62, 112)]
+    parte(tela, [manto], V3, [
+        ('p', [(70, 86), (76, 86), (66, 150), (58 + sw, 193), (50 + sw, 194), (57 + sw, 150), (63, 112)], V4),
+        ('l', [(68, 90), (58 + sw, 150), (51 + sw, 192)], V6),
+        ('p', [(94, 90), (105, 112), (118 + sw, 194), (108 + sw, 191), (98, 140)], V2),
+        ('p', [(80, 100), (88, 100), (93, 195), (75, 195)], V1), ('l', [(80, 100), (75, 195)], OU2), ('l', [(88, 100), (93, 195)], OU2),
+        ('l', [(68, 130), (65, 194)], V2), ('l', [(101, 130), (106, 192)], V1),
+        ('l', [(49 + sw, 192), (60 + sw, 188), (71, 194), (75, 193)], OU2), ('l', [(93, 193), (97, 194), (108 + sw, 188), (119 + sw, 192)], OU2)])
+    d = ImageDraw.Draw(tela)
+    for y in range(118, 190, 14):  # runas do forro
+        d.line([(82, y), (86, y + 4)], fill=OU1); d.line([(86, y), (82, y + 4)], fill=OU1); d.point((84, y + 2), fill=OLHO2 if (y // 14 + q) % 4 == 0 else OU2)
+    parte(tela, [[(68, 118), (100, 118), (101, 125), (67, 125)]], rgb('#4a2f16'), [('l', [(69, 120), (99, 120)], rgb('#84582a'))])
+    parte(tela, [[(80, 116), (88, 116), (89, 124), (84, 128), (79, 124)]], OU2, [('d', [(83, 120), (84, 120), (84, 121)], VM2)])
+    # cajado
+    x, orb = 126, (2, 3, 4, 5, 5, 4, 3, 2)[q]
+    parte(tela, [[(x - 1, 54), (x + 1, 54), (x + 1, 199), (x - 1, 199)]], rgb('#5e3c1c'), [('l', [(x - 1, 56), (x - 1, 198)], rgb('#a9743a'))])
+    for y in (80, 96, 160):
+        d.rectangle([x - 2, y, x + 2, y + 2], fill=OU2, outline=LINHA)
+    d.ellipse([x - 12, 28, x + 12, 54], fill=LINHA); d.ellipse([x - 11, 29, x + 11, 53], fill=OU2)
+    d.arc([x - 11, 29, x + 11, 53], 120, 230, fill=OU3)
+    d.ellipse([x - 7, 24, x + 8, 46], fill=(0, 0, 0, 0), outline=LINHA)
+    halo = Image.new('RGBA', tela.size, (0, 0, 0, 0))
+    ImageDraw.Draw(halo).ellipse([x - orb * 2, 37 - orb * 2, x + orb * 2, 37 + orb * 2], fill=(77, 255, 99, 60))
+    tela.alpha_composite(halo)
+    d.ellipse([x - orb, 37 - orb, x + orb, 37 + orb], fill=OLHO2, outline=OLHO3)
+    d.ellipse([x - 1, 35, x + 1, 37], fill=OLHO1)
+    if pose == 'magia':
+        energia(tela, x, 37, (3, 5, 7, 9, 10, 8, 6, 4)[q], q)
+    # mangas largas e mãos de aço
+    parte(tela, [[(96, 92), (106, 90), (119, 108), (122, 126), (110, 124), (104, 110)]], V4, [('l', [(105, 92), (118, 109)], V6), ('l', [(111, 122), (121, 124)], OU2)])
+    parte(tela, [[(120, 110), (130, 109), (131, 118), (121, 119)]], A4, [('l', [(121, 111), (129, 110)], A6), ('l', [(121, 114), (130, 113)], A2), ('l', [(121, 117), (130, 116)], A2)])
+    o = (0, 0, 1, 1, 1, 0, 0, 0)[q]
+    parte(tela, [[(72, 90), (62, 92), (54, 108), (56, 126 - o), (70, 124 - o), (72, 110)]], V4, [('l', [(63, 93), (55, 108)], V6), ('l', [(57, 124 - o), (69, 122 - o)], OU2)])
+    parte(tela, [[(57, 126 - o), (67, 125 - o), (67, 133 - o), (62, 137 - o), (57, 133 - o)]], A3, [('l', [(58, 128 - o), (65, 127 - o)], A5), ('l', [(60, 131 - o), (60, 134 - o)], A1), ('l', [(64, 131 - o), (64, 134 - o)], A1)])
+    # capuz pontudo de ponta caída
+    capuz = [(84, 44), (74, 30), (64, 23), (54 - sw, 24), (62, 32), (67, 44), (64, 58), (63, 72), (58, 90), (72, 96), (84, 100), (96, 96), (110, 90), (105, 72), (104, 58), (98, 46), (90, 40)]
+    parte(tela, [capuz], V4, [('p', [(56, 25), (65, 25), (74, 33), (80, 46), (69, 54), (67, 72), (64, 90), (60, 89), (65, 72), (66, 56), (68, 44), (63, 32)], V5),
+                              ('p', [(92, 42), (102, 57), (103, 72), (107, 89), (97, 94), (98, 70)], V2), ('l', [(57, 25), (64, 25), (74, 32), (83, 45)], V6),
+                              ('l', [(72, 34), (68, 42)], V2), ('l', [(60, 89), (72, 94), (84, 98), (96, 94), (108, 89)], OU2)])
+    parte(tela, [[(84, 50), (94, 54), (98, 64), (96, 78), (84, 88), (72, 78), (70, 64), (74, 54)]], VAZIO, [], V2)
+    # máscara cinza lisa, olhos dourados
+    parte(tela, [[(84, 53), (92, 56), (95, 64), (93, 76), (84, 86), (75, 76), (73, 64), (76, 56)]], A4,
+          [('p', [(84, 54), (77, 57), (74, 64), (76, 75), (82, 82), (82, 66)], A5), ('p', [(92, 58), (94, 64), (92, 75), (86, 83), (89, 70)], A3),
+           ('l', [(84, 54), (84, 62)], A6), ('d', [(84, 57)], OU3), ('l', [(84, 64), (84, 73)], A6), ('l', [(85, 64), (86, 73)], A2),
+           ('l', [(81, 77), (84, 76), (87, 77)], A1), ('l', [(84, 78), (84, 83)], A2), ('l', [(77, 71), (79, 76)], A3), ('l', [(91, 71), (89, 76)], A2)])
+    for l in (-1, 1):
+        d.polygon([(c + l * 2, 67), (c + l * 9, 63), (c + l * 9, 68), (c + l * 4, 70)], fill=VAZIO)
+        if q != 5:
+            d.line([(c + l * 4, 67), (c + l * 7, 66)], fill=OU3); d.line([(c + l * 4, 68), (c + l * 7, 67)], fill=OU2)
+        else:
+            d.line([(c + l * 4, 68), (c + l * 7, 67)], fill=OU1)
+
+
+def recortar(quadros):
+    """Corta a sobra transparente com a mesma caixa em todos os quadros."""
+    caixas = [im.getbbox() for im in quadros]
+    caixa = (min(b[0] for b in caixas), min(b[1] for b in caixas), max(b[2] for b in caixas), max(b[3] for b in caixas))
+    return tira([im.crop(caixa) for im in quadros])
+
+
+def avulso(desenho):
+    """Uma figura sozinha, com fundo transparente."""
+    quadros = []
+    for q in range(Q):
+        im = Image.new('RGBA', (LARG, ALT), (0, 0, 0, 0))
+        desenho(im, q)
+        quadros.append(im)
+    return recortar(quadros)
+
+
 # ---------------------------------------------------------------- selos ------
 def selo_doom():
     """32x32: capuz e máscara inteiros dentro do medalhão."""
@@ -454,6 +652,12 @@ def brasao():
 if __name__ == '__main__':
     SAIDA.mkdir(parents=True, exist_ok=True)
     cena().save(SAIDA / 'cena-doom.png', optimize=True)
+    figuras = {nome + ('' if pose == 'parado' else '-' + pose): avulso(lambda im, q, d=d, pose=pose: d(im, q, pose))
+               for nome, d, pose in (('automato', automato, 'parado'), ('automato', automato, 'festa'),
+                                     ('bruxa', bruxa, 'parado'), ('bruxa', bruxa, 'magia'))}
+    for nome, im in figuras.items():
+        im.save(SAIDA / f'{nome}.png', optimize=True)
+        print(nome, im.width // Q, 'x', im.height)  # medidas usadas em src/components/Arte.tsx
     plana = bandeira_plana()
     tira([bandeira_quadro(q, plana) for q in range(Q)]).save(SAIDA / 'bandeira.png', optimize=True)
     selo_doom().save(SAIDA / 'selo-doom.png', optimize=True)

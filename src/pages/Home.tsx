@@ -7,6 +7,7 @@ import { useProgresso } from '../hooks/useProgresso';
 import { CenaDoom } from '../components/Arte';
 import { IconeCheck } from '../components/Icones';
 import ConteudoHtml from '../components/ConteudoHtml';
+import MissaoDiaria from '../components/MissaoDiaria';
 
 // Card de módulo do índice
 function CartaoModulo({ num, titulo, nivel, classe }: { num: string; titulo: string; nivel: string; classe: string }) {
@@ -79,6 +80,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <MissaoDiaria />
 
       <section className="section" id="modulos">
         <div className="section-header">

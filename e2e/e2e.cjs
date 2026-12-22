@@ -9,6 +9,12 @@ const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
   const ok=(n,c,x='')=>console.log((c?'PASS':'FAIL')+'  '+n+(x?'  '+x:''));
   await p.goto(U); await p.waitForTimeout(2800);
   ok('home: cena do Doom e bandeira carregadas', await p.evaluate(()=>['.cena-doom img','.bandeira img'].every(q=>document.querySelector(q)?.naturalWidth>0)));
+  // missão diária: 3 perguntas, sequência de 1 dia e nada se perde ao recarregar
+  for(let i=0;i<3;i++){ await p.locator('.missao .quiz-option').first().click(); await p.locator('.missao .quiz-submit-btn').click(); }
+  ok('missão diária: cumprida e sequência de 1 dia', /Sequência: 1 dia/.test(await p.textContent('.missao .section-tag')) && /3\/3/.test(await p.textContent('.tarefas')));
+  await p.reload(); await p.waitForTimeout(800);
+  ok('missão diária: persiste após recarregar', /de 3 hoje/.test(await p.textContent('.missao-card')));
+  await p.evaluate(()=>localStorage.clear()); await p.reload(); await p.waitForTimeout(800);
   ok('home: 17 cards de módulo', (await p.locator('.module-card').count())===17);
   ok('home: sidebar 18 links', (await p.locator('.sidebar-nav a').count())===18);
   ok('home: rank Súdito', sem(await p.textContent('.clearance-rank'))==='sudito');
