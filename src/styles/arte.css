@@ -43,3 +43,32 @@
 /* Exercícios com dica escondida */
 .card details { margin: 0 0 var(--e5); }
 .card summary { cursor: pointer; color: var(--ouro); font-size: 0.875rem; padding: var(--e2) 0; }
+
+/* ---------- Telas pequenas e médias ---------- */
+/* rótulo da linguagem ao lado do botão Copiar, sem um cobrir o outro */
+pre { padding-top: 38px; }
+pre::before { right: 76px; }
+
+/* tablet/notebook pequeno: o subtítulo do logo empurrava o selo de nível para fora */
+@media (max-width: 1180px) { .logo span { display: none; } }
+
+/* sombra na borda direita avisa que a tabela continua; some ao chegar no fim */
+.table-wrap {
+  background:
+    linear-gradient(to left, var(--doom-bg-secondary) 40%, transparent) right / 56px 100% no-repeat local,
+    linear-gradient(to left, rgba(208, 196, 22, 0.28), transparent) right / 28px 100% no-repeat scroll;
+}
+
+@media (max-width: 640px) {
+  th, td { padding: 10px 12px; }
+}
+
+@media (max-width: 420px) {
+  .hero h1 { font-size: clamp(1.25rem, 7vw, 1.75rem); letter-spacing: 0.03em; }
+}
+
+@media (max-width: 350px) {
+  header { padding: 0 10px; }
+  header .logo { font-size: 0.95rem; letter-spacing: 0.02em; }
+  .header-left { gap: 8px; }
+}
