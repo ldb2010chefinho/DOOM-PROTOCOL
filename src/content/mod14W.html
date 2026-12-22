@@ -1,0 +1,51 @@
+<div class="bloco objetivos">
+  <p><strong>Ao final você consegue:</strong></p>
+  <ul><li>diferenciar usuário local e de domínio</li><li>explicar grupos, GPO e Kerberos</li><li>achar os eventos principais no Visualizador de Eventos</li></ul>
+</div>
+
+<div class="card">
+  <h3>W.1 Active Directory em uma frase</h3>
+<p>O <strong>Active Directory</strong> é o cadastro central de usuários, computadores e grupos de uma empresa. Os servidores que o mantêm são os <strong>controladores de domínio</strong>.</p>
+<p>Uma conta local existe só em um computador; uma conta de domínio vale nos computadores do domínio.</p>
+</div>
+
+<div class="card">
+  <h3>W.2 Usuários, grupos e GPO</h3>
+<p>Permissão se dá ao <strong>grupo</strong>, e a pessoa entra no grupo. Sair do setor é sair do grupo.</p>
+<p>Uma <strong>GPO</strong> (objeto de política de grupo) aplica configurações a usuários e computadores: política de computador quando ele liga, de usuário quando entra.</p>
+<p class="antes">Comandos para consultar uma conta e um grupo. Só consultam, não alteram nada.</p>
+<pre data-lang="powershell"><code class="language-powershell">whoami /groups
+net user ana /domain
+net group "Domain Admins" /domain
+gpresult /r</code></pre>
+</div>
+
+<div class="card">
+  <h3>W.3 Kerberos</h3>
+<p>É o protocolo de autenticação padrão do domínio. O <strong>KDC</strong>, que roda em cada controlador de domínio, entrega primeiro um bilhete (TGT) e depois bilhetes para cada serviço. A senha não viaja a cada acesso.</p>
+</div>
+
+<div class="card">
+  <h3>W.4 Visualizador de Eventos</h3>
+<p>Abra <code>eventvwr.msc</code> e vá em Logs do Windows, Segurança.</p>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Significado</th></tr></thead><tbody><tr><td>4624</td><td>Logon com sucesso</td></tr><tr><td>4625</td><td>Falha de logon</td></tr><tr><td>4634</td><td>Logoff</td></tr><tr><td>4720</td><td>Conta de usuário criada</td></tr><tr><td>4728 / 4732</td><td>Membro adicionado a grupo global / local com segurança habilitada</td></tr><tr><td>4740</td><td>Conta bloqueada</td></tr><tr><td>4768</td><td>Bilhete TGT do Kerberos pedido</td></tr><tr><td>4771</td><td>Falha na pré-autenticação do Kerberos</td></tr><tr><td>4688</td><td>Novo processo criado</td></tr><tr><td>1102</td><td>Log de auditoria apagado</td></tr></tbody></table></div>
+<p>No 4624, o tipo de logon importa: <strong>2</strong> no próprio teclado, <strong>3</strong> pela rede, <strong>10</strong> por Área de Trabalho Remota.</p>
+</div>
+
+<div class="bloco">
+  <h3>Exercícios</h3>
+  <p><strong>A.</strong> No seu Windows, ache um evento 4624 e diga o tipo de logon.</p>
+  <details><summary>Dica</summary><p>Use “Filtrar Log Atual” com o ID.</p></details>
+  <p><strong>B.</strong> Uma conta comum entrou no grupo de administradores às 03:00. Que eventos você procura antes e depois?</p>
+  <details><summary>Dica</summary><p>Criação da conta, logons e processos.</p></details>
+</div>
+
+<div class="bloco">
+  <h3>Erros comuns</h3>
+  <ul><li><strong>Dar permissão direto ao usuário.</strong> Use grupos.</li><li><strong>Usar a conta de administrador para tudo.</strong> Separe a conta comum da administrativa.</li></ul>
+</div>
+
+<div class="bloco fontes">
+  <p><strong>Fontes oficiais</strong></p>
+  <ul><li><a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-overview" target="_blank" rel="noopener">Microsoft: Política de Grupo</a></li><li><a href="https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview" target="_blank" rel="noopener">Microsoft: Kerberos</a></li><li><a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/appendix-l--events-to-monitor" target="_blank" rel="noopener">Microsoft: eventos para monitorar</a></li><li><a href="https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624" target="_blank" rel="noopener">Microsoft: evento 4624 e tipos de logon</a></li></ul>
+</div>

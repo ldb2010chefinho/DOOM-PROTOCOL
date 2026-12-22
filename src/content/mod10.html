@@ -7,7 +7,10 @@
         <h3>10.1 Projeto 1: Scanner de Portas Avançado</h3>
         <p><strong>Antes de rodar os códigos deste módulo:</strong> <code>pip install cryptography</code></p>
         <p class="antes">Um scanner de portas com várias threads. Observe como os argumentos são lidos; use só no que é seu ou autorizado.</p>
-        <pre data-lang="python"><code class="language-python">#!/usr/bin/env python3
+        <p><strong>Requisitos do desafio:</strong></p><ul><li>recebe IP e faixa de portas pela linha de comando</li><li>testa várias portas ao mesmo tempo</li><li>mostra só as abertas</li></ul>
+<details><summary>Dicas</summary><ul><li>socket.connect_ex devolve 0 quando a porta abre</li><li>limite o número de threads</li></ul></details>
+<details class="solucao"><summary>Ver a solução</summary>
+<pre data-lang="python"><code class="language-python">#!/usr/bin/env python3
 """
 Scanner de Portas Avançado
 Uso: python scanner.py &lt;IP&gt; [porta_inicial] [porta_final]
@@ -89,12 +92,16 @@ if __name__ == "__main__":
 
     scanner = PortScanner(alvo, inicio, fim)
     scanner.executar()</code></pre>
+</details>
       </div>
 
 <div class="card">
         <h3>10.2 Projeto 2: Gerenciador de Senhas (CLI)</h3>
         <p class="antes">Um gerenciador de senhas de estudo. Observe a derivação da chave a partir da senha mestra. Não guarde senhas reais nele.</p>
-        <pre data-lang="python"><code class="language-python">#!/usr/bin/env python3
+        <p><strong>Requisitos do desafio:</strong></p><ul><li>pede uma senha mestra</li><li>salva as senhas cifradas em arquivo</li><li>senha errada não abre nada</li></ul>
+<details><summary>Dicas</summary><ul><li>derive a chave com PBKDF2 e um sal</li><li>Fernet cifra bytes</li></ul></details>
+<details class="solucao"><summary>Ver a solução</summary>
+<pre data-lang="python"><code class="language-python">#!/usr/bin/env python3
 """
 Password Manager Seguro
 Armazena senhas criptografadas com AES
@@ -230,12 +237,16 @@ def main():
 
 if __name__ == "__main__":
     main()</code></pre>
+</details>
       </div>
 
 <div class="card">
         <h3>10.3 Projeto 3: Sistema de Login com Hash e JWT</h3>
         <p class="antes">Cadastro e login com hash de senha e token JWT. Observe que a senha nunca é salva em texto.</p>
-        <pre data-lang="python"><code class="language-python">#!/usr/bin/env python3
+        <p><strong>Requisitos do desafio:</strong></p><ul><li>cadastra e faz login</li><li>nunca guarda a senha em texto</li><li>devolve um token com validade</li></ul>
+<details><summary>Dicas</summary><ul><li>um sal por usuário</li><li>compare com hmac.compare_digest</li></ul></details>
+<details class="solucao"><summary>Ver a solução</summary>
+<pre data-lang="python"><code class="language-python">#!/usr/bin/env python3
 """
 Sistema de Login Seguro
 - Senhas com PBKDF2
@@ -380,12 +391,16 @@ def main():
 
 if __name__ == "__main__":
     main()</code></pre>
+</details>
       </div>
 
 <div class="card">
         <h3>10.4 Projeto 4: Firewall Simples (Python + iptables)</h3>
         <p class="antes">Regras de firewall geradas por Python. Mexe no sistema: rode apenas em uma VM.</p>
-        <pre data-lang="python"><code class="language-python">#!/usr/bin/env python3
+        <p><strong>Requisitos do desafio:</strong></p><ul><li>lê falhas de login</li><li>bloqueia o IP após um limite</li><li>nunca bloqueia o seu próprio IP</li></ul>
+<details><summary>Dicas</summary><ul><li>conte por IP em um dicionário</li><li>teste só em VM</li></ul></details>
+<details class="solucao"><summary>Ver a solução</summary>
+<pre data-lang="python"><code class="language-python">#!/usr/bin/env python3
 """
 Firewall Simples
 Bloqueia IPs suspeitos baseado em tentativas de conexão
@@ -486,12 +501,16 @@ if __name__ == "__main__":
             fw.limpar_regras()
     else:
         print("Uso: sudo python3 firewall.py [monitor|list|clear] [IPs protegidos]")</code></pre>
+</details>
       </div>
 
 <div class="card">
         <h3>10.5 Projeto 5: Packet Sniffer Simples</h3>
         <p class="antes">Captura de pacotes da própria rede. Precisa de privilégio de administrador; rode só no laboratório.</p>
-        <pre data-lang="python"><code class="language-python">#!/usr/bin/env python3
+        <p><strong>Requisitos do desafio:</strong></p><ul><li>captura pacotes da sua própria rede</li><li>mostra origem, destino e porta</li><li>encerra com Ctrl+C</li></ul>
+<details><summary>Dicas</summary><ul><li>o cabeçalho IP tem 20 bytes no caso comum</li><li>struct.unpack separa os campos</li></ul></details>
+<details class="solucao"><summary>Ver a solução</summary>
+<pre data-lang="python"><code class="language-python">#!/usr/bin/env python3
 """
 Packet Sniffer Educacional
 Captura pacotes TCP e exibe informações basicas
@@ -561,6 +580,7 @@ class PacketSniffer:
 if __name__ == "__main__":
     sniffer = PacketSniffer()
     sniffer.capturar()</code></pre>
+</details>
       </div>
 
 <div class="bloco">

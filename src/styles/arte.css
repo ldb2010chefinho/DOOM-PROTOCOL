@@ -264,3 +264,16 @@ header .titulo-explica { position: absolute; right: 0; top: calc(100% + 8px); wi
 .bloco summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--t2); }
 .antes { color: var(--t2); margin: var(--e3) 0 var(--e2); line-height: 1.6; }
 .codigo-longo > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; padding: 0 var(--e3); border: 1px solid var(--linha); border-radius: 8px; color: var(--t1); }
+
+/* ---------- Máquina no celular ---------- */
+.maquina-barra button { min-height: 44px; }
+.maquina-abas, .maquina-teclas { display: none; }
+@media (max-width: 860px) {
+  .maquina-abas { display: grid; grid-template-columns: 1fr 1fr; }
+  .maquina-abas button, .maquina-teclas button { min-height: 44px; background: none; border: 0; border-bottom: 2px solid var(--linha); color: var(--t2); cursor: pointer; font: inherit; }
+  .maquina-abas button[aria-pressed='true'] { color: var(--ouro); border-color: var(--ouro); }
+  .maquina .maquina-corpo { grid-template-rows: minmax(0, 1fr); }
+  .maquina.aba-terminal .desafios, .maquina.aba-desafios .maquina-tela { display: none; }
+  .maquina.aba-terminal .maquina-teclas { display: grid; grid-template-columns: repeat(8, 1fr); }
+  .maquina-teclas button { min-width: 0; border: 1px solid var(--linha); color: var(--t1); font-size: 0.8125rem; }
+}

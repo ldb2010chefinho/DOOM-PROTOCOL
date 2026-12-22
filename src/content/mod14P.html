@@ -1,0 +1,52 @@
+<div class="bloco objetivos">
+  <p><strong>Ao final você consegue:</strong></p>
+  <ul><li>ler o cabeçalho de um e-mail</li><li>explicar SPF, DKIM e DMARC</li><li>analisar um link e um anexo sem abrir</li></ul>
+</div>
+
+<div class="card">
+  <h3>P.1 O cabeçalho</h3>
+<p>O nome que aparece no remetente pode ser qualquer um. Olhe o cabeçalho completo (“mostrar original”).</p>
+<p class="antes">Um cabeçalho suspeito. Compare o domínio do From com o do Return-Path e leia o resultado das verificações.</p>
+<pre data-lang="plaintext"><code class="language-plaintext">From: "Banco de Latvéria" &lt;seguranca@banco-latveria.example&gt;
+Return-Path: &lt;envio@promo-barata.example&gt;
+Reply-To: atendimento@outro-dominio.example
+Authentication-Results: mx.exemplo.example;
+  spf=fail smtp.mailfrom=promo-barata.example;
+  dkim=none;
+  dmarc=fail header.from=banco-latveria.example</code></pre>
+</div>
+
+<div class="card">
+  <h3>P.2 SPF, DKIM e DMARC</h3>
+<div class="table-wrap"><table><thead><tr><th>Mecanismo</th><th>Pergunta que responde</th><th>Onde fica</th></tr></thead><tbody><tr><td>SPF</td><td>Este servidor tem permissão para enviar por este domínio?</td><td>Registro TXT no DNS</td></tr><tr><td>DKIM</td><td>A mensagem traz uma assinatura válida do domínio que assina?</td><td>Chave pública no DNS</td></tr><tr><td>DMARC</td><td>O domínio do From está alinhado com SPF ou DKIM, e o que fazer se não?</td><td>Registro TXT em _dmarc</td></tr></tbody></table></div>
+<p>No DMARC, a política pode ser <code>p=none</code> (só observar), <code>p=quarantine</code> (tratar como suspeito) ou <code>p=reject</code> (recusar).</p>
+<p>Passar nas três não prova que a mensagem é honesta: um golpista pode configurar tudo no domínio dele.</p>
+</div>
+
+<div class="card">
+  <h3>P.3 Link e anexo</h3>
+<ul><li>Veja o endereço real antes de clicar (passe o mouse ou segure o link).</li><li>O domínio de verdade é o final antes da primeira barra: em <code>banco.example.conta.golpe.example/entrar</code>, o dono é <code>golpe.example</code>.</li><li>Desconfie de letras trocadas (<code>latverla</code> no lugar de <code>latveria</code>).</li><li>Não abra anexo inesperado. Extensão dupla como <code>boleto.pdf.exe</code> é armadilha.</li><li>Num SOC, anexo suspeito vai para ambiente isolado, nunca para a sua máquina.</li></ul>
+</div>
+
+<div class="card">
+  <h3>P.4 Se alguém clicou</h3>
+<p>Avise sem culpar, troque a senha, encerre sessões abertas, confira o 2FA e procure quem mais recebeu a mesma mensagem.</p>
+</div>
+
+<div class="bloco">
+  <h3>Exercícios</h3>
+  <p><strong>A.</strong> Abra o “mostrar original” de um e-mail seu e encontre o resultado de SPF, DKIM e DMARC.</p>
+  <details><summary>Dica</summary><p>Procure por Authentication-Results.</p></details>
+  <p><strong>B.</strong> Na máquina do site, resolva o desafio “E-mail suspeito”.</p>
+  <details><summary>Dica</summary><p>Compare From e Return-Path.</p></details>
+</div>
+
+<div class="bloco">
+  <h3>Erros comuns</h3>
+  <ul><li><strong>Confiar no nome exibido.</strong> Confira o endereço e o cabeçalho.</li><li><strong>Achar que cadeado (HTTPS) prova que o site é honesto.</strong> Só indica que a conexão é cifrada.</li></ul>
+</div>
+
+<div class="bloco fontes">
+  <p><strong>Fontes oficiais</strong></p>
+  <ul><li><a href="https://www.rfc-editor.org/rfc/rfc7208" target="_blank" rel="noopener">RFC 7208, SPF</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc6376" target="_blank" rel="noopener">RFC 6376, DKIM</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc9989" target="_blank" rel="noopener">RFC 9989, DMARC</a></li></ul>
+</div>

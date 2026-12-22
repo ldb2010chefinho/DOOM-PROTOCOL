@@ -56,6 +56,45 @@ level: high</code></pre>
         <div class="alert">Uso: Mapear detecções, identificar gaps de cobertura e priorizar defesas.</div>
       </div>
 
+<div class="card">
+  <h3>14.5 Analisar um log</h3>
+<p class="antes">Um trecho de log. Observe quem tentou, quantas vezes e o que aconteceu depois.</p>
+<pre data-lang="plaintext"><code class="language-plaintext">10:01:02 sshd: Failed password for admin from 203.0.113.50
+10:01:03 sshd: Failed password for admin from 203.0.113.50
+10:01:04 sshd: Failed password for admin from 203.0.113.50
+10:01:09 sshd: Accepted password for admin from 203.0.113.50</code></pre>
+<p>Pergunte: quem, de onde, quando, o quê e o que veio depois.</p>
+</div>
+
+<div class="card">
+  <h3>14.6 Verdadeiro ou falso positivo</h3>
+<p><strong>Verdadeiro positivo:</strong> o alerta aponta algo ruim de fato. <strong>Falso positivo:</strong> disparou, mas a atividade é legítima.</p>
+<p>Confira: o usuário costuma fazer isso? O IP é conhecido? O horário faz sentido? Há mudança programada? Anote o que conferiu.</p>
+</div>
+
+<div class="card">
+  <h3>14.7 Severidade e escalonamento</h3>
+<div class="table-wrap"><table><thead><tr><th>Severidade</th><th>Exemplo</th><th>Ação (modelo; cada empresa tem a sua)</th></tr></thead><tbody><tr><td>Baixa</td><td>Varredura de fora, bloqueada</td><td>Registrar</td></tr><tr><td>Média</td><td>Malware detectado e removido em um PC</td><td>Investigar no turno</td></tr><tr><td>Alta</td><td>Conta de usuário comprometida</td><td>Escalar para o nível 2</td></tr><tr><td>Crítica</td><td>Ransomware se espalhando ou administrador comprometido</td><td>Acionar o plano de incidentes já</td></tr></tbody></table></div>
+</div>
+
+<div class="card">
+  <h3>14.8 Como escrever o chamado</h3>
+<p class="antes">Um modelo curto. Observe que separa o que se viu do que se supõe.</p>
+<pre data-lang="plaintext"><code class="language-plaintext">Título: Possível força bruta com acesso na conta admin
+Severidade: Alta
+Quando: 10:01:02 a 10:01:09
+O que vi: 3 falhas e 1 sucesso de 203.0.113.50
+Alcance: servidor web-01, conta admin
+O que já fiz: nada foi alterado; IP não está na lista conhecida
+Suspeita: senha descoberta
+Próximo passo pedido: bloquear a conta e revisar a atividade</code></pre>
+</div>
+
+<div class="card">
+  <h3>14.9 Um caso de SIEM</h3>
+<p>O SIEM junta três sinais em 4 minutos: várias falhas de login de um IP, um sucesso, e em seguida um usuário novo criado. Separados parecem comuns; juntos contam uma invasão com persistência. A ação é escalar como alta, preservar os logs e conter a conta.</p>
+</div>
+
 <div class="bloco">
   <h3>Exercícios</h3>
   <p><strong>A.</strong> Para uma conta que falhou 50 vezes e depois entrou, diga quais logs você abriria.</p>

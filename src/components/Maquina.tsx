@@ -6,6 +6,8 @@ import type { V86 } from 'v86';
 import { DESAFIOS, type Desafio } from '../data/desafios';
 
 const CHAVE = 'doomProtocol.maquina.v1';
+// teclas que o teclado do celular não tem
+const TECLAS = [['Tab', '\t'], ['Ctrl+C', '\x03'], ['←', '\x1b[D'], ['↑', '\x1b[A'], ['↓', '\x1b[B'], ['→', '\x1b[C'], ['|', '|'], ['/', '/']];
 export const abrirMaquina = () => window.dispatchEvent(new Event('abrir-maquina'));
 
 function lerResolvidos(): string[] {
@@ -62,6 +64,9 @@ export default function Maquina() {
   const [rodada, setRodada] = useState(0); // muda para reiniciar a máquina
   const tela = useRef<HTMLDivElement>(null);
   const term = useRef<Terminal | null>(null);
+  const vmRef = useRef<V86 | undefined>(undefined);
+  const janela = useRef<HTMLDivElement>(null);
+  const [aba, setAba] = useState<'terminal' | 'desafios'>('terminal'); // só vale em tela estreita
 
   useEffect(() => {
     const abrir = () => { setAberta(true); setJaAbriu(true); };
@@ -97,6 +102,7 @@ export default function Maquina() {
         disable_keyboard: true,
         disable_mouse: true,
       });
+      vmRef.current = emulador;
       let limpou = false;
       emulador.add_listener('serial0-output-byte', (byte: number) => {
         if (!limpou) { limpou = true; t.reset(); setEstado('ligada'); }
@@ -108,6 +114,7 @@ export default function Maquina() {
 
     return () => {
       cancelado = true;
+      vmRef.current = undefined;
       void emulador?.destroy();
       t.dispose();
       term.current = null;
@@ -117,10 +124,21 @@ export default function Maquina() {
   useEffect(() => {
     if (!aberta) return;
     term.current?.focus();
+    // o Tab fica dentro da janela (dentro do terminal ele vai para o Linux)
+    const prender = (e: KeyboardEvent) => {
+      if (e.key !== 'Tab' || tela.current?.contains(document.activeElement)) return;
+      const itens = [...janela.current!.querySelectorAll<HTMLElement>('button, input, summary')].filter((x) => x.getClientRects().length);
+      const i = itens.indexOf(document.activeElement as HTMLElement);
+      const fora = i === -1 || (e.shiftKey ? i === 0 : i === itens.length - 1);
+      if (!fora) return;
+      e.preventDefault();
+      itens[e.shiftKey ? itens.length - 1 : 0]?.focus();
+    };
+    document.addEventListener('keydown', prender);
     const esc = (e: KeyboardEvent) => { if (e.key === 'Escape' && !tela.current?.contains(document.activeElement)) setAberta(false); };
     document.addEventListener('keydown', esc);
     document.body.style.overflow = 'hidden';
-    return () => { document.removeEventListener('keydown', esc); document.body.style.overflow = ''; };
+    return () => { document.removeEventListener('keydown', prender); document.removeEventListener('keydown', esc); document.body.style.overflow = ''; };
   }, [aberta, estado]);
 
   const acertar = useCallback((id: string) => {
@@ -134,7 +152,7 @@ export default function Maquina() {
   if (!jaAbriu) return null;
 
   return (
-    <div className={'maquina' + (aberta ? ' aberta' : '')} role="dialog" aria-modal="true" aria-label="Máquina virtual">
+    <div ref={janela} className={'maquina aba-' + aba + (aberta ? ' aberta' : '')} role="dialog" aria-modal="true" aria-label="Máquina virtual">
       <div className="maquina-barra">
         <span className={'maquina-luz ' + estado} aria-hidden="true" />
         <strong>Sua máquina</strong>
@@ -144,12 +162,22 @@ export default function Maquina() {
         <button type="button" onClick={() => setRodada((n) => n + 1)}>Reiniciar</button>
         <button type="button" onClick={() => setAberta(false)}>Fechar</button>
       </div>
+      <div className="maquina-abas" role="group" aria-label="O que mostrar">
+        {(['terminal', 'desafios'] as const).map((a) => (
+          <button key={a} type="button" aria-pressed={aba === a} onClick={() => setAba(a)}>{a === 'terminal' ? 'Terminal' : 'Desafios'}</button>
+        ))}
+      </div>
       <div className="maquina-corpo">
         <div className="maquina-tela" ref={tela} key={rodada} />
         <ul className="desafios">
           <li className="desafios-topo">Desafios: {resolvidos.length}/{DESAFIOS.length}. A máquina é só sua e roda no navegador.</li>
           {DESAFIOS.map((d) => <Cartao key={d.id} d={d} feito={resolvidos.includes(d.id)} aoAcertar={() => acertar(d.id)} />)}
         </ul>
+      </div>
+      <div className="maquina-teclas" role="group" aria-label="Teclas extras">
+        {TECLAS.map(([nome, envia]) => (
+          <button key={nome} type="button" onPointerDown={(e) => e.preventDefault()} onClick={() => vmRef.current?.serial0_send(envia)}>{nome}</button>
+        ))}
       </div>
     </div>
   );
