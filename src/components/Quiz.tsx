@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { quizData } from '../data/quiz';
 import { useProgresso } from '../hooks/useProgresso';
+import { registrarCheckpoint } from '../lib/diario';
+import { Guardiao } from './Arte';
 
 const APROVACAO_MINIMA = 0.7; // 70% de acertos libera o módulo
 
@@ -17,6 +19,7 @@ export default function Quiz({ mod }: { mod: string }) {
 
   function corrigir() {
     setCorrigido(true);
+    registrarCheckpoint();
     if (passou) concluirModulo(mod); // passar no checkpoint conclui o módulo
   }
 
@@ -66,6 +69,13 @@ export default function Quiz({ mod }: { mod: string }) {
         <button type="button" className="quiz-submit-btn" disabled={corrigido} onClick={corrigir}>
           Verificar respostas
         </button>
+
+        {corrigido && (
+          <div className="quiz-guardiao">
+            <Guardiao tipo={passou ? 'automato-festa' : 'bruxa'} altura={122} />
+            <p className="fala">{passou ? 'Excelente! Mais um protocolo dominado.' : 'Quase. Revise os pontos marcados e tente de novo.'}</p>
+          </div>
+        )}
 
         <div className={'quiz-result' + (corrigido ? ' shown ' + (passou ? 'pass' : 'fail') : '')} aria-live="polite">
           {corrigido && (

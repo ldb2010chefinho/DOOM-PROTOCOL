@@ -1,3 +1,4 @@
+import { Guardiao } from './Arte';
 import { Fragment, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { buscar, normalizar, type ItemBusca } from '../lib/busca';
@@ -125,7 +126,10 @@ export default function Busca({ aberta, onFechar }: Props) {
             </div>
           )}
           {consulta.trim() && resultados.length === 0 && (
-            <div className="search-empty">Nenhum resultado para "{consulta}".</div>
+            <div className="search-empty">
+              <Guardiao tipo="bruxa-magia" altura={97} />
+              Nenhum resultado para "{consulta}".
+            </div>
           )}
           {resultados.map((item, i) => (
             <Fragment key={`${item.modulo}-${item.card}`}>

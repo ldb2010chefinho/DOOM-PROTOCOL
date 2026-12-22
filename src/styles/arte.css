@@ -20,3 +20,18 @@
   .sprite img { animation: none; }
   .logo-troca img { transition: none; }
 }
+
+/* Guardiões e missão diária */
+.guardiao { margin: 0 auto; flex-shrink: 0; }
+.fala { font-size: 0.875rem; color: var(--t1); border: 1px solid var(--ouro-suave); border-radius: 2px 10px 2px 10px; padding: var(--e3) var(--e4); background: var(--doom-bg-secondary); }
+.missao-corpo { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: var(--e6); align-items: start; }
+.missao-guardiao { display: grid; gap: var(--e3); text-align: center; }
+.missao-card { margin: 0; }
+.tarefas { list-style: none; padding: 0; margin: 0 0 var(--e6); display: grid; gap: var(--e1); font-size: 0.875rem; color: var(--t2); }
+.tarefas li.feita { color: var(--ouro); }
+.missao-card .quiz-submit-btn { margin-top: var(--e4); }
+.quiz-guardiao { display: flex; align-items: center; gap: var(--e4); margin-top: var(--e4); }
+.quiz-guardiao .guardiao { margin: 0; }
+.search-empty .guardiao { margin-bottom: var(--e3); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 700px) { .missao-corpo { grid-template-columns: minmax(0, 1fr); } }

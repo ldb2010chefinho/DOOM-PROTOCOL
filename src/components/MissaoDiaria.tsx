@@ -1,0 +1,92 @@
+import { useMemo, useState } from 'react';
+import { lerDiario, perguntasDoDia, responder, PERGUNTAS_POR_DIA } from '../lib/diario';
+import { Guardiao } from './Arte';
+
+export default function MissaoDiaria() {
+  const [diario, setDiario] = useState(lerDiario);
+  const perguntas = useMemo(() => perguntasDoDia(diario.dia), [diario.dia]);
+  // índice da pergunta na tela: fica nela depois de responder, até clicar em "Próxima"
+  const [atual, setAtual] = useState(diario.escolhas.length);
+
+  const respondidas = diario.escolhas.length;
+  const acertos = diario.escolhas.filter((e, i) => e === perguntas[i].correct).length;
+  const cumprida = respondidas >= PERGUNTAS_POR_DIA;
+  const pergunta = perguntas[atual];
+  const escolha = diario.escolhas[atual];
+  const respondida = escolha !== undefined;
+  const acertou = respondida && escolha === pergunta.correct;
+
+  const fala = !pergunta
+    ? acertos === PERGUNTAS_POR_DIA ? 'Missão perfeita! O reino está orgulhoso.' : 'Missão cumprida. Volte amanhã para manter a sequência.'
+    : respondida
+      ? acertou ? 'Acertou! Sistemas em festa.' : 'Errar faz parte do treino. Leia a explicação e siga.'
+      : respondidas === 0
+        ? diario.ofensiva > 0 ? `Não deixe sua sequência de ${diario.ofensiva} dia(s) apagar!` : 'Três perguntas. Menos de 3 minutos. Vamos?'
+        : 'Continue, falta pouco.';
+
+  const tarefas = [
+    { feita: cumprida, texto: `Responder ${PERGUNTAS_POR_DIA} perguntas (${Math.min(respondidas, PERGUNTAS_POR_DIA)}/${PERGUNTAS_POR_DIA})` },
+    { feita: acertos >= 2, texto: `Acertar pelo menos 2 (${acertos}/2)` },
+    { feita: diario.checkpoint, texto: 'Corrigir um checkpoint de módulo' },
+  ];
+
+  const feliz = acertou || (!pergunta && acertos >= 2);
+
+  return (
+    <section className="section missao" id="missao">
+      <div className="section-header">
+        <h2>Missão de hoje</h2>
+        <span className="section-tag gold">Sequência: {diario.ofensiva} {diario.ofensiva === 1 ? 'dia' : 'dias'}</span>
+      </div>
+
+      <div className="missao-corpo">
+        <div className="missao-guardiao">
+          {feliz ? <Guardiao tipo="automato-festa" /> : <Guardiao tipo={respondida ? 'bruxa-magia' : 'automato'} />}
+          <p className="fala" aria-live="polite">{fala}</p>
+        </div>
+
+        <div className="card missao-card">
+          <ul className="tarefas">
+            {tarefas.map((t) => (
+              <li key={t.texto} className={t.feita ? 'feita' : ''}>
+                <span aria-hidden="true">{t.feita ? '◆' : '◇'}</span> {t.texto}
+                {t.feita && <span className="sr-only"> (feita)</span>}
+              </li>
+            ))}
+          </ul>
+
+          {pergunta && (
+            <div className="quiz-question">
+              <div className="quiz-question-text">{pergunta.q}</div>
+              <div className="quiz-options">
+                {pergunta.ordem.map((oi) => {
+                  let classe = 'quiz-option';
+                  if (respondida) {
+                    classe += ' disabled';
+                    if (oi === pergunta.correct) classe += ' correct';
+                    else if (oi === escolha) classe += ' wrong';
+                  }
+                  return (
+                    <button key={oi} type="button" className={classe} disabled={respondida} onClick={() => setDiario(responder(diario, oi))}>
+                      <span className="quiz-option-marker" />
+                      <span>{pergunta.options[oi]}</span>
+                    </button>
+                  );
+                })}
+              </div>
+              {respondida && (
+                <>
+                  <div className="quiz-explain shown">{pergunta.explain}</div>
+                  <button type="button" className="quiz-submit-btn" onClick={() => setAtual(atual + 1)}>
+                    {atual + 1 < PERGUNTAS_POR_DIA ? 'Próxima' : 'Ver resultado'}
+                  </button>
+                </>
+              )}
+            </div>
+          )}
+          {!pergunta && <p>Você acertou {acertos} de {PERGUNTAS_POR_DIA} hoje.</p>}
+        </div>
+      </div>
+    </section>
+  );
+}
