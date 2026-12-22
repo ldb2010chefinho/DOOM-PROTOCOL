@@ -11,7 +11,7 @@
       </div>
 
 <div class="card">
-        <h3>1. O endereço (URL)</h3>
+        <h3>O endereço (URL)</h3>
         <pre data-lang="text"><code class="language-plaintext">https://loja.exemplo:443/produtos?id=15#fotos</code></pre>
         <div class="table-wrap">
           <table>
@@ -29,7 +29,7 @@
       </div>
 
 <div class="card">
-        <h3>2. Requisição e resposta</h3>
+        <h3>Requisição e resposta</h3>
         <p>A requisição tem uma linha inicial, cabeçalhos, uma linha em branco e, às vezes, um corpo:</p>
         <pre data-lang="http"><code class="language-http">POST /login HTTP/1.1
 Host: loja.exemplo
@@ -43,7 +43,7 @@ Set-Cookie: sessao=abc123; HttpOnly; Secure; SameSite=Lax</code></pre>
       </div>
 
 <div class="card">
-        <h3>3. Métodos</h3>
+        <h3>Métodos</h3>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Método</th><th>Intenção</th></tr></thead>
@@ -60,7 +60,7 @@ Set-Cookie: sessao=abc123; HttpOnly; Secure; SameSite=Lax</code></pre>
       </div>
 
 <div class="card">
-        <h3>4. Códigos de status</h3>
+        <h3>Códigos de status</h3>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Código</th><th>Significado</th></tr></thead>
@@ -80,7 +80,7 @@ Set-Cookie: sessao=abc123; HttpOnly; Secure; SameSite=Lax</code></pre>
       </div>
 
 <div class="card">
-        <h3>5. Cabeçalhos, cookies e sessão</h3>
+        <h3>Cabeçalhos, cookies e sessão</h3>
         <p>O HTTP não lembra de você entre um pedido e outro. Para isso, o servidor cria uma <strong>sessão</strong> e manda o identificador num <strong>cookie</strong>, que o navegador devolve a cada pedido. É como a pulseira de um evento: quem a tiver, entra.</p>
         <div class="table-wrap">
           <table>
@@ -96,7 +96,7 @@ Set-Cookie: sessao=abc123; HttpOnly; Secure; SameSite=Lax</code></pre>
       </div>
 
 <div class="card">
-        <h3>6. Mão na massa</h3>
+        <h3>Mão na massa</h3>
         <p>Suba um servidor de teste no seu próprio computador (no Windows, use <code>python</code> no lugar de <code>python3</code>):</p>
         <pre data-lang="bash"><code class="language-bash">python3 -m http.server 8000 --bind 127.0.0.1</code></pre>
         <p>Em outro terminal, veja a conversa completa. Linhas com <code>&gt;</code> foram enviadas e com <code>&lt;</code> foram recebidas:</p>
@@ -106,7 +106,7 @@ curl -v http://127.0.0.1:8000/nao-existe</code></pre>
       </div>
 
 <div class="card">
-        <h3>7. Erros comuns</h3>
+        <h3>Erros comuns</h3>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Confusão</th><th>Correção</th></tr></thead>
@@ -121,7 +121,7 @@ curl -v http://127.0.0.1:8000/nao-existe</code></pre>
       </div>
 
 <div class="card">
-        <h3>8. Exercícios</h3>
+        <h3>Exercícios</h3>
         <p><strong>A.</strong> Rode os dois comandos curl e anote o código de status de cada um. Por que são diferentes?</p>
         <details><summary>Dica</summary><p>Procure a primeira linha que começa com <code>&lt;</code>.</p></details>
         <p><strong>B.</strong> Na aba Rede, abra um site que você usa e encontre 3 cabeçalhos da resposta. Pesquise o que fazem.</p>

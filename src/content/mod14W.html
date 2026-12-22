@@ -4,13 +4,13 @@
 </div>
 
 <div class="card">
-  <h3>W.1 Active Directory em uma frase</h3>
+  <h3>Active Directory em uma frase</h3>
 <p>O <strong>Active Directory</strong> é o cadastro central de usuários, computadores e grupos de uma empresa. Os servidores que o mantêm são os <strong>controladores de domínio</strong>.</p>
 <p>Uma conta local existe só em um computador; uma conta de domínio vale nos computadores do domínio.</p>
 </div>
 
 <div class="card">
-  <h3>W.2 Usuários, grupos e GPO</h3>
+  <h3>Usuários, grupos e GPO</h3>
 <p>Permissão se dá ao <strong>grupo</strong>, e a pessoa entra no grupo. Sair do setor é sair do grupo.</p>
 <p>Uma <strong>GPO</strong> (objeto de política de grupo) aplica configurações a usuários e computadores: política de computador quando ele liga, de usuário quando entra.</p>
 <p class="antes">Comandos para consultar uma conta e um grupo. Só consultam, não alteram nada.</p>
@@ -21,12 +21,12 @@ gpresult /r</code></pre>
 </div>
 
 <div class="card">
-  <h3>W.3 Kerberos</h3>
+  <h3>Kerberos</h3>
 <p>É o protocolo de autenticação padrão do domínio. O <strong>KDC</strong>, que roda em cada controlador de domínio, entrega primeiro um bilhete (TGT) e depois bilhetes para cada serviço. A senha não viaja a cada acesso.</p>
 </div>
 
 <div class="card">
-  <h3>W.4 Visualizador de Eventos</h3>
+  <h3>Visualizador de Eventos</h3>
 <p>Abra <code>eventvwr.msc</code> e vá em Logs do Windows, Segurança.</p>
 <div class="table-wrap"><table><thead><tr><th>ID</th><th>Significado</th></tr></thead><tbody><tr><td>4624</td><td>Logon com sucesso</td></tr><tr><td>4625</td><td>Falha de logon</td></tr><tr><td>4634</td><td>Logoff</td></tr><tr><td>4720</td><td>Conta de usuário criada</td></tr><tr><td>4728 / 4732</td><td>Membro adicionado a grupo global / local com segurança habilitada</td></tr><tr><td>4740</td><td>Conta bloqueada</td></tr><tr><td>4768</td><td>Bilhete TGT do Kerberos pedido</td></tr><tr><td>4771</td><td>Falha na pré-autenticação do Kerberos</td></tr><tr><td>4688</td><td>Novo processo criado</td></tr><tr><td>1102</td><td>Log de auditoria apagado</td></tr></tbody></table></div>
 <p>No 4624, o tipo de logon importa: <strong>2</strong> no próprio teclado, <strong>3</strong> pela rede, <strong>10</strong> por Área de Trabalho Remota.</p>

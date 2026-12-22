@@ -91,7 +91,7 @@ const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
   await p.setInputFiles('.backup input',{name:'x.json',mimeType:'application/json',buffer:Buffer.from('{"oi":1}')}); await p.waitForTimeout(300);
   ok('arquivo estranho é recusado', /não é um progresso/.test(await p.textContent('.backup [role=alert]')));
   await p.goto(U+'#/modulo/01'); await p.waitForTimeout(400);
-  ok('sidebar: módulo 01 ativo', /01 · Fundamentos/.test(await p.textContent('.sidebar-nav a.active')));
+  ok('sidebar: módulo 01 ativo', /1 · Fundamentos/.test(await p.textContent('.sidebar-nav a.active')));
   const respostas = await p.evaluate(()=>1);
   ok('sem responder, não avança', await p.locator('.quiz-card .quiz-submit-btn').isDisabled());
   await responder('01'); await p.waitForTimeout(300);
@@ -123,7 +123,7 @@ const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
   ok('Ctrl+K abre a busca com foco no campo', await p.evaluate(()=>document.activeElement?.tagName==='INPUT' && !!document.querySelector('.search-overlay.open')));
   await p.keyboard.type('triad'); await p.waitForTimeout(300);
   const r1=await p.$$eval('.search-result-meta',e=>e.map(x=>x.textContent));
-  ok('busca "triad" acha o módulo 01', r1.some(t=>/Módulo 01/.test(t)), JSON.stringify(r1.slice(0,2)));
+  ok('busca "triad" acha o módulo 01', r1.some(t=>/Fundamentos/.test(t)), JSON.stringify(r1.slice(0,2)));
   await p.keyboard.press('Enter'); await p.waitForTimeout(900);
   ok('Enter abre /modulo/01', p.url().endsWith('#/modulo/01'));
   ok('busca fechou', (await p.locator('.search-overlay.open').count())===0);
@@ -146,7 +146,7 @@ const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
   parte('celebração',async(p,responder)=>{
   // celebração (o menu lateral só existe nas páginas de módulo)
   await p.goto(U+'#/modulo/01'); await p.waitForTimeout(300);
-  for(const n of nums){ const chk=p.locator(`.sidebar-nav .mod-check[aria-label*="Módulo ${n} "]`); if(!(await chk.evaluate(e=>e.classList.contains('done')))) await chk.click(); }
+  for(const n of nums){ const chk=p.locator(`.sidebar-item:has(a[href$="/modulo/${n}"]) .mod-check`); if(!(await chk.evaluate(e=>e.classList.contains('done')))) await chk.click(); }
   await p.waitForTimeout(300);
   ok('marcar tudo como lido não dá o título', sem(await p.textContent('.clearance-rank .titulo-nome'))==='sudito');
   await p.evaluate(resto=>localStorage.setItem('doomProtocol.aprovados.v1',JSON.stringify(Object.fromEntries(resto.map(n=>[n,true])))), nums.filter(n=>n!=='01'));
@@ -164,8 +164,12 @@ const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
   ok('mobile: menu fechado de início', (await m.locator('.sidebar.open').count())===0);
   await m.click('.menu-toggle'); await m.waitForTimeout(300);
   ok('mobile: hambúrguer abre a sidebar', (await m.locator('.sidebar.open').count())===1);
-  await m.click('.sidebar-nav a:has-text("03 · Sistemas")'); await m.waitForTimeout(400);
+  await m.click('.sidebar-nav a:has-text("3 · Sistemas")'); await m.waitForTimeout(400);
   ok('mobile: navegar fecha o menu', (await m.locator('.sidebar.open').count())===0 && m.url().endsWith('/modulo/03'));
+  ok('nenhum código como 01L ou 14R na tela', !(await m.evaluate(()=>/\b\d\d[A-Z]\b/.test(document.body.innerText))));
+  await m.goto(U); await m.waitForTimeout(500);
+  const b=await m.evaluate(()=>{const r=document.querySelector('.abertura .btn-primary').getBoundingClientRect(), n=document.querySelector('.barra-baixo').getBoundingClientRect();return {livre:r.bottom<n.top,itens:document.querySelectorAll('.barra-baixo a,.barra-baixo button').length};});
+  ok('mobile: barra com 4 destinos não cobre o botão principal', b.livre && b.itens===4, JSON.stringify(b));
   await m.screenshot({path:S+'/r_mobile.png'});
   }),
   ]);

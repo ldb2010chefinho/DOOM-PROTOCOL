@@ -12,7 +12,7 @@ export default function Pager({ num }: { num: string }) {
     <nav className="pager" aria-label="Navegação entre módulos">
       {anterior ? (
         <Link className="pager-link" to={`/modulo/${anterior.num}`}>
-          <small>← Anterior</small>Módulo {anterior.num} — {anterior.titulo}
+          <small>← Anterior</small>{anterior.titulo}
         </Link>
       ) : (
         <Link className="pager-link" to="/" state={aoIndice}>
@@ -21,7 +21,7 @@ export default function Pager({ num }: { num: string }) {
       )}
       {proximo ? (
         <Link className="pager-link next" to={`/modulo/${proximo.num}`}>
-          <small>Próximo →</small>Módulo {proximo.num} — {proximo.titulo}
+          <small>Próximo →</small>{proximo.titulo}
         </Link>
       ) : (
         <Link className="pager-link next" to="/" state={aoIndice}>

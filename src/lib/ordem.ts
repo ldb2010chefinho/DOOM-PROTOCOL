@@ -6,6 +6,12 @@ import { licoesDe } from '../data/licoes';
 export const ORDEM = TRILHAS.flatMap((t) => t.modulos);
 export const OPCIONAIS = ['01L'];
 
+/** Lugar do módulo na trilha dele: é o número que a pessoa vê */
+export function lugar(num: string) {
+  const trilha = TRILHAS.find((t) => t.modulos.includes(num))!;
+  return { trilha, posicao: trilha.modulos.indexOf(num) + 1 };
+}
+
 export const modulo = (num: string) => MODULOS.find((m) => m.num === num)!;
 
 // Um passo do caminho: uma lição, a prova de um módulo dividido, ou o módulo inteiro

@@ -46,7 +46,7 @@ export default function Sidebar({ aberta }: { aberta: boolean }) {
         <div key={t.id}>
           <div className="sidebar-trilha" id={'menu-' + t.id}>{t.nome}</div>
           <ul className="sidebar-nav" aria-labelledby={'menu-' + t.id}>
-            {t.modulos.map((num) => {
+            {t.modulos.map((num, i) => {
               const m = modulo(num);
               const feito = !!progresso[num];
               return (
@@ -56,13 +56,13 @@ export default function Sidebar({ aberta }: { aberta: boolean }) {
                     className={'mod-check' + (feito ? ' done' : '')}
                     role="checkbox"
                     aria-checked={feito}
-                    aria-label={`Marcar Módulo ${num} como lido`}
+                    aria-label={`Marcar ${m.titulo} como lido`}
                     onClick={() => alternarModulo(num)}
                   >
                     {feito ? <IconeCheck /> : null}
                   </button>
                   <NavLink to={`/modulo/${num}`} className={({ isActive }) => (isActive ? 'active' : '')}>
-                    {num} · {m.curto}
+                    {i + 1} · {m.curto}
                     {aprovados[num] && <span className="selo-aprovado" title="Aprovado no quiz"> ◆</span>}
                   </NavLink>
                 </li>

@@ -4,7 +4,7 @@
 </div>
 
 <div class="card">
-        <h3>7.1 Fundamentos Web — HTML, CSS, JavaScript</h3>
+        <h3>Fundamentos Web — HTML, CSS, JavaScript</h3>
         <p class="antes">Uma página de login com HTML, CSS e JavaScript. Observe como os dados saem do navegador; a validação de verdade tem de ser no servidor.</p>
         <pre data-lang="html"><code class="language-html">&lt;!DOCTYPE html&gt;
 &lt;html&gt;
@@ -60,7 +60,7 @@
       </div>
 
 <div class="card">
-        <h3>7.2 OWASP TOP 10 (2025)</h3>
+        <h3>OWASP TOP 10 (2025)</h3>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Rank</th><th>Vulnerabilidade</th><th>Descrição</th></tr></thead>
@@ -81,7 +81,7 @@
       </div>
 
 <div class="card">
-        <h3>7.3 SQL Injection</h3>
+        <h3>SQL Injection</h3>
         <p><strong>Código VULNERÁVEL:</strong></p>
         <p class="antes">O jeito errado: o texto do usuário vira parte da consulta.</p>
         <pre data-lang="python"><code class="language-python"># NUNCA FAÇA ISSO!
@@ -95,7 +95,7 @@ cursor.execute("SELECT * FROM usuarios WHERE user=%s AND pass=%s", (usuario, sen
       </div>
 
 <div class="card">
-        <h3>7.4 XSS (Cross-Site Scripting)</h3>
+        <h3>XSS (Cross-Site Scripting)</h3>
         <p><strong>Vulnerável:</strong></p>
         <p class="antes">Uma página que imprime o que o usuário mandou, sem tratar. Observe onde um script entraria.</p>
         <pre data-lang="html"><code class="language-html">&lt;!-- Entrada do usuário exibida diretamente --&gt;
@@ -108,7 +108,7 @@ nome_seguro = html.escape(nome_usuario)  # Converte &lt; para &amp;lt;, &gt; par
       </div>
 
 <div class="card">
-        <h3>7.5 CSRF (Cross-Site Request Forgery)</h3>
+        <h3>CSRF (Cross-Site Request Forgery)</h3>
         <p><strong>Proteção com Token:</strong></p>
         <p class="antes">Um token aleatório por sessão, conferido a cada formulário. Observe a comparação no servidor.</p>
         <pre data-lang="python"><code class="language-python">import secrets

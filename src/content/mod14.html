@@ -4,7 +4,7 @@
 </div>
 
 <div class="card">
-        <h3>14.1 Funções do Blue Team</h3>
+        <h3>Funções do Blue Team</h3>
         <ul class="content-list">
           <li>Monitoramento contínuo de redes, endpoints e logs</li>
           <li>Detecção de intrusões (IDS/IPS)</li>
@@ -16,7 +16,7 @@
       </div>
 
 <div class="card">
-        <h3>14.2 SIEM — Security Information and Event Management</h3>
+        <h3>SIEM — Security Information and Event Management</h3>
         <p>Ferramentas populares: Splunk, Elastic Stack (ELK), QRadar, Microsoft Sentinel, Wazuh</p>
         <p><strong>Logs essenciais para correlacionar:</strong></p>
         <p class="antes">Os registros que costumam ser cruzados. Observe que cada um conta uma parte da história.</p>
@@ -30,7 +30,7 @@
       </div>
 
 <div class="card">
-        <h3>14.3 Detecção com Sigma Rules (exemplo)</h3>
+        <h3>Detecção com Sigma Rules (exemplo)</h3>
         <p class="antes">Uma regra Sigma que procura um download feito pelo PowerShell. Observe a seção detection.</p>
         <pre data-lang="yaml"><code class="language-yaml">title: PowerShell Download Cradle Detected
 logsource:
@@ -47,7 +47,7 @@ level: high</code></pre>
       </div>
 
 <div class="card">
-        <h3>14.4 MITRE ATT&amp;CK Framework</h3>
+        <h3>MITRE ATT&amp;CK Framework</h3>
         <p>Framework de táticas e técnicas usadas por adversários:</p>
         <ul class="content-list">
           <li><strong>Táticas:</strong> Initial Access, Execution, Persistence, Privilege Escalation, etc.</li>
@@ -57,7 +57,7 @@ level: high</code></pre>
       </div>
 
 <div class="card">
-  <h3>14.5 Analisar um log</h3>
+  <h3>Analisar um log</h3>
 <p class="antes">Um trecho de log. Observe quem tentou, quantas vezes e o que aconteceu depois.</p>
 <pre data-lang="plaintext"><code class="language-plaintext">10:01:02 sshd: Failed password for admin from 203.0.113.50
 10:01:03 sshd: Failed password for admin from 203.0.113.50
@@ -67,18 +67,18 @@ level: high</code></pre>
 </div>
 
 <div class="card">
-  <h3>14.6 Verdadeiro ou falso positivo</h3>
+  <h3>Verdadeiro ou falso positivo</h3>
 <p><strong>Verdadeiro positivo:</strong> o alerta aponta algo ruim de fato. <strong>Falso positivo:</strong> disparou, mas a atividade é legítima.</p>
 <p>Confira: o usuário costuma fazer isso? O IP é conhecido? O horário faz sentido? Há mudança programada? Anote o que conferiu.</p>
 </div>
 
 <div class="card">
-  <h3>14.7 Severidade e escalonamento</h3>
+  <h3>Severidade e escalonamento</h3>
 <div class="table-wrap"><table><thead><tr><th>Severidade</th><th>Exemplo</th><th>Ação (modelo; cada empresa tem a sua)</th></tr></thead><tbody><tr><td>Baixa</td><td>Varredura de fora, bloqueada</td><td>Registrar</td></tr><tr><td>Média</td><td>Malware detectado e removido em um PC</td><td>Investigar no turno</td></tr><tr><td>Alta</td><td>Conta de usuário comprometida</td><td>Escalar para o nível 2</td></tr><tr><td>Crítica</td><td>Ransomware se espalhando ou administrador comprometido</td><td>Acionar o plano de incidentes já</td></tr></tbody></table></div>
 </div>
 
 <div class="card">
-  <h3>14.8 Como escrever o chamado</h3>
+  <h3>Como escrever o chamado</h3>
 <p class="antes">Um modelo curto. Observe que separa o que se viu do que se supõe.</p>
 <pre data-lang="plaintext"><code class="language-plaintext">Título: Possível força bruta com acesso na conta admin
 Severidade: Alta
@@ -91,7 +91,7 @@ Próximo passo pedido: bloquear a conta e revisar a atividade</code></pre>
 </div>
 
 <div class="card">
-  <h3>14.9 Um caso de SIEM</h3>
+  <h3>Um caso de SIEM</h3>
 <p>O SIEM junta três sinais em 4 minutos: várias falhas de login de um IP, um sucesso, e em seguida um usuário novo criado. Separados parecem comuns; juntos contam uma invasão com persistência. A ação é escalar como alta, preservar os logs e conter a conta.</p>
 </div>
 
