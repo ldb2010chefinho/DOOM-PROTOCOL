@@ -1,4 +1,7 @@
 import { quizData, type Pergunta } from '../data/quiz';
+import { LICOES } from '../data/licoes';
+import { dataLocal } from './data';
+import { lerRevisao, TODAS } from './revisao';
 
 // Missão diária: 3 perguntas por dia e uma sequência de dias seguidos.
 const CHAVE = 'doomProtocol.diario.v1';
@@ -6,16 +9,11 @@ export const PERGUNTAS_POR_DIA = 3;
 
 export interface Diario {
   dia: string;              // dia das escolhas abaixo (AAAA-MM-DD, horário local)
+  ids?: string[];           // enunciados sorteados no dia
   escolhas: number[];       // alternativa marcada em cada pergunta já respondida
-  checkpoint: boolean;      // corrigiu algum checkpoint de módulo hoje?
+  checkpoint: boolean;      // concluiu alguma lição ou prova hoje?
   ofensiva: number;         // dias seguidos com a missão cumprida
   ultimoCumprido: string;   // último dia em que as 3 perguntas foram respondidas
-}
-
-export function dataLocal(diasAtras = 0): string {
-  const d = new Date();
-  d.setDate(d.getDate() - diasAtras);
-  return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
 }
 
 export function lerDiario(): Diario {
@@ -23,8 +21,9 @@ export function lerDiario(): Diario {
   const vazio: Diario = { dia: hoje, escolhas: [], checkpoint: false, ofensiva: 0, ultimoCumprido: '' };
   try {
     const salvo = { ...vazio, ...(JSON.parse(localStorage.getItem(CHAVE) ?? '{}') as Partial<Diario>) };
+    if (!Array.isArray(salvo.escolhas)) salvo.escolhas = [];
     // virou o dia: zera as tarefas, mantém a sequência
-    if (salvo.dia !== hoje) Object.assign(salvo, { dia: hoje, escolhas: [], checkpoint: false });
+    if (salvo.dia !== hoje) Object.assign(salvo, { dia: hoje, ids: undefined, escolhas: [], checkpoint: false });
     if (salvo.ultimoCumprido !== hoje && salvo.ultimoCumprido !== dataLocal(1)) salvo.ofensiva = 0;
     return salvo;
   } catch {
@@ -40,18 +39,24 @@ export function gravarDiario(d: Diario) {
   }
 }
 
+// um dia conta para a sequência uma vez só, seja pela missão ou por uma lição
+function contarDia(d: Diario) {
+  if (d.ultimoCumprido === d.dia) return;
+  d.ofensiva += 1;
+  d.ultimoCumprido = d.dia;
+}
+
 export function responder(d: Diario, opcao: number): Diario {
   const novo = { ...d, escolhas: [...d.escolhas, opcao] };
-  if (novo.escolhas.length === PERGUNTAS_POR_DIA && novo.ultimoCumprido !== novo.dia) {
-    novo.ofensiva += 1;
-    novo.ultimoCumprido = novo.dia;
-  }
+  if (novo.escolhas.length === PERGUNTAS_POR_DIA) contarDia(novo);
   gravarDiario(novo);
   return novo;
 }
 
-export function registrarCheckpoint() {
-  gravarDiario({ ...lerDiario(), checkpoint: true });
+export function registrarConclusao() {
+  const d = { ...lerDiario(), checkpoint: true };
+  contarDia(d);
+  gravarDiario(d);
 }
 
 // Sorteio com semente: o mesmo dia sempre traz as mesmas perguntas, na mesma ordem
@@ -74,9 +79,24 @@ function embaralhar<T>(lista: T[], sorte: () => number): T[] {
   return copia;
 }
 
-export function perguntasDoDia(dia: string): (Pergunta & { ordem: number[] })[] {
-  const sorte = sorteador(dia);
-  return embaralhar(Object.values(quizData).flat(), sorte)
-    .slice(0, PERGUNTAS_POR_DIA)
-    .map((p) => ({ ...p, ordem: embaralhar(p.options.map((_, i) => i), sorte) }));
+/** Só o que a pessoa já estudou; no primeiro dia, o módulo 01 */
+function estudadas(vistos: Record<string, boolean>, licoes: Record<string, boolean>): Pergunta[] {
+  const lista = [
+    ...LICOES.filter((l) => licoes[l.id] || vistos[l.mod]).flatMap((l) => l.perguntas),
+    ...Object.entries(quizData).filter(([m]) => vistos[m]).flatMap(([, q]) => q),
+  ];
+  return lista.length >= PERGUNTAS_POR_DIA ? lista : [...LICOES.filter((l) => l.mod === '01').flatMap((l) => l.perguntas), ...quizData['01']];
+}
+
+/** Perguntas do dia: primeiro os erros que venceram, depois sorteio. Ficam gravadas até virar o dia. */
+export function missaoDoDia(d: Diario, vistos: Record<string, boolean>, licoes: Record<string, boolean>) {
+  let lista = (d.ids ?? []).map((id) => TODAS.find((p) => p.q === id)).filter((p): p is Pergunta => !!p);
+  if (lista.length !== PERGUNTAS_POR_DIA) {
+    const fila = lerRevisao();
+    const vencidas = TODAS.filter((p) => fila[p.q] && fila[p.q].dia <= d.dia);
+    const resto = embaralhar(estudadas(vistos, licoes).filter((p) => !vencidas.includes(p)), sorteador(d.dia));
+    lista = [...vencidas, ...resto].slice(0, PERGUNTAS_POR_DIA);
+    gravarDiario({ ...lerDiario(), ids: lista.map((p) => p.q) });
+  }
+  return lista.map((p) => ({ ...p, ordem: embaralhar(p.options.map((_, i) => i), sorteador(d.dia + p.q)) }));
 }

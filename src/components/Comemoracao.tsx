@@ -10,7 +10,7 @@ export default function Comemoracao({ tituloAntes }: { tituloAntes: string }) {
     <div className="comemoracao" role="status">
       {subiu ? <DoomMagia /> : totalAprovados % 2 ? <DoomChamada /> : <Guardiao tipo="automato-festa" />}
       <div>
-        <strong>{subiu ? `Novo título: ${rank.label}` : 'Lição concluída'}</strong>
+        <strong>{subiu ? `Novo título: ${rank.label}` : 'Módulo aprovado'}</strong>
         <p>Módulos aprovados: {totalAprovados}. Doom está observando.</p>
       </div>
     </div>

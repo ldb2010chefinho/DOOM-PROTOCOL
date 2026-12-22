@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { lerDiario } from '../lib/diario';
-import { modulo, proximoModulo } from '../lib/ordem';
+import { modulo, proximoPasso, passosDe, feito, OPCIONAIS } from '../lib/ordem';
+import Backup from '../components/Backup';
 import Titulo from '../components/Titulo';
 import { TRILHAS } from '../data/trilhas';
 import { useProgresso } from '../hooks/useProgresso';
@@ -12,8 +13,11 @@ import MissaoDiaria from '../components/MissaoDiaria';
 
 export default function Home() {
   const location = useLocation();
-  const { progresso, aprovados, alternarModulo } = useProgresso();
-  const [trilha, setTrilha] = useState(TRILHAS[0].id);
+  const { progresso, aprovados, licoes, alternarModulo } = useProgresso();
+  const [trilha, setTrilha] = useState(() => {
+    const num = proximoPasso(aprovados, licoes)?.mod;
+    return (TRILHAS.find((t) => num && t.modulos.includes(num)) ?? TRILHAS[0]).id;
+  });
 
   useEffect(() => { document.title = 'DOOM PROTOCOL | Instituto de Cibersegurança de Latvéria'; }, []);
 
@@ -25,10 +29,10 @@ export default function Home() {
   }, [state?.rolarPara, location.key]);
 
   const [diario, setDiario] = useState(lerDiario);
-  const proximo = proximoModulo(aprovados);
+  const proximo = proximoPasso(aprovados, licoes);
   // decidido ao abrir a página, para a tela não mudar no meio de uma resposta
   const [voltou] = useState(() =>
-    [progresso, aprovados].some((r) => Object.values(r).some(Boolean)) || diario.ofensiva > 0 || diario.escolhas.length > 0);
+    [progresso, aprovados, licoes].some((r) => Object.values(r).some(Boolean)) || diario.ofensiva > 0 || diario.escolhas.length > 0);
   const missao = <MissaoDiaria diario={diario} setDiario={setDiario} />;
 
   return (
@@ -42,8 +46,8 @@ export default function Home() {
               <Titulo prefixo="Nível: " />
             </div>
             {proximo ? (
-              <Link className="btn-primary painel-continuar" to={`/modulo/${proximo}`}>
-                Continuar: {modulo(proximo).titulo}
+              <Link className="btn-primary painel-continuar" to={proximo.rota}>
+                Continuar: {proximo.titulo}
               </Link>
             ) : (
               <p>Você passou em todos os quizzes. Faça a missão de hoje para não esquecer.</p>
@@ -56,9 +60,9 @@ export default function Home() {
         <section className="abertura" id="inicio">
           <div className="abertura-texto">
             <h1>Aprenda cibersegurança mexendo</h1>
-            <p>Do zero, com quizzes e um Linux de verdade no navegador. De graça.</p>
+            <p>Lições curtas, do zero, com um Linux de verdade no navegador. De graça.</p>
             <div className="hero-actions">
-              <Link className="btn-primary" to={`/modulo/${proximo}`}>Começar do zero</Link>
+              <Link className="btn-primary" to={proximo?.rota ?? '/licao/01-1'}>Começar do zero</Link>
               <button type="button" className="btn-quiet link-botao" onClick={abrirMaquina}>Testar o terminal</button>
             </div>
             <ol className="passos">
@@ -101,11 +105,31 @@ export default function Home() {
                   <Link className="module-card" to={`/modulo/${num}`}>
                     <span className="module-card-num">{num}</span>
                     <span className="module-card-title">{m.titulo}</span>
-                    <span className="sala-tempo">{aprovados[num] ? '◆ aprovado' : m.tempo}</span>
+                    <span className="sala-tempo">
+                      {aprovados[num] ? '◆ aprovado' : OPCIONAIS.includes(num) ? `opcional, ${m.tempo}` : m.tempo}
+                    </span>
                   </Link>
                   <button type="button" className={'module-card-check' + (lido ? ' done' : '')} aria-label={`Marcar Módulo ${num} como lido`} aria-pressed={lido} onClick={() => alternarModulo(num)}>
                     {lido ? <IconeCheck /> : null}
                   </button>
+                  {passosDe(num).length > 1 && (
+                    <ol className="caminho" aria-label={`Lições do módulo ${num}`}>
+                      {passosDe(num).map((passo) => {
+                        const pronto = feito(passo, aprovados, licoes);
+                        const agora = passo.id === proximo?.id;
+                        return (
+                          <li key={passo.id} className={pronto ? 'feita' : agora ? 'atual' : ''}>
+                            <Link to={passo.rota} aria-current={agora ? 'step' : undefined}>
+                              <i aria-hidden="true">{pronto ? '◆' : agora ? '▶' : '◇'}</i>
+                              {passo.titulo}
+                              <span className="sr-only">{pronto ? ' (feita)' : agora ? ' (atual)' : ''}</span>
+                            </Link>
+                          </li>
+                        );
+                      })}
+                      <li><Link to={`/modulo/${num}`}><i aria-hidden="true">≡</i>Ler o módulo completo</Link></li>
+                    </ol>
+                  )}
                 </li>
               );
             })}
@@ -114,6 +138,8 @@ export default function Home() {
       </section>
 
       {!voltou && missao}
+
+      <Backup />
 
       <p className="aviso-curto">
         Use estas técnicas só em máquinas suas ou com autorização escrita. Invadir sistemas é crime (art. 154-A do Código Penal).
