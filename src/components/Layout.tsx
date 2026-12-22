@@ -7,6 +7,7 @@ import BackToTop from './BackToTop';
 import Celebracao from './Celebracao';
 import Busca from './Busca';
 import Maquina from './Maquina';
+import AparicaoDoom from './AparicaoDoom';
 
 export default function Layout() {
   const [menuAberto, setMenuAberto] = useState(false);
@@ -57,6 +58,7 @@ export default function Layout() {
       <Busca aberta={buscaAberta} onFechar={fecharBusca} />
       <BackToTop />
       <Maquina />
+      <AparicaoDoom />
     </>
   );
 }

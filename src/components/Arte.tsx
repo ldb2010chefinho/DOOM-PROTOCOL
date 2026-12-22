@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import cenaDoom from '../assets/pixel/cena-doom.png';
+import cenaTrono from '../assets/pixel/cena-trono.png';
 import bandeira from '../assets/pixel/bandeira.png';
 import seloDoom from '../assets/pixel/selo-doom.png';
 import brasao from '../assets/pixel/brasao.png';
@@ -15,6 +16,14 @@ export function CenaDoom() {
   return (
     <div className="sprite cena-doom">
       <img src={cenaDoom} alt="Doctor Doom de corpo inteiro diante de um arco, entre estandartes de Latvéria" />
+    </div>
+  );
+}
+
+export function CenaTrono() {
+  return (
+    <div className="sprite cena-doom cena-trono">
+      <img src={cenaTrono} alt="A Regente de Latvéria no trono, fazendo magia" />
     </div>
   );
 }

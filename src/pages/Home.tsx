@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { MODULOS } from '../data/modulos';
 import { TRILHAS } from '../data/trilhas';
 import { useProgresso } from '../hooks/useProgresso';
-import { Guardiao } from '../components/Arte';
+import { CenaDoom } from '../components/Arte';
 import { IconeCheck } from '../components/Icones';
 import { abrirMaquina } from '../components/Maquina';
 import MissaoDiaria from '../components/MissaoDiaria';
@@ -42,11 +42,7 @@ export default function Home() {
           </div>
         </div>
         <div className="abertura-cena">
-          <button type="button" className="mini-terminal" onClick={abrirMaquina} aria-label="Abrir a máquina virtual">
-            <span className="mini-barra" aria-hidden="true"><i /><i /><i /></span>
-            <span aria-hidden="true">aluno@latveria:~$ ls -a<br />.&nbsp;&nbsp;..&nbsp;&nbsp;.segredo&nbsp;&nbsp;tarefas<br />aluno@latveria:~$ <b /></span>
-          </button>
-          <Guardiao tipo="automato" altura={170} />
+          <CenaDoom />
         </div>
       </section>
 
