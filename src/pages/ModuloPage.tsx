@@ -7,6 +7,7 @@ import ConteudoHtml from '../components/ConteudoHtml';
 import Quiz from '../components/Quiz';
 import Pager from '../components/Pager';
 import { IconeCheck } from '../components/Icones';
+import { abrirMaquina } from '../components/Maquina';
 
 export default function ModuloPage() {
   const { num } = useParams();
@@ -32,6 +33,7 @@ export default function ModuloPage() {
           <h2>{modulo.tituloCompleto}</h2>
           <span className={`section-tag ${modulo.classe}`.trim()}>{modulo.nivel}</span>
           <span className="est-time">{modulo.tempo}</span>
+          <button type="button" className="abrir-maquina" onClick={abrirMaquina}>Abrir máquina</button>
           <div className="section-progress">
             {aprovados[modulo.num] && <span className="selo-aprovado">◆ Aprovado no quiz</span>}
             <button

@@ -6,6 +6,7 @@ import Footer from './Footer';
 import BackToTop from './BackToTop';
 import Celebracao from './Celebracao';
 import Busca from './Busca';
+import Maquina from './Maquina';
 
 export default function Layout() {
   const [menuAberto, setMenuAberto] = useState(false);
@@ -41,7 +42,7 @@ export default function Layout() {
         onAlternarMenu={() => setMenuAberto((v) => !v)}
         onAbrirBusca={() => setBuscaAberta(true)}
       />
-      <div className="container">
+      <div className={'container' + (location.pathname === '/' ? ' sem-lateral' : '')}>
         {/* O overlay fica DENTRO do container: ali ele empilha abaixo da sidebar.
             Fora, o z-index do container o deixava por cima do menu e bloqueava os cliques. */}
         <div className={'sidebar-overlay' + (menuAberto ? ' open' : '')} onClick={() => setMenuAberto(false)} />
@@ -55,6 +56,7 @@ export default function Layout() {
       <Celebracao />
       <Busca aberta={buscaAberta} onFechar={fecharBusca} />
       <BackToTop />
+      <Maquina />
     </>
   );
 }

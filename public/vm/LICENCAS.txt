@@ -1,0 +1,6 @@
+Componentes da máquina virtual do site (software livre):
+- Linux 6.6.60 (GPL-2.0): https://github.com/gregkh/linux/tree/v6.6.60
+- BusyBox 1.36.1 (GPL-2.0): https://github.com/mirror/busybox/tree/1_36_1
+- v86 0.5.494 (BSD-2-Clause): https://github.com/copy/v86
+- SeaBIOS (LGPL-3.0): https://www.seabios.org/
+Como reproduzir: scripts/vm/build.sh e scripts/vm/kernel.config neste repositório.

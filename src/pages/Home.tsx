@@ -1,111 +1,100 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { MODULOS, RESUMO, TOTAL_MODULOS } from '../data/modulos';
-import { obterConteudo } from '../lib/conteudo';
-import { ativarReveal } from '../lib/reveal';
+import { MODULOS } from '../data/modulos';
+import { TRILHAS } from '../data/trilhas';
 import { useProgresso } from '../hooks/useProgresso';
-import { CenaDoom } from '../components/Arte';
+import { Guardiao } from '../components/Arte';
 import { IconeCheck } from '../components/Icones';
-import ConteudoHtml from '../components/ConteudoHtml';
+import { abrirMaquina } from '../components/Maquina';
 import MissaoDiaria from '../components/MissaoDiaria';
-
-// Card de módulo do índice
-function CartaoModulo({ num, titulo, nivel, classe }: { num: string; titulo: string; nivel: string; classe: string }) {
-  const { progresso, alternarModulo } = useProgresso();
-  const feito = !!progresso[num];
-  return (
-    <Link className="module-card" to={`/modulo/${num}`}>
-      <span className="module-card-num">{num}</span>
-      <button
-        className={'module-card-check' + (feito ? ' done' : '')}
-        aria-label={`Marcar Módulo ${num} como lido`}
-        onClick={(e) => { e.preventDefault(); e.stopPropagation(); alternarModulo(num); }}
-      >
-        {feito ? <IconeCheck /> : null}
-      </button>
-      <span className="module-card-title">{titulo}</span>
-      <span className={`section-tag ${classe}`.trim()}>{nivel}</span>
-    </Link>
-  );
-}
 
 export default function Home() {
   const location = useLocation();
-  const grade = useRef<HTMLDivElement>(null);
+  const { progresso, aprovados, alternarModulo } = useProgresso();
+  const [trilha, setTrilha] = useState(TRILHAS[0].id);
 
-  useEffect(() => {
-    document.title = 'DOOM PROTOCOL | Instituto de Cibersegurança de Latvéria';
-  }, []);
+  useEffect(() => { document.title = 'DOOM PROTOCOL | Instituto de Cibersegurança de Latvéria'; }, []);
 
-  // animação de entrada dos cards do índice
-  useEffect(() => (grade.current ? ativarReveal(grade.current, '.module-card') : undefined), []);
-
-  // Vindo do menu ou da busca: rola até a seção pedida
-  const state = location.state as { rolarPara?: string; card?: number } | null;
+  const state = location.state as { rolarPara?: string } | null;
   useEffect(() => {
     if (!state?.rolarPara) return;
     const t = setTimeout(() => document.getElementById(state.rolarPara!)?.scrollIntoView({ behavior: 'smooth' }), 80);
     return () => clearTimeout(t);
   }, [state?.rolarPara, location.key]);
 
+  // próximo passo: o primeiro módulo ainda não aprovado, na ordem das trilhas
+  const proximo = TRILHAS.flatMap((t) => t.modulos).find((n) => !aprovados[n]);
+  const comecou = Object.keys(progresso).length > 0;
+
   return (
     <>
-      <section className="hero" id="inicio">
-        <div className="hero-text">
-          <p className="hero-kicker">Reino de Latvéria · Instituto de Treinamento · Acesso restrito</p>
-          <h1>DOOM PROTOCOL</h1>
-          <div className="hero-rule" aria-hidden="true"><i /><span /></div>
-          <p className="hero-sub">Do zero ao profissional: teoria, código e projetos</p>
-          <p className="hero-desc">
-            Instituto de treinamento de cibersegurança do Reino de Latvéria. Acesso concedido apenas a súditos
-            qualificados. {TOTAL_MODULOS} protocolos que vão dos fundamentos de rede às operações de Red Team avançado.
-          </p>
+      <section className="abertura" id="inicio">
+        <div className="abertura-texto">
+          <h1>Aprenda cibersegurança mexendo</h1>
+          <p>Um Linux de verdade dentro do navegador, sem instalar nada.</p>
           <div className="hero-actions">
-            <Link className="btn-primary" to="/modulo/01">Começar pelo Módulo 01</Link>
-            <Link className="btn-quiet" to="/" state={{ rolarPara: 'modulos' }}>Ver os {TOTAL_MODULOS} protocolos</Link>
-          </div>
-          <p className="hero-facts">{TOTAL_MODULOS} módulos · teoria e prática · 15 projetos</p>
-        </div>
-        <div className="hero-visual">
-          <CenaDoom />
-        </div>
-        <div className="hero-foot">
-          <blockquote className="hero-quote">
-            “Conhecimento sem ética é apenas poder sem propósito.”<cite>— Doom</cite>
-          </blockquote>
-          <div className="alert">
-            <strong>Aviso legal:</strong> todo o conteúdo deste protocolo é destinado a ambientes autorizados,
-            laboratórios próprios e plataformas de prática (CTFs, labs de pentest). Testar sistemas sem autorização
-            explícita é crime (art. 154-A do Código Penal, criado pela Lei 12.737/2012 e agravado pela Lei 14.155/2021).
+            <button type="button" className="btn-primary" onClick={abrirMaquina}>Ligar minha máquina</button>
+            {proximo && (
+              <Link className="btn-quiet" to={`/modulo/${proximo}`}>
+                {comecou ? `Continuar no módulo ${proximo}` : 'Começar pelo módulo 01'}
+              </Link>
+            )}
           </div>
         </div>
+        <div className="abertura-cena">
+          <button type="button" className="mini-terminal" onClick={abrirMaquina} aria-label="Abrir a máquina virtual">
+            <span className="mini-barra" aria-hidden="true"><i /><i /><i /></span>
+            <span aria-hidden="true">aluno@latveria:~$ ls -a<br />.&nbsp;&nbsp;..&nbsp;&nbsp;.segredo&nbsp;&nbsp;tarefas<br />aluno@latveria:~$ <b /></span>
+          </button>
+          <Guardiao tipo="automato" altura={170} />
+        </div>
+      </section>
+
+      <section className="section" id="modulos">
+        <h2 className="titulo-simples">Escolha uma trilha</h2>
+        <div className="trilhas">
+          {TRILHAS.map((t) => {
+            const feitos = t.modulos.filter((n) => aprovados[n]).length;
+            return (
+              <button key={t.id} type="button" className={'trilha' + (t.id === trilha ? ' ativa' : '')} aria-pressed={t.id === trilha} onClick={() => setTrilha(t.id)}>
+                <img src={t.imagem} alt="" />
+                <strong>{t.nome}</strong>
+                <span>{t.frase}</span>
+                <span className="trilha-barra" role="img" aria-label={`${feitos} de ${t.modulos.length} módulos aprovados`}>
+                  <i style={{ width: (feitos / t.modulos.length) * 100 + '%' }} />
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {TRILHAS.map((t) => (
+          <ul key={t.id} className="salas" hidden={t.id !== trilha}>
+            {t.modulos.map((num) => {
+              const m = MODULOS.find((x) => x.num === num)!;
+              const lido = !!progresso[num];
+              return (
+                <li key={num}>
+                  <Link className="module-card" to={`/modulo/${num}`}>
+                    <span className="module-card-num">{num}</span>
+                    <span className="module-card-title">{m.titulo}</span>
+                    <span className="sala-tempo">{aprovados[num] ? '◆ aprovado' : m.tempo}</span>
+                  </Link>
+                  <button type="button" className={'module-card-check' + (lido ? ' done' : '')} aria-label={`Marcar Módulo ${num} como lido`} aria-pressed={lido} onClick={() => alternarModulo(num)}>
+                    {lido ? <IconeCheck /> : null}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        ))}
       </section>
 
       <MissaoDiaria />
 
-      <section className="section" id="modulos">
-        <div className="section-header">
-          <h2>Índice Geral de Protocolos</h2>
-          <span className="section-tag">{TOTAL_MODULOS} protocolos</span>
-        </div>
-        <div className="module-grid" ref={grade}>
-          {MODULOS.map((m) => (
-            <CartaoModulo key={m.num} num={m.num} titulo={m.titulo} nivel={m.nivel} classe={m.classe} />
-          ))}
-        </div>
-      </section>
-
-      <section className="section" id="resumo">
-        <div className="section-header">
-          <h2>{RESUMO.titulo}</h2>
-          <span className="section-tag gold">{RESUMO.tag}</span>
-        </div>
-        <ConteudoHtml
-          html={obterConteudo('resumo')}
-          destacarCard={state?.rolarPara === 'resumo' ? state.card : undefined}
-          chaveNavegacao={location.key}
-        />
-      </section>
+      <p className="aviso-curto">
+        Use estas técnicas só em máquinas suas ou com autorização escrita. Invadir sistemas é crime (art. 154-A do Código Penal).
+      </p>
     </>
   );
 }

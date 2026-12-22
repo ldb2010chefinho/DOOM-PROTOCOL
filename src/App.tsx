@@ -3,6 +3,7 @@ import { ProgressoProvider } from './hooks/useProgresso';
 import Layout from './components/Layout';
 import Home from './pages/Home';
 import ModuloPage from './pages/ModuloPage';
+import Glossario from './pages/Glossario';
 
 export default function App() {
   return (
@@ -10,6 +11,7 @@ export default function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
+          <Route path="glossario" element={<Glossario />} />
           <Route path="modulo/:num" element={<ModuloPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>

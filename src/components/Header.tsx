@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useProgresso } from '../hooks/useProgresso';
 import { LogoAlternada } from './Arte';
+import { abrirMaquina } from './Maquina';
 
 interface Props {
   menuAberto: boolean;
@@ -28,14 +29,14 @@ export default function Header({ menuAberto, onAlternarMenu, onAbrirBusca }: Pro
         </button>
         <div className="logo">
           <LogoAlternada />
-          DOOM PROTOCOL <span>| Instituto de Treinamento Latveriano</span>
+          <Link to="/" className="logo-link">DOOM PROTOCOL</Link>
         </div>
       </div>
 
       <ul className="nav-links">
-        <li><Link to="/" state={{ rolarPara: 'modulos' }}>Protocolos</Link></li>
-        <li><Link to="/modulo/16">Arsenal</Link></li>
-        <li><Link to="/modulo/17">Trajetória</Link></li>
+        <li><Link to="/" state={{ rolarPara: 'modulos' }}>Trilhas</Link></li>
+        <li><button type="button" onClick={abrirMaquina}>Máquina</button></li>
+        <li><Link to="/glossario">Glossário</Link></li>
       </ul>
 
       <div className="header-right">

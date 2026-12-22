@@ -649,6 +649,51 @@ def brasao():
     return t
 
 
+def trilhas():
+    """Uma ilustração 64x40 para cada trilha do site."""
+    def base():
+        im = Image.new('RGBA', (64, 40), rgb('#06140f'))
+        d = ImageDraw.Draw(im)
+        for y in range(4, 40, 6):
+            for x in range((y // 6) % 2 * 4 + 2, 64, 8):
+                d.point((x, y), fill=V2)
+        return im, d
+
+    a, d = base()  # computador com terminal
+    d.rectangle([14, 5, 49, 29], fill=A3, outline=LINHA); d.rectangle([17, 8, 46, 26], fill=VAZIO)
+    for y, x in ((11, 33), (15, 40), (19, 28)):
+        d.line([(23, y), (x, y)], fill=OLHO3)
+        d.line([(19, y - 1), (20, y), (19, y + 1)], fill=OLHO2)
+    d.rectangle([23, 23, 25, 24], fill=OLHO1)
+    d.rectangle([28, 30, 35, 33], fill=A2, outline=LINHA); d.rectangle([21, 34, 42, 36], fill=A4, outline=LINHA)
+
+    b, d = base()  # rede de nós ligados
+    nos = [(10, 10), (32, 20), (54, 9), (13, 31), (52, 31)]
+    for p in (nos[0], nos[2], nos[3], nos[4]):
+        d.line([p, nos[1]], fill=V5, width=1)
+    for i, (x, y) in enumerate(nos):
+        r = 7 if i == 1 else 4
+        d.ellipse([x - r, y - r, x + r, y + r], fill=A3, outline=LINHA)
+        d.ellipse([x - r + 2, y - r + 2, x + r - 2, y + r - 2], fill=OLHO2 if i == 1 else OU2)
+    for p in ((21, 15), (43, 14), (42, 26)):
+        d.rectangle([p[0], p[1], p[0] + 1, p[1] + 1], fill=OLHO1)
+
+    c, d = base()  # cadeado e chave
+    d.arc([12, 4, 30, 24], 180, 360, fill=A5, width=3); d.line([(13, 14), (13, 18)], fill=A5, width=3); d.line([(28, 14), (28, 18)], fill=A5, width=3)
+    d.rectangle([9, 17, 33, 35], fill=OU2, outline=LINHA); d.line([(11, 19), (31, 19)], fill=OU3)
+    d.ellipse([19, 22, 23, 26], fill=LINHA); d.rectangle([20, 26, 22, 30], fill=LINHA)
+    d.ellipse([39, 14, 51, 26], outline=A5, width=3); d.rectangle([50, 19, 61, 21], fill=A5); d.rectangle([55, 22, 57, 26], fill=A5); d.rectangle([59, 22, 61, 25], fill=A5)
+
+    e, d = base()  # radar
+    for r, cor in ((17, V4), (11, V5), (5, V6)):
+        d.ellipse([32 - r, 20 - r, 32 + r, 20 + r], outline=cor)
+    d.line([(32, 3), (32, 37)], fill=V3); d.line([(15, 20), (49, 20)], fill=V3)
+    d.polygon([(32, 20), (44, 8), (48, 15)], fill=V5); d.line([(32, 20), (44, 8)], fill=OLHO1)
+    for x, y, cor in ((41, 15, OLHO2), (23, 26, OU2), (25, 12, VM2)):
+        d.rectangle([x, y, x + 2, y + 2], fill=cor)
+    return {'base': a, 'web': b, 'ataque': c, 'defesa': e}
+
+
 if __name__ == '__main__':
     SAIDA.mkdir(parents=True, exist_ok=True)
     cena().save(SAIDA / 'cena-doom.png', optimize=True)
@@ -670,6 +715,8 @@ if __name__ == '__main__':
         peca = cabeca.resize((80 * escala, 80 * escala), Image.NEAREST)
         icone.alpha_composite(peca, ((lado - peca.width) // 2, (lado - peca.height) // 2))
         icone.save(publico / f'icone-{lado}.png', optimize=True)
+    for nome, im in trilhas().items():
+        im.save(SAIDA / f'trilha-{nome}.png', optimize=True)
     plana = bandeira_plana()
     tira([bandeira_quadro(q, plana) for q in range(Q)]).save(SAIDA / 'bandeira.png', optimize=True)
     selo_doom().save(SAIDA / 'selo-doom.png', optimize=True)

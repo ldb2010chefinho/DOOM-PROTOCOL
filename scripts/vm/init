@@ -1,0 +1,49 @@
+#!/bin/sh
+# Primeiro programa da máquina: monta o sistema, prepara os desafios e abre o terminal.
+export PATH=/bin:/sbin:/usr/bin:/usr/sbin
+/bin/busybox --install -s
+mount -t proc proc /proc
+mount -t sysfs sys /sys
+mount -t devtmpfs dev /dev 2>/dev/null
+hostname latveria
+ifconfig lo 127.0.0.1 up
+
+H=/home/aluno
+mkdir -p $H/tarefas /var/log /tmp
+chmod 1777 /tmp
+
+# 1. arquivo escondido
+echo "DP{arquivo_oculto}" > $H/.segredo
+echo "Nem tudo que existe aparece no ls." > $H/leia-me.txt
+
+# 2. log com um ataque de força bruta (IPs de faixas reservadas para exemplos)
+{
+  echo "Mar 03 02:10:11 latveria sshd: Accepted password for aluno from 192.0.2.10"
+  i=0
+  while [ $i -lt 14 ]; do
+    echo "Mar 03 02:14:$((10 + i)) latveria sshd: Failed password for root from 203.0.113.66"
+    i=$((i + 1))
+  done
+  echo "Mar 03 02:20:01 latveria sshd: Failed password for aluno from 198.51.100.7"
+  echo "Mar 03 02:21:40 latveria sshd: Accepted password for aluno from 198.51.100.7"
+  echo "Mar 03 02:30:09 latveria sshd: Accepted password for root from 203.0.113.66"
+} > /var/log/auth.log
+
+# 3. script sem permissão de execução
+printf '#!/bin/sh\necho "DP{agora_executa}"\n' > $H/tarefas/relatorio.sh
+
+# 4. processo suspeito rodando
+printf '#!/bin/sh\nwhile true; do sleep 30; done\n' > /tmp/.minerador
+chmod +x /tmp/.minerador
+/tmp/.minerador &
+
+# 5. serviço escondido numa porta local
+( while true; do echo "DP{porta_aberta}" | nc -l -p 4444 >/dev/null 2>&1; done ) &
+
+chown -R 1000:1000 $H
+chmod 644 $H/tarefas/relatorio.sh /var/log/auth.log
+
+[ -n "$doom_cols" ] && stty cols "$doom_cols" rows "$doom_rows"
+clear
+cat /etc/motd
+while true; do setsid cttyhack su - aluno; done

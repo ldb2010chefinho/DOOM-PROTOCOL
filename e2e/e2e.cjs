@@ -4,17 +4,27 @@ const sem=t=>(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase
 const S=process.env.E2E_SHOTS||require('os').tmpdir();
 const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
 (async()=>{
-  const b=await chromium.launch(); const ctx=await b.newContext({viewport:{width:1280,height:900}}); const p=await ctx.newPage();
-  const errs=[]; p.on('pageerror',e=>errs.push('PAGEERR '+e.message)); p.on('console',m=>{ if(m.type()==='error'&&!/ERR_|net::|Failed to load resource/.test(m.text())) errs.push('CONSOLE '+m.text()); });
+  const b=await chromium.launch();
+  const errs=[];
   const ok=(n,c,x='')=>console.log((c?'PASS':'FAIL')+'  '+n+(x?'  '+x:''));
   const fonte=fs.readFileSync(path.join(__dirname,'../src/data/quiz.ts'),'utf8');
   const quiz=new Function('return '+fonte.slice(fonte.indexOf('= {')+2).replace(/;\s*$/,''))();
-  // as alternativas são embaralhadas: clica pelo texto. erradas = quantas responder errado
-  const responder=async(mod,erradas=0)=>{ for(let q=0;q<quiz[mod].length;q++){ const x=quiz[mod][q];
-    const alvo=x.options[q<erradas?(x.correct+1)%4:x.correct];
-    await p.locator('.quiz-card .quiz-question').nth(q).locator('.quiz-option').filter({has:p.getByText(alvo,{exact:true})}).click(); } };
+  const nums=['01','01L',...Array.from({length:16},(_,i)=>String(i+2).padStart(2,'0'))];
+  nums.splice(nums.indexOf('07'),0,'06H');
+  // cada parte tem navegador limpo (contexto próprio), então todas rodam ao mesmo tempo
+  const parte=async(nome,fn)=>{
+    const ctx=await b.newContext({viewport:{width:1280,height:900}}); const p=await ctx.newPage();
+    p.on('pageerror',e=>errs.push('PAGEERR '+e.message)); p.on('console',m=>{ if(m.type()==='error'&&!/ERR_|net::|Failed to load resource/.test(m.text())) errs.push('CONSOLE '+m.text()); });
+    // as alternativas são embaralhadas: clica pelo texto. erradas = quantas responder errado
+    const responder=async(mod,erradas=0)=>{ for(let q=0;q<quiz[mod].length;q++){ const x=quiz[mod][q];
+      const alvo=x.options[q<erradas?(x.correct+1)%4:x.correct];
+      await p.locator('.quiz-card .quiz-question').nth(q).locator('.quiz-option').filter({has:p.getByText(alvo,{exact:true})}).click(); } };
+    try { await fn(p,responder,ctx); } catch(e){ ok('parte '+nome+' terminou',false,e.message.slice(0,300)); process.exitCode=1; }
+    await ctx.close(); };
+  await Promise.all([
+  parte('home',async p=>{
   await p.goto(U); await p.waitForTimeout(2800);
-  ok('home: cena do Doom e bandeira carregadas', await p.evaluate(()=>['.cena-doom img','.bandeira img'].every(q=>document.querySelector(q)?.naturalWidth>0)));
+  ok('home: ilustrações das 4 trilhas carregadas', await p.evaluate(()=>[...document.querySelectorAll('.trilha img')].filter(i=>i.naturalWidth>0).length===4));
   // missão diária: 3 perguntas, sequência de 1 dia e nada se perde ao recarregar
   for(let i=0;i<3;i++){ await p.locator('.missao .quiz-option').first().click(); await p.locator('.missao .quiz-submit-btn').click(); }
   ok('missão diária: cumprida e sequência de 1 dia', /Sequência: 1 dia/.test(await p.textContent('.missao .section-tag')) && /3\/3/.test(await p.textContent('.tarefas')));
@@ -24,14 +34,15 @@ const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
   ok('home: 19 cards de módulo', (await p.locator('.module-card').count())===19);
   ok('home: sidebar 20 links', (await p.locator('.sidebar-nav a').count())===20);
   ok('home: rank Súdito', sem(await p.textContent('.clearance-rank'))==='sudito');
-  ok('home: glossário (resumo) com tabela', (await p.locator('#resumo table tr').count())>10);
+  await p.goto(U+'#/glossario'); await p.waitForTimeout(500);
+  ok('glossário com tabela', (await p.locator('#resumo table tr').count())>10);
+  await p.goto(U); await p.waitForTimeout(500);
   await p.screenshot({path:S+'/r_home.png'});
-
+  }),
+  parte('módulos',async(p,_r,ctx)=>{
   // todos os módulos: nº de cards e quiz batem com o original
   let bad=[];
-  const nums=['01','01L',...Array.from({length:16},(_,i)=>String(i+2).padStart(2,'0'))];
-  nums.splice(nums.indexOf('07'),0,'06H');
-  for(const n of nums.slice(1)){ await p.goto(U+'#/modulo/'+n); await p.waitForTimeout(150);
+  for(const n of nums){ await p.goto(U+'#/modulo/'+n); await p.waitForTimeout(150);
     const r=await p.evaluate(()=>({cards:document.querySelectorAll('.card:not(.quiz-card)').length, quiz:document.querySelectorAll('.quiz-question').length, h2:document.querySelector('.section-header h2')?.textContent}));
     if(r.cards!==meta['mod'+n].cards || r.quiz!==5 || sem(r.h2)!==sem(meta['mod'+n].titulo)) bad.push([n,r]); }
   ok('19 módulos: cards, quiz (5 perguntas) e título conferem', bad.length===0, JSON.stringify(bad));
@@ -39,7 +50,8 @@ const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
   // realce de código e botão de copiar
   await p.goto(U+'#/modulo/06'); await p.waitForTimeout(400);
   ok('mod06: código com realce (hljs) e botão copiar', (await p.locator('pre code.hljs').count())>0 && (await p.locator('.copy-btn').count())>0, 'pre='+await p.locator('pre').count()+' hljs='+await p.locator('pre code.hljs').count());
-
+  }),
+  parte('quiz e busca',async(p,responder)=>{
   // navegação + quiz
   await p.goto(U); await p.waitForTimeout(500);
   await p.click('.module-card[href$="/modulo/01"]'); await p.waitForTimeout(400);
@@ -79,20 +91,21 @@ const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
   await p.keyboard.press('ArrowDown'); await p.keyboard.press('Enter'); await p.waitForTimeout(900);
   ok('busca "nmap" leva a um módulo de pentest', /modulo\/0[89]|modulo\/1\d/.test(p.url()), p.url());
   await p.keyboard.press('Control+k'); await p.waitForTimeout(250); await p.keyboard.type('CVSS'); await p.waitForTimeout(300); await p.keyboard.press('Enter'); await p.waitForTimeout(900);
-  ok('busca no glossário volta ao índice', p.url().endsWith('#/') || p.url().endsWith('/DOOM-PROTOCOL/#/'), p.url());
+  ok('busca no glossário abre /glossario', p.url().endsWith('#/glossario'), p.url());
   await p.keyboard.press('Control+k'); await p.keyboard.press('Escape'); await p.waitForTimeout(150);
   ok('Esc fecha a busca', (await p.locator('.search-overlay.open').count())===0);
 
   // header: links
-  await p.click('.nav-links a:has-text("Arsenal")'); await p.waitForTimeout(300);
-  ok('header "Arsenal" -> módulo 16', p.url().endsWith('/modulo/16'));
-  await p.click('.nav-links a:has-text("Protocolos")'); await p.waitForTimeout(1200);
-  ok('header "Protocolos" -> índice rolando até a grade', p.url().endsWith('#/') && (await p.evaluate(()=>document.querySelector('#modulos').getBoundingClientRect().top))<300);
+  await p.click('.nav-links a:has-text("Glossário")'); await p.waitForTimeout(300);
+  ok('header "Glossário"', p.url().endsWith('#/glossario'));
+  await p.click('.nav-links a:has-text("Trilhas")'); await p.waitForTimeout(1200);
+  ok('header "Trilhas" -> home rolando até as trilhas', p.url().endsWith('#/') && (await p.evaluate(()=>document.querySelector('#modulos').getBoundingClientRect().top))<300);
   // rota inválida
   await p.goto(U+'#/modulo/99'); await p.waitForTimeout(300); ok('módulo inexistente volta ao índice', p.url().endsWith('#/'));
-
-  // celebração com os 17
-  await p.goto(U); await p.waitForTimeout(300);
+  }),
+  parte('celebração',async(p,responder)=>{
+  // celebração (o menu lateral só existe nas páginas de módulo)
+  await p.goto(U+'#/modulo/01'); await p.waitForTimeout(300);
   for(const n of nums){ const chk=p.locator(`.sidebar-nav .mod-check[aria-label*="Módulo ${n} "]`); if(!(await chk.evaluate(e=>e.classList.contains('done')))) await chk.click(); }
   await p.waitForTimeout(300);
   ok('marcar tudo como lido não dá o título', sem(await p.textContent('.clearance-rank'))==='sudito');
@@ -105,16 +118,15 @@ const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
   // reset
   p.once('dialog',d=>d.accept()); await p.click('.reset-progress-btn'); await p.waitForTimeout(300);
   ok('reset zera tudo (0/17 + storage limpo)', (await p.textContent('.overall-progress-label span:last-child'))==='0/19' && (await p.evaluate(()=>localStorage.getItem('doomProtocol.progressoModulos.v1')))===null);
-
-  // mobile
-  const m=await ctx.newPage(); await m.setViewportSize({width:390,height:800}); await m.goto(U); await m.waitForTimeout(600);
+  }),
+  parte('celular',async m=>{ await m.setViewportSize({width:390,height:800}); await m.goto(U); await m.waitForTimeout(600);
   ok('mobile: menu fechado de início', (await m.locator('.sidebar.open').count())===0);
   await m.click('.menu-toggle'); await m.waitForTimeout(300);
   ok('mobile: hambúrguer abre a sidebar', (await m.locator('.sidebar.open').count())===1);
   await m.click('.sidebar-nav a:has-text("Módulo 03")'); await m.waitForTimeout(400);
   ok('mobile: navegar fecha o menu', (await m.locator('.sidebar.open').count())===0 && m.url().endsWith('/modulo/03'));
   await m.screenshot({path:S+'/r_mobile.png'});
-
-  await p.goto(U+'#/modulo/03'); await p.waitForTimeout(900); await p.screenshot({path:S+'/r_mod.png'});
+  }),
+  ]);
   console.log('ERROS DE JS:', errs.length?errs:'nenhum'); await b.close();
 })();
