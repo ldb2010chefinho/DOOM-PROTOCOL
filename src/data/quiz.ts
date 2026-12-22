@@ -87,7 +87,7 @@ export const quizData: Record<string, Pergunta[]> = {
     { q: "Para que serve guardar hashes dos arquivos importantes do sistema?", options: ["Detectar alterações comparando depois", "Economizar espaço", "Acelerar o boot", "Esconder os arquivos"], correct: 0, explain: "Se o hash mudou, o conteúdo mudou." }
   ],
   "10": [
-    { q: "No Password Manager do curso, qual técnica derivou a chave a partir da senha mestre?", options: ["MD5 simples", "PBKDF2", "Base64", "ROT13"], correct: 1, explain: "PBKDF2HMAC deriva uma chave criptográfica forte a partir da senha mestre e de um salt." },
+    { q: "Você está criando um cofre de senhas. O que usar para transformar a senha mestra em chave?", options: ["MD5 simples", "PBKDF2", "Base64", "ROT13"], correct: 1, explain: "PBKDF2HMAC deriva uma chave criptográfica forte a partir da senha mestre e de um salt." },
     { q: "No Scanner de Portas com threads, o que evita condição de corrida na lista de resultados?", options: ["Um dicionário comum", "threading.Lock", "Uma fila FIFO manual", "Nada, threads não competem"], correct: 1, explain: "O threading.Lock garante que apenas uma thread por vez escreva na lista compartilhada." },
     { q: "No cofre de senhas, por que cifrar o arquivo inteiro?", options: ["Senha errada não abre e nada fica legível", "Para o arquivo ficar menor", "Para não precisar de senha mestre", "Para abrir mais rápido"], correct: 0, explain: "Nomes de serviços e usuários também são dados sensíveis." },
     { q: "Onde você deve testar o script de firewall pela primeira vez?", options: ["Numa máquina virtual de laboratório", "No servidor da empresa", "No roteador de casa", "Num computador de um amigo"], correct: 0, explain: "Um erro de regra pode cortar o seu próprio acesso." },
