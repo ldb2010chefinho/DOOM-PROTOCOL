@@ -18,7 +18,7 @@ function CartaoModulo({ num, titulo, nivel, classe }: { num: string; titulo: str
       <span className="module-card-num">{num}</span>
       <button
         className={'module-card-check' + (feito ? ' done' : '')}
-        aria-label={`Marcar Módulo ${num} como concluído`}
+        aria-label={`Marcar Módulo ${num} como lido`}
         onClick={(e) => { e.preventDefault(); e.stopPropagation(); alternarModulo(num); }}
       >
         {feito ? <IconeCheck /> : null}

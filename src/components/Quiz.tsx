@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { quizData } from '../data/quiz';
 import { useProgresso } from '../hooks/useProgresso';
 import { registrarCheckpoint } from '../lib/diario';
@@ -8,23 +8,33 @@ const APROVACAO_MINIMA = 0.7; // 70% de acertos libera o módulo
 
 export default function Quiz({ mod }: { mod: string }) {
   const perguntas = quizData[mod];
-  const { respostas, definirResposta, concluirModulo, limparQuiz } = useProgresso();
+  const { respostas, definirResposta, aprovarModulo, limparQuiz } = useProgresso();
   const [corrigido, setCorrigido] = useState(false);
+  const [tentativa, setTentativa] = useState(0);
+
+  // ordem das alternativas sorteada a cada tentativa (o que se salva é o índice original)
+  const ordens = useMemo(
+    () => (perguntas ?? []).map((p) => p.options.map((_, i) => ({ i, k: Math.random() })).sort((a, b) => a.k - b.k).map((x) => x.i)),
+    [perguntas, tentativa],
+  );
 
   if (!perguntas) return null;
 
-  const marcadas = respostas[mod] ?? new Array<number | null>(perguntas.length).fill(null);
+  const marcadas = perguntas.map((_, i) => respostas[mod]?.[i] ?? null);
+  const respondidas = marcadas.filter((m) => m !== null).length;
+  const completo = respondidas === perguntas.length;
   const acertos = perguntas.filter((p, i) => marcadas[i] === p.correct).length;
   const passou = acertos / perguntas.length >= APROVACAO_MINIMA;
 
   function corrigir() {
     setCorrigido(true);
     registrarCheckpoint();
-    if (passou) concluirModulo(mod); // passar no checkpoint conclui o módulo
+    if (passou) aprovarModulo(mod); // passar no checkpoint aprova o módulo
   }
 
   function refazer() {
     limparQuiz(mod);
+    setTentativa((t) => t + 1);
     setCorrigido(false);
   }
 
@@ -36,7 +46,8 @@ export default function Quiz({ mod }: { mod: string }) {
           <div key={qi} className="quiz-question" role="radiogroup" aria-label={`${qi + 1}. ${p.q}`}>
             <div className="quiz-question-text">{qi + 1}. {p.q}</div>
             <div className="quiz-options">
-              {p.options.map((opcao, oi) => {
+              {ordens[qi].map((oi) => {
+                const opcao = p.options[oi];
                 const escolhida = marcadas[qi] === oi;
                 let classe = 'quiz-option';
                 if (escolhida) classe += ' selected';
@@ -66,8 +77,8 @@ export default function Quiz({ mod }: { mod: string }) {
           </div>
         ))}
 
-        <button type="button" className="quiz-submit-btn" disabled={corrigido} onClick={corrigir}>
-          Verificar respostas
+        <button type="button" className="quiz-submit-btn" disabled={corrigido || !completo} onClick={corrigir}>
+          {completo || corrigido ? 'Verificar respostas' : `Responda todas (${respondidas}/${perguntas.length})`}
         </button>
 
         {corrigido && (
