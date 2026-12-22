@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import Mascara from './Mascara';
 import Header from './Header';
 import Sidebar from './Sidebar';
 import Footer from './Footer';
@@ -37,7 +36,6 @@ export default function Layout() {
 
   return (
     <>
-      <Mascara />
       <Header
         menuAberto={menuAberto}
         onAlternarMenu={() => setMenuAberto((v) => !v)}

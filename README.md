@@ -339,3 +339,7 @@ Permitido para:
 Desenvolvido para estudos utilizando Inteligência Artificial como ferramenta de apoio.
 
 </div>
+
+## Arte em pixel
+
+O Doom, a bandeira, o logo e o favicon são desenhados por `scripts/pixel-art.py` (Python + Pillow) e salvos em `src/assets/pixel/`. Para mudar a arte, edite o script e rode `python3 scripts/pixel-art.py`.
