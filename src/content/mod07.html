@@ -33,12 +33,15 @@
             fetch("/api/login", {
                 method: "POST",
                 headers: {"Content-Type": "application/json"},
+                credentials: "same-origin",
                 body: JSON.stringify({usuario: user, senha: pass})
             })
             .then(r =&gt; r.json())
             .then(data =&gt; {
-                if (data.token) {
-                    localStorage.setItem("jwt", data.token);
+                // O servidor responde com o token em um cookie:
+                //   Set-Cookie: sessao=...; HttpOnly; Secure; SameSite=Strict
+                // Nunca guarde o token no localStorage: qualquer XSS consegue ler.
+                if (data.ok) {
                     window.location.href = "/dashboard";
                 } else {
                     document.getElementById("msg").innerText = "Login invalido";
@@ -51,21 +54,21 @@
       </div>
 
 <div class="card">
-        <h3>7.2 OWASP TOP 10 (2021)</h3>
+        <h3>7.2 OWASP TOP 10 (2025)</h3>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Rank</th><th>Vulnerabilidade</th><th>Descricao</th></tr></thead>
             <tbody>
-              <tr><td>A01</td><td>Broken Access Control</td><td>Acesso indevido a recursos restritos</td></tr>
-              <tr><td>A02</td><td>Cryptographic Failures</td><td>Falhas em criptografia de dados sensiveis</td></tr>
-              <tr><td>A03</td><td>Injection</td><td>SQL, NoSQL, OS command, LDAP injection</td></tr>
-              <tr><td>A04</td><td>Insecure Design</td><td>Falhas de design arquitetural</td></tr>
-              <tr><td>A05</td><td>Security Misconfiguration</td><td>Configuracoes padrao inseguras</td></tr>
-              <tr><td>A06</td><td>Vulnerable Components</td><td>Componentes desatualizados</td></tr>
-              <tr><td>A07</td><td>Auth Failures</td><td>Falhas em autenticacao e sessao</td></tr>
-              <tr><td>A08</td><td>Data Integrity Failures</td><td>Falhas em integridade de dados</td></tr>
-              <tr><td>A09</td><td>Logging Failures</td><td>Falta de logs e monitoramento</td></tr>
-              <tr><td>A10</td><td>SSRF</td><td>Server-Side Request Forgery</td></tr>
+              <tr><td>A01</td><td>Broken Access Control</td><td>Acesso indevido a recursos restritos (inclui SSRF)</td></tr>
+              <tr><td>A02</td><td>Security Misconfiguration</td><td>Configuracoes inseguras</td></tr>
+              <tr><td>A03</td><td>Software Supply Chain Failures</td><td>Dependencias, build ou distribuicao comprometidos</td></tr>
+              <tr><td>A04</td><td>Cryptographic Failures</td><td>Falhas na protecao de dados sensiveis</td></tr>
+              <tr><td>A05</td><td>Injection</td><td>SQL, comandos do sistema, XSS</td></tr>
+              <tr><td>A06</td><td>Insecure Design</td><td>Falhas de arquitetura</td></tr>
+              <tr><td>A07</td><td>Authentication Failures</td><td>Falhas em login e sessao</td></tr>
+              <tr><td>A08</td><td>Software or Data Integrity Failures</td><td>Codigo ou dados aceitos sem verificacao</td></tr>
+              <tr><td>A09</td><td>Security Logging &amp; Alerting Failures</td><td>Falta de registro e de alerta</td></tr>
+              <tr><td>A10</td><td>Mishandling of Exceptional Conditions</td><td>Erros e situacoes anormais mal tratados</td></tr>
             </tbody>
           </table>
         </div>
@@ -107,7 +110,10 @@ csrf_token = secrets.token_urlsafe(32)
 
 # Verificar no servidor
 def processar_requisicao(request):
-    if request.form.get("csrf_token") != session.get("csrf_token"):
+    enviado = request.form.get("csrf_token")
+    esperado = session.get("csrf_token")
+    # faltando qualquer um dos dois, recusa (None == None passaria!)
+    if not enviado or not esperado or not secrets.compare_digest(enviado, esperado):
         return "CSRF detectado!", 403</code></pre>
       </div>
 

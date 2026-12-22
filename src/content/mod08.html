@@ -46,7 +46,7 @@ nmap -p- 192.168.1.1
 # Scan com deteccao de SO e versoes
 nmap -A 192.168.1.1
 
-# Scan silencioso (SYN)
+# Scan SYN (menos registro na aplicacao, mas um IDS detecta)
 nmap -sS 192.168.1.1
 
 # Scan UDP
@@ -58,7 +58,7 @@ nmap 192.168.1.0/24
 # Scan com scripts NSE (vuln scan)
 nmap --script vuln 192.168.1.1
 
-# Scan rapido das top 1000 portas
+# Scan rapido (top 100 portas)
 nmap -F 192.168.1.1
 
 # Output em todos formatos
