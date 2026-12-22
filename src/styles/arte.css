@@ -165,10 +165,10 @@ pre::before { right: 76px; }
 @media (max-width: 480px) { .aparicao .cena-doom { width: 96px; } }
 
 /* ---------- O trono ---------- */
-.cena-trono { position: relative; width: 360px; max-width: 100%; line-height: 0; border: 2px solid var(--ouro-suave); border-radius: 6px; overflow: hidden; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55); }
-.cena-trono img { width: 100%; height: auto; }
+.cena-trono { position: relative; width: 340px; max-width: 100%; line-height: 0; border: 2px solid var(--ouro-suave); border-radius: 6px; overflow: hidden; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55); }
+.cena-trono img { width: 100%; height: auto; image-rendering: pixelated; }
 /* a magia no chão respira */
-.cena-trono::after { content: ''; position: absolute; inset: 72% 0 0; background: radial-gradient(60% 60% at 50% 40%, rgba(77, 255, 99, 0.45), transparent); mix-blend-mode: screen; animation: magia 3.2s ease-in-out infinite; }
+.cena-trono::after { content: ''; position: absolute; inset: 80% 0 0; background: radial-gradient(60% 60% at 50% 40%, rgba(77, 255, 99, 0.45), transparent); mix-blend-mode: screen; animation: magia 3.2s ease-in-out infinite; }
 @keyframes magia { 0%, 100% { opacity: 0.15; } 50% { opacity: 1; } }
 .aparicao .cena-trono { width: 190px; flex-shrink: 0; }
 @media (max-width: 480px) { .aparicao .cena-trono { width: 130px; } }
