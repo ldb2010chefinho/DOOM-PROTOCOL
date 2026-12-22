@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useProgresso } from '../hooks/useProgresso';
 import { Logo } from './Arte';
-import { abrirMaquina } from './Maquina';
+import Navegacao from './Navegacao';
 import Titulo from './Titulo';
 
 interface Props {
@@ -34,11 +34,7 @@ export default function Header({ menuAberto, onAlternarMenu, onAbrirBusca }: Pro
         </div>
       </div>
 
-      <ul className="nav-links">
-        <li><Link to="/" state={{ rolarPara: 'modulos' }}>Trilhas</Link></li>
-        <li><button type="button" onClick={abrirMaquina}>Máquina</button></li>
-        <li><Link to="/glossario">Glossário</Link></li>
-      </ul>
+      <Navegacao className="nav-links" />
 
       <div className="header-right">
         <button className="search-trigger" aria-label="Buscar conteúdo (Ctrl+K)" onClick={onAbrirBusca}>

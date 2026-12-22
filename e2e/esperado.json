@@ -1,98 +1,98 @@
 {
  "mod02": {
-  "titulo": "Módulo 02 — Hardware e Arquitetura",
+  "titulo": "Hardware e Arquitetura",
   "cards": 4
  },
  "mod03": {
-  "titulo": "Módulo 03 — Sistemas Operacionais",
+  "titulo": "Sistemas Operacionais",
   "cards": 5
  },
  "mod04": {
-  "titulo": "Módulo 04 — Redes de Computadores",
+  "titulo": "Redes de Computadores",
   "cards": 7
  },
  "mod05": {
-  "titulo": "Módulo 05 — Programação para Segurança",
+  "titulo": "Programação para Segurança",
   "cards": 4
  },
  "mod06": {
-  "titulo": "Módulo 06 — Python Completo para Segurança",
+  "titulo": "Python Completo para Segurança",
   "cards": 5
  },
  "mod07": {
-  "titulo": "Módulo 07 — Segurança Web",
+  "titulo": "Segurança Web",
   "cards": 5
  },
  "mod08": {
-  "titulo": "Módulo 08 — Ethical Hacking e Pentest",
+  "titulo": "Ethical Hacking e Pentest",
   "cards": 4
  },
  "mod09": {
-  "titulo": "Módulo 09 — Linux Avançado para Segurança",
+  "titulo": "Linux Avançado para Segurança",
   "cards": 2
  },
  "mod10": {
-  "titulo": "Módulo 10 — Projetos Práticos de Programação",
+  "titulo": "Projetos Práticos de Programação",
   "cards": 5
  },
  "mod11": {
-  "titulo": "Módulo 11 — Banco de Dados & SQL",
+  "titulo": "Banco de Dados & SQL",
   "cards": 2
  },
  "mod12": {
-  "titulo": "Módulo 12 — Criptografia Aplicada",
+  "titulo": "Criptografia Aplicada",
   "cards": 3
  },
  "mod13": {
-  "titulo": "Módulo 13 — Cloud Security",
+  "titulo": "Cloud Security",
   "cards": 3
  },
  "mod14": {
-  "titulo": "Módulo 14 — Blue Team & SOC",
+  "titulo": "Blue Team & SOC",
   "cards": 9
  },
  "mod15": {
-  "titulo": "Módulo 15 — Red Team Avançado",
+  "titulo": "Red Team Avançado",
   "cards": 5
  },
  "mod16": {
-  "titulo": "Módulo 16 — Projetos Completos (Checklist Profissional)",
+  "titulo": "Projetos Completos (Checklist Profissional)",
   "cards": 4
  },
  "mod17": {
-  "titulo": "Módulo 17 — Roadmap de Carreira",
+  "titulo": "Roadmap de Carreira",
   "cards": 5
  },
  "mod01": {
-  "titulo": "Módulo 01 — Fundamentos de Cibersegurança",
+  "titulo": "Fundamentos de Cibersegurança",
   "cards": 7
  },
  "mod01L": {
-  "titulo": "Módulo 01L — Monte seu Laboratório",
+  "titulo": "Monte seu Laboratório",
   "cards": 8
  },
  "mod06H": {
-  "titulo": "Módulo 06H — Como a Web Funciona: HTTP",
+  "titulo": "Como a Web Funciona: HTTP",
   "cards": 9
  },
  "mod14R": {
-  "titulo": "Módulo 14R — Resposta a Incidentes",
+  "titulo": "Resposta a Incidentes",
   "cards": 4
  },
  "mod14P": {
-  "titulo": "Módulo 14P — Phishing e E-mail",
+  "titulo": "Phishing e E-mail",
   "cards": 4
  },
  "mod14W": {
-  "titulo": "Módulo 14W — Windows e Active Directory",
+  "titulo": "Windows e Active Directory",
   "cards": 4
  },
  "mod18": {
-  "titulo": "Módulo 18 — Vulnerabilidades e GRC",
+  "titulo": "Vulnerabilidades e GRC",
   "cards": 4
  },
  "mod19": {
-  "titulo": "Módulo 19 — Identidade e Segurança em IA",
+  "titulo": "Identidade e Segurança em IA",
   "cards": 3
  }
 }

@@ -12,7 +12,7 @@
       </div>
 
 <div class="card">
-        <h3>1. O que você precisa</h3>
+        <h3>O que você precisa</h3>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Item</th><th>Para quê</th></tr></thead>
@@ -29,7 +29,7 @@
       </div>
 
 <div class="card">
-        <h3>2. Criar as máquinas</h3>
+        <h3>Criar as máquinas</h3>
         <ol class="content-list">
           <li>Instale o VirtualBox.</li>
           <li>Baixe a imagem do Kali para VirtualBox, extraia e abra o arquivo <code>.vbox</code>. Usuário e senha iniciais: <code>kali</code> / <code>kali</code>. Troque a senha.</li>
@@ -40,7 +40,7 @@
       </div>
 
 <div class="card">
-        <h3>3. Rede isolada</h3>
+        <h3>Rede isolada</h3>
         <p>A rede <strong>somente de hospedeiro</strong> (Host-only) deixa as máquinas virtuais conversarem entre si e com o seu computador, mas sem internet.</p>
         <ol class="content-list">
           <li>Em <strong>Arquivo → Ferramentas → Gerenciador de Rede</strong>, crie uma rede somente de hospedeiro e ligue o servidor DHCP (quem distribui os IPs).</li>
@@ -51,7 +51,7 @@
       </div>
 
 <div class="card">
-        <h3>4. Testar o isolamento</h3>
+        <h3>Testar o isolamento</h3>
         <p>No Metasploitable, descubra o IP:</p>
         <pre data-lang="bash"><code class="language-bash">ip a        # ou: ifconfig</code></pre>
         <p>No Kali, confirme que o alvo responde. Troque pelo IP que apareceu:</p>
@@ -63,7 +63,7 @@
       </div>
 
 <div class="card">
-        <h3>5. Snapshot: o botão de voltar no tempo</h3>
+        <h3>Snapshot: o botão de voltar no tempo</h3>
         <p>Um <strong>snapshot</strong> guarda o estado da máquina. Quebrou algo? Restaure.</p>
         <ol class="content-list">
           <li>Com a máquina desligada, abra a lista de snapshots dela e clique em <strong>Criar</strong>.</li>
@@ -73,7 +73,7 @@
       </div>
 
 <div class="card">
-        <h3>6. Erros comuns</h3>
+        <h3>Erros comuns</h3>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Sintoma</th><th>O que verificar</th></tr></thead>
@@ -88,7 +88,7 @@
       </div>
 
 <div class="card">
-        <h3>7. Exercícios</h3>
+        <h3>Exercícios</h3>
         <p><strong>A.</strong> Crie um arquivo no Metasploitable, restaure o snapshot e veja o que acontece. Explique com suas palavras.</p>
         <details><summary>Dica</summary><p>Compare o momento em que o snapshot foi feito com o momento em que o arquivo nasceu.</p></details>
         <p><strong>B.</strong> Anote 3 portas abertas do alvo e pesquise para que serve cada serviço.</p>

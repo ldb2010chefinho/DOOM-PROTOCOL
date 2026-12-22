@@ -37,7 +37,7 @@ function Conteudo({ licao }: { licao: Licao }) {
 
   return (
     <section className="section licao">
-      <p className="licao-onde">{modulo(licao.mod).curto}: lição {irmas.indexOf(licao) + 1} de {irmas.length}, cerca de {licao.min} min</p>
+      <p className="licao-onde"><Link to={`/modulo/${licao.mod}`}>{modulo(licao.mod).curto}</Link>: lição {irmas.indexOf(licao) + 1} de {irmas.length}, cerca de {licao.min} min</p>
       <h2 className="titulo-simples">{licao.titulo}</h2>
 
       {etapa === 'ler' && (

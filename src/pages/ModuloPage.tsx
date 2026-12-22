@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
-import { Navigate, useLocation, useParams } from 'react-router-dom';
+import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
 import { MODULOS } from '../data/modulos';
 import { obterConteudo } from '../lib/conteudo';
+import { lugar } from '../lib/ordem';
 import { useProgresso } from '../hooks/useProgresso';
 import ConteudoHtml from '../components/ConteudoHtml';
 import Quiz from '../components/Quiz';
@@ -24,11 +25,13 @@ export default function ModuloPage() {
   if (!modulo) return <Navigate to="/" replace />;
 
   const feito = !!progresso[modulo.num];
+  const { trilha, posicao } = lugar(modulo.num);
   const card = (location.state as { card?: number } | null)?.card;
 
   return (
     <>
       <section className="section" id={`mod${modulo.num}`}>
+        <p className="licao-onde"><Link to="/" state={{ rolarPara: 'modulos' }}>{trilha.nome}</Link>: módulo {posicao} de {trilha.modulos.length}</p>
         <div className="section-header">
           <h2>{modulo.tituloCompleto}</h2>
           <span className={`section-tag ${modulo.classe}`.trim()}>{modulo.nivel}</span>

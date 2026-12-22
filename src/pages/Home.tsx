@@ -97,26 +97,26 @@ export default function Home() {
 
         {TRILHAS.map((t) => (
           <ul key={t.id} className="salas" hidden={t.id !== trilha}>
-            {t.modulos.map((num) => {
+            {t.modulos.map((num, i) => {
               const m = modulo(num);
               const lido = !!progresso[num];
               return (
                 <li key={num}>
                   <Link className="module-card" to={`/modulo/${num}`}>
-                    <span className="module-card-num">{num}</span>
+                    <span className="module-card-num">{i + 1}</span>
                     <span className="module-card-title">{m.titulo}</span>
                     <span className="sala-tempo">
                       {aprovados[num] ? '◆ aprovado' : OPCIONAIS.includes(num) ? `opcional, ${m.tempo}` : m.tempo}
                     </span>
                   </Link>
-                  <button type="button" className={'module-card-check' + (lido ? ' done' : '')} aria-label={`Marcar Módulo ${num} como lido`} aria-pressed={lido} onClick={() => alternarModulo(num)}>
+                  <button type="button" className={'module-card-check' + (lido ? ' done' : '')} aria-label={`Marcar ${m.titulo} como lido`} aria-pressed={lido} onClick={() => alternarModulo(num)}>
                     {lido ? <IconeCheck /> : null}
                   </button>
                   {passosDe(num).length > 1 && (
                     // só o módulo da vez começa aberto, para a página não ficar enorme
                     <details className="caminho-caixa" open={num === proximo?.mod}>
                     <summary>{passosDe(num).filter((x) => feito(x, aprovados, licoes)).length} de {passosDe(num).length} passos</summary>
-                    <ol className="caminho" aria-label={`Lições do módulo ${num}`}>
+                    <ol className="caminho" aria-label={`Lições de ${m.titulo}`}>
                       {passosDe(num).map((passo) => {
                         const pronto = feito(passo, aprovados, licoes);
                         const agora = passo.id === proximo?.id;
