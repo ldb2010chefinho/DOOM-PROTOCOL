@@ -24,7 +24,7 @@ const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
   await Promise.all([
   parte('home',async p=>{
   await p.goto(U); await p.waitForTimeout(2800);
-  ok('home: Doom de corpo inteiro na abertura', await p.evaluate(()=>document.querySelector('.abertura .cena-doom img')?.naturalWidth>0));
+  ok('home: Doom no trono na abertura', await p.evaluate(()=>document.querySelector('.abertura .cena-trono img')?.naturalWidth>0));
   ok('home: ilustrações das 4 trilhas carregadas', await p.evaluate(()=>[...document.querySelectorAll('.trilha img')].filter(i=>i.naturalWidth>0).length===4));
   // missão diária: 3 perguntas, sequência de 1 dia e nada se perde ao recarregar
   for(let i=0;i<3;i++){ await p.locator('.missao .quiz-option').first().click(); await p.locator('.missao .quiz-submit-btn').click(); }
@@ -118,7 +118,7 @@ const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
   if(await p.locator('.quiz-retry-btn').count()) await p.click('.quiz-retry-btn');
   await responder('01'); await p.click('.quiz-submit-btn'); await p.waitForTimeout(500);
   ok('19/19: rank Mestre de Latvéria', sem(await p.textContent('.clearance-rank'))==='mestre de latveria');
-  ok('título novo: a Regente aparece no trono', (await p.locator('.aparicao .cena-trono').count())===1);
+  ok('título novo: Doom aparece no trono', (await p.locator('.aparicao .cena-trono').count())===1);
   await p.screenshot({path:S+'/r_trono.png'});
   ok('19/19: banner de celebração', (await p.locator('.celebration-banner.shown').count())===1);
   // reset

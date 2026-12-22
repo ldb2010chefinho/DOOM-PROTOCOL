@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useProgresso } from '../hooks/useProgresso';
 import { CenaDoom, CenaTrono } from './Arte';
 
-// Módulo aprovado: o Doom aparece. Título novo: a Regente aparece no trono.
+// Módulo aprovado: o Doom aparece. Título novo: ele aparece no trono.
 export default function AparicaoDoom() {
   const { aprovados, rank } = useProgresso();
   const total = Object.keys(aprovados).length;
@@ -15,7 +15,7 @@ export default function AparicaoDoom() {
     if (total <= anterior.total) return; // nada novo (ou progresso zerado)
     setFala(
       rank.label !== anterior.titulo
-        ? { titulo: `Novo título: ${rank.label}`, texto: 'A Regente de Latvéria reconhece o seu avanço.', subiu: true }
+        ? { titulo: `Novo título: ${rank.label}`, texto: 'Do trono, Doom reconhece o seu avanço.', subiu: true }
         : { titulo: 'Protocolo conquistado', texto: `Módulos aprovados: ${total}. Doom está observando.`, subiu: false },
     );
   }, [total, rank.label]);
