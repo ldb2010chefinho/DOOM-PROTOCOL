@@ -39,3 +39,7 @@
 /* Lido x aprovado */
 .aprovados-label { display: flex; justify-content: space-between; margin-top: var(--e3); font-size: 0.75rem; color: var(--t2); }
 .selo-aprovado { color: var(--ouro); font-size: 0.75rem; margin-right: var(--e2); }
+
+/* Exercícios com dica escondida */
+.card details { margin: 0 0 var(--e5); }
+.card summary { cursor: pointer; color: var(--ouro); font-size: 0.875rem; padding: var(--e2) 0; }

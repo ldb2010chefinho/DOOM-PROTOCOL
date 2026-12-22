@@ -66,5 +66,9 @@
  "mod01": {
   "titulo": "Módulo 01 — Fundamentos de Cibersegurança",
   "cards": 7
+ },
+ "mod01L": {
+  "titulo": "Módulo 01L — Monte seu Laboratório",
+  "cards": 8
  }
 }

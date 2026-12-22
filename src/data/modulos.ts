@@ -4,7 +4,7 @@
 export type ClasseTag = '' | 'danger' | 'gold';
 
 export interface Modulo {
-  num: string;            // "01" ... "17"
+  num: string;            // "01", "01L" (laboratório), "02" ... "17"
   titulo: string;         // título curto (cards do índice)
   tituloCompleto: string; // título da página ("Módulo 01 — ...")
   nivel: string;          // texto da etiqueta
@@ -15,6 +15,7 @@ export interface Modulo {
 
 export const MODULOS: Modulo[] = [
   { num: "01", titulo: "Fundamentos de Cibersegurança", tituloCompleto: "Módulo 01 — Fundamentos de Cibersegurança", nivel: "Iniciante", classe: "", rotulo: "Iniciante", tempo: "~40 min" },
+  { num: "01L", titulo: "Monte seu Laboratório", tituloCompleto: "Módulo 01L — Monte seu Laboratório", nivel: "Iniciante", classe: "", rotulo: "Iniciante", tempo: "~90 min" },
   { num: "02", titulo: "Hardware e Arquitetura", tituloCompleto: "Módulo 02 — Hardware e Arquitetura", nivel: "Iniciante", classe: "", rotulo: "Iniciante", tempo: "~25 min" },
   { num: "03", titulo: "Sistemas Operacionais", tituloCompleto: "Módulo 03 — Sistemas Operacionais", nivel: "Iniciante", classe: "", rotulo: "Iniciante", tempo: "~50 min" },
   { num: "04", titulo: "Redes de Computadores", tituloCompleto: "Módulo 04 — Redes de Computadores", nivel: "Iniciante", classe: "", rotulo: "Iniciante", tempo: "~50 min" },

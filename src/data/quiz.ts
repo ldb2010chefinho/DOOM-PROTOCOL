@@ -16,6 +16,13 @@ export const quizData: Record<string, Pergunta[]> = {
     { q: "Alguém altera o valor de um boleto antes de ele chegar ao cliente. Qual pilar foi violado?", options: ["Integridade", "Disponibilidade", "Confidencialidade", "Nenhum, pois o boleto chegou"], correct: 0, explain: "Integridade garante que a informação não foi alterada sem autorização." },
     { q: "Uma empresa quer proteger contratos em papel guardados num armário. Que área cuida disso?", options: ["Segurança da Informação", "Apenas Segurança Digital", "Apenas o suporte de TI", "Nenhuma, papel não entra"], correct: 0, explain: "Segurança da Informação protege qualquer formato; a digital foca em dispositivos e internet." }
   ],
+  "01L": [
+    { q: "Para que serve uma máquina virtual num laboratório?", options: ["Isolar os testes num computador dentro do seu", "Deixar a internet mais rápida", "Substituir o antivírus do seu computador", "Guardar senhas"], correct: 0, explain: "O que acontece dentro da VM fica separado do seu sistema." },
+    { q: "Qual modo de rede deixa as VMs conversarem sem acesso à internet?", options: ["Somente de hospedeiro (Host-only)", "Bridge", "NAT", "Wi-Fi público"], correct: 0, explain: "Host-only liga as VMs entre si e ao seu computador, sem saída para a internet." },
+    { q: "Por que não usar o Metasploitable em modo Bridge?", options: ["Ele ficaria exposto na sua rede, cheio de falhas", "Ele ficaria mais lento", "O Bridge apaga o disco", "O Bridge exige pagamento"], correct: 0, explain: "Em Bridge, a máquina aparece como mais um aparelho na rede real." },
+    { q: "Você quebrou a configuração do alvo. O que resolve mais rápido?", options: ["Restaurar um snapshot", "Reinstalar o sistema do seu computador", "Comprar mais memória", "Trocar o cabo de rede"], correct: 0, explain: "O snapshot devolve a VM ao estado salvo." },
+    { q: "No Metasploitable, o ping para 8.8.8.8 respondeu. O que isso indica?", options: ["A rede não está isolada", "O laboratório está correto", "O snapshot falhou", "O nmap está desatualizado"], correct: 0, explain: "Um alvo vulnerável não deve alcançar a internet." }
+  ],
   "02": [
     { q: "Qual componente armazena dados apenas temporariamente, perdendo tudo ao desligar?", options: ["SSD", "RAM", "HD", "BIOS"], correct: 1, explain: "RAM é memória volátil — perde os dados assim que a energia é cortada." },
     { q: "Qual firmware moderno substitui a BIOS tradicional e oferece Secure Boot?", options: ["UEFI", "POST", "NIC", "PCIe"], correct: 0, explain: "UEFI é a evolução da BIOS, com suporte a discos maiores e Secure Boot." },

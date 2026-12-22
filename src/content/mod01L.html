@@ -1,0 +1,98 @@
+<div class="card">
+        <h3>Antes de começar</h3>
+        <p><strong>Ao final você consegue:</strong></p>
+        <ul class="content-list">
+          <li>Criar duas máquinas virtuais no seu computador</li>
+          <li>Ligar as duas numa rede sem saída para a internet</li>
+          <li>Voltar uma máquina ao estado anterior depois de um erro</li>
+          <li>Provar, com comandos, que o laboratório está isolado</li>
+        </ul>
+        <p>Pense num laboratório de química: você mistura coisas perigosas, mas dentro de uma capela fechada. A sua capela é a <strong>máquina virtual</strong>, um computador que roda dentro do seu.</p>
+        <div class="alert">Teste somente máquinas suas ou plataformas feitas para isso. Varrer ou invadir sistemas de outras pessoas sem autorização é crime.</div>
+      </div>
+
+<div class="card">
+        <h3>1. O que você precisa</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Item</th><th>Para quê</th></tr></thead>
+            <tbody>
+              <tr><td>VirtualBox (virtualbox.org)</td><td>Programa gratuito que cria as máquinas virtuais</td></tr>
+              <tr><td>Kali Linux (kali.org)</td><td>Sua máquina de trabalho; há imagem pronta para VirtualBox</td></tr>
+              <tr><td>Metasploitable 2 (Rapid7)</td><td>Máquina propositalmente vulnerável, o seu alvo</td></tr>
+              <tr><td>Cerca de 8 GB de RAM e 60 GB livres</td><td>Para as duas rodarem juntas com folga</td></tr>
+              <tr><td>Virtualização ligada na BIOS/UEFI</td><td>Aparece como Intel VT-x ou AMD-V</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>PC fraco ou Mac com chip Apple?</strong> O Metasploitable não roda nesses Macs. Comece por laboratórios online: OverTheWire, TryHackMe ou PortSwigger Web Security Academy.</p>
+      </div>
+
+<div class="card">
+        <h3>2. Criar as máquinas</h3>
+        <ol class="content-list">
+          <li>Instale o VirtualBox.</li>
+          <li>Baixe a imagem do Kali para VirtualBox, extraia e abra o arquivo <code>.vbox</code>. Usuário e senha iniciais: <code>kali</code> / <code>kali</code>. Troque a senha.</li>
+          <li>Baixe o Metasploitable 2 e extraia. Crie uma máquina nova (Linux, 32 bits, 1 GB de RAM) e escolha <strong>usar um disco existente</strong>, apontando para o arquivo <code>.vmdk</code>.</li>
+          <li>No Metasploitable, o acesso é <code>msfadmin</code> / <code>msfadmin</code>.</li>
+        </ol>
+        <p>Baixe sempre do site oficial e, quando houver, confira o hash SHA-256 publicado.</p>
+      </div>
+
+<div class="card">
+        <h3>3. Rede isolada</h3>
+        <p>A rede <strong>somente de hospedeiro</strong> (Host-only) deixa as máquinas virtuais conversarem entre si e com o seu computador, mas sem internet.</p>
+        <ol class="content-list">
+          <li>Em <strong>Arquivo → Ferramentas → Gerenciador de Rede</strong>, crie uma rede somente de hospedeiro e ligue o servidor DHCP (quem distribui os IPs).</li>
+          <li>Em cada máquina: <strong>Configurações → Rede → Adaptador 1</strong> e escolha essa rede.</li>
+          <li>Precisa atualizar o Kali? Ligue um segundo adaptador em NAT só nele e desligue depois.</li>
+        </ol>
+        <div class="alert">Nunca deixe o Metasploitable em modo NAT ou Bridge. Em Bridge ele aparece na rede da sua casa, cheio de falhas.</div>
+      </div>
+
+<div class="card">
+        <h3>4. Testar o isolamento</h3>
+        <p>No Metasploitable, descubra o IP:</p>
+        <pre data-lang="bash"><code class="language-bash">ip a        # ou: ifconfig</code></pre>
+        <p>No Kali, confirme que o alvo responde. Troque pelo IP que apareceu:</p>
+        <pre data-lang="bash"><code class="language-bash">ping -c 4 192.168.56.101</code></pre>
+        <p>No Metasploitable, o teste abaixo <strong>deve falhar</strong>. Se funcionar, a rede não está isolada:</p>
+        <pre data-lang="bash"><code class="language-bash">ping -c 4 8.8.8.8</code></pre>
+        <p>Primeiro reconhecimento, do Kali para o seu próprio alvo:</p>
+        <pre data-lang="bash"><code class="language-bash">nmap -sV 192.168.56.101   # quais portas estão abertas e que serviço atende em cada uma</code></pre>
+      </div>
+
+<div class="card">
+        <h3>5. Snapshot: o botão de voltar no tempo</h3>
+        <p>Um <strong>snapshot</strong> guarda o estado da máquina. Quebrou algo? Restaure.</p>
+        <ol class="content-list">
+          <li>Com a máquina desligada, abra a lista de snapshots dela e clique em <strong>Criar</strong>.</li>
+          <li>Dê um nome que explique o momento, como <code>instalacao-limpa</code>.</li>
+          <li>Para voltar, selecione o snapshot e clique em <strong>Restaurar</strong>.</li>
+        </ol>
+      </div>
+
+<div class="card">
+        <h3>6. Erros comuns</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Sintoma</th><th>O que verificar</th></tr></thead>
+            <tbody>
+              <tr><td>A máquina não liga (erro VT-x/AMD-V)</td><td>Virtualização desligada na BIOS/UEFI</td></tr>
+              <tr><td>Sem IP</td><td>DHCP desligado na rede somente de hospedeiro</td></tr>
+              <tr><td>Ping entre as máquinas falha</td><td>Os dois adaptadores estão na mesma rede?</td></tr>
+              <tr><td>Computador travando</td><td>Memória demais para as máquinas; reduza ou rode uma por vez</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+<div class="card">
+        <h3>7. Exercícios</h3>
+        <p><strong>A.</strong> Crie um arquivo no Metasploitable, restaure o snapshot e veja o que acontece. Explique com suas palavras.</p>
+        <details><summary>Dica</summary><p>Compare o momento em que o snapshot foi feito com o momento em que o arquivo nasceu.</p></details>
+        <p><strong>B.</strong> Anote 3 portas abertas do alvo e pesquise para que serve cada serviço.</p>
+        <details><summary>Dica</summary><p>A coluna SERVICE do nmap dá o nome para pesquisar; a VERSION diz qual programa responde.</p></details>
+        <p><strong>C.</strong> Desenhe o seu laboratório: máquinas, IPs e o que alcança o quê. Publique no GitHub.</p>
+        <details><summary>Dica</summary><p>Três caixas bastam: seu computador, Kali e alvo. Marque onde a internet não chega.</p></details>
+      </div>
