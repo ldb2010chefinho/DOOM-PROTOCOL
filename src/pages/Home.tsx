@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { MODULOS, RESUMO } from '../data/modulos';
+import { MODULOS, RESUMO, TOTAL_MODULOS } from '../data/modulos';
 import { obterConteudo } from '../lib/conteudo';
 import { ativarReveal } from '../lib/reveal';
 import { useProgresso } from '../hooks/useProgresso';
@@ -58,13 +58,13 @@ export default function Home() {
           <p className="hero-sub">Do zero ao profissional: teoria, código e projetos</p>
           <p className="hero-desc">
             Instituto de treinamento de cibersegurança do Reino de Latvéria. Acesso concedido apenas a súditos
-            qualificados. 17 protocolos que vão dos fundamentos de rede às operações de Red Team avançado.
+            qualificados. {TOTAL_MODULOS} protocolos que vão dos fundamentos de rede às operações de Red Team avançado.
           </p>
           <div className="hero-actions">
             <Link className="btn-primary" to="/modulo/01">Começar pelo Módulo 01</Link>
-            <Link className="btn-quiet" to="/" state={{ rolarPara: 'modulos' }}>Ver os 17 protocolos</Link>
+            <Link className="btn-quiet" to="/" state={{ rolarPara: 'modulos' }}>Ver os {TOTAL_MODULOS} protocolos</Link>
           </div>
-          <p className="hero-facts">17 módulos · teoria e prática · 15 projetos</p>
+          <p className="hero-facts">{TOTAL_MODULOS} módulos · teoria e prática · 15 projetos</p>
         </div>
         <div className="hero-visual">
           <CenaDoom />
@@ -86,7 +86,7 @@ export default function Home() {
       <section className="section" id="modulos">
         <div className="section-header">
           <h2>Índice Geral de Protocolos</h2>
-          <span className="section-tag">17 protocolos</span>
+          <span className="section-tag">{TOTAL_MODULOS} protocolos</span>
         </div>
         <div className="module-grid" ref={grade}>
           {MODULOS.map((m) => (

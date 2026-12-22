@@ -21,18 +21,19 @@ const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
   await p.reload(); await p.waitForTimeout(800);
   ok('missão diária: persiste após recarregar', /de 3 hoje/.test(await p.textContent('.missao-card')));
   await p.evaluate(()=>localStorage.clear()); await p.reload(); await p.waitForTimeout(800);
-  ok('home: 17 cards de módulo', (await p.locator('.module-card').count())===17);
-  ok('home: sidebar 18 links', (await p.locator('.sidebar-nav a').count())===18);
+  ok('home: 18 cards de módulo', (await p.locator('.module-card').count())===18);
+  ok('home: sidebar 19 links', (await p.locator('.sidebar-nav a').count())===19);
   ok('home: rank Súdito', sem(await p.textContent('.clearance-rank'))==='sudito');
   ok('home: glossário (resumo) com tabela', (await p.locator('#resumo table tr').count())>10);
   await p.screenshot({path:S+'/r_home.png'});
 
   // todos os módulos: nº de cards e quiz batem com o original
   let bad=[];
-  for(let i=1;i<=17;i++){ const n=String(i).padStart(2,'0'); await p.goto(U+'#/modulo/'+n); await p.waitForTimeout(150);
+  const nums=['01','01L',...Array.from({length:16},(_,i)=>String(i+2).padStart(2,'0'))];
+  for(const n of nums.slice(1)){ await p.goto(U+'#/modulo/'+n); await p.waitForTimeout(150);
     const r=await p.evaluate(()=>({cards:document.querySelectorAll('.card:not(.quiz-card)').length, quiz:document.querySelectorAll('.quiz-question').length, h2:document.querySelector('.section-header h2')?.textContent}));
     if(r.cards!==meta['mod'+n].cards || r.quiz!==5 || sem(r.h2)!==sem(meta['mod'+n].titulo)) bad.push([n,r]); }
-  ok('17 módulos: cards, quiz (5 perguntas) e título conferem', bad.length===0, JSON.stringify(bad));
+  ok('18 módulos: cards, quiz (5 perguntas) e título conferem', bad.length===0, JSON.stringify(bad));
 
   // realce de código e botão de copiar
   await p.goto(U+'#/modulo/06'); await p.waitForTimeout(400);
@@ -49,18 +50,18 @@ const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
   await p.click('.quiz-submit-btn'); await p.waitForTimeout(300);
   const res=await p.textContent('.quiz-result');
   ok('quiz 5/5 libera o acesso', /5\/5/.test(res)&&/liberado/.test(res), res);
-  ok('passar no quiz conclui o módulo (1/17)', (await p.textContent('.overall-progress-label span:last-child'))==='1/17');
+  ok('passar no quiz conclui o módulo (1/18)', (await p.textContent('.overall-progress-label span:last-child'))==='1/18');
   ok('botão do módulo mostra Lido', /Lido/.test(await p.textContent('.mark-complete-btn')));
   const ls=await p.evaluate(()=>[localStorage.getItem('doomProtocol.progressoModulos.v1'),localStorage.getItem('doomProtocol.quizAnswers.v1')]);
   ok('localStorage com as mesmas chaves do site antigo', ls[0]==='{"01":true}' && ls[1].includes('"01":[0,2,0,0,0]'), JSON.stringify(ls));
   await p.reload(); await p.waitForTimeout(500);
-  ok('persiste após recarregar', (await p.textContent('.overall-progress-label span:last-child'))==='1/17');
+  ok('persiste após recarregar', (await p.textContent('.overall-progress-label span:last-child'))==='1/18');
 
   // quiz reprovado
   await p.goto(U+'#/modulo/02'); await p.waitForTimeout(300);
   await responder('02',2);
   await p.click('.quiz-submit-btn'); await p.waitForTimeout(200);
-  ok('quiz errado: mostra "Refazer" e não conclui', (await p.locator('.quiz-retry-btn').count())===1 && (await p.textContent('.overall-progress-label span:last-child'))==='1/17');
+  ok('quiz errado: mostra "Refazer" e não conclui', (await p.locator('.quiz-retry-btn').count())===1 && (await p.textContent('.overall-progress-label span:last-child'))==='1/18');
   await p.click('.quiz-retry-btn'); await p.waitForTimeout(200);
   ok('refazer limpa as respostas', (await p.locator('.quiz-option.selected').count())===0);
 
@@ -91,18 +92,18 @@ const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
 
   // celebração com os 17
   await p.goto(U); await p.waitForTimeout(300);
-  for(let i=1;i<=17;i++){ const n=String(i).padStart(2,'0'); const chk=p.locator(`.sidebar-nav .mod-check[aria-label*="Módulo ${n}"]`); if(!(await chk.evaluate(e=>e.classList.contains('done')))) await chk.click(); }
+  for(const n of nums){ const chk=p.locator(`.sidebar-nav .mod-check[aria-label*="Módulo ${n} "]`); if(!(await chk.evaluate(e=>e.classList.contains('done')))) await chk.click(); }
   await p.waitForTimeout(300);
   ok('marcar tudo como lido não dá o título', sem(await p.textContent('.clearance-rank'))==='sudito');
-  await p.evaluate(()=>localStorage.setItem('doomProtocol.aprovados.v1',JSON.stringify(Object.fromEntries(Array.from({length:16},(_,i)=>[String(i+2).padStart(2,'0'),true])))));
+  await p.evaluate(resto=>localStorage.setItem('doomProtocol.aprovados.v1',JSON.stringify(Object.fromEntries(resto.map(n=>[n,true])))), nums.slice(1));
   await p.reload(); await p.goto(U+'#/modulo/01'); await p.waitForTimeout(500);
   if(await p.locator('.quiz-retry-btn').count()) await p.click('.quiz-retry-btn');
   await responder('01'); await p.click('.quiz-submit-btn'); await p.waitForTimeout(500);
-  ok('17/17: rank Mestre de Latvéria', sem(await p.textContent('.clearance-rank'))==='mestre de latveria');
-  ok('17/17: banner de celebração', (await p.locator('.celebration-banner.shown').count())===1);
+  ok('18/18: rank Mestre de Latvéria', sem(await p.textContent('.clearance-rank'))==='mestre de latveria');
+  ok('18/18: banner de celebração', (await p.locator('.celebration-banner.shown').count())===1);
   // reset
   p.once('dialog',d=>d.accept()); await p.click('.reset-progress-btn'); await p.waitForTimeout(300);
-  ok('reset zera tudo (0/17 + storage limpo)', (await p.textContent('.overall-progress-label span:last-child'))==='0/17' && (await p.evaluate(()=>localStorage.getItem('doomProtocol.progressoModulos.v1')))===null);
+  ok('reset zera tudo (0/17 + storage limpo)', (await p.textContent('.overall-progress-label span:last-child'))==='0/18' && (await p.evaluate(()=>localStorage.getItem('doomProtocol.progressoModulos.v1')))===null);
 
   // mobile
   const m=await ctx.newPage(); await m.setViewportSize({width:390,height:800}); await m.goto(U); await m.waitForTimeout(600);
