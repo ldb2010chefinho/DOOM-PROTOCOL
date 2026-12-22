@@ -313,7 +313,8 @@ header::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; b
 /* Conta */
 .conta { max-width: 760px; --px: 1px; }
 .conta-entrada { display: flex; gap: var(--e6); align-items: center; margin-bottom: var(--e8); }
-.conta-entrada > div { flex: 1; min-width: 0; }
+.conta-entrada > div:not(.sprite) { flex: 1; min-width: 0; }
+.conta-entrada .guardiao { margin: 0; }
 .conta-entrada p { margin: var(--e3) 0; overflow-wrap: anywhere; }
 .conta-nota { color: var(--t3); font-size: 0.875rem; }
 .conta-aviso { color: var(--ouro); }
