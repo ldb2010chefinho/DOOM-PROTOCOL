@@ -1,10 +1,13 @@
 import { NavLink } from 'react-router-dom';
-import { MODULOS, TOTAL_MODULOS } from '../data/modulos';
+import { TOTAL_MODULOS } from '../data/modulos';
+import { TRILHAS } from '../data/trilhas';
+import { modulo } from '../lib/ordem';
+import Titulo from './Titulo';
 import { useProgresso } from '../hooks/useProgresso';
 import { IconeCheck } from './Icones';
 
 export default function Sidebar({ aberta }: { aberta: boolean }) {
-  const { progresso, aprovados, totalAprovados, concluidos, fracao, rank, salvoVisivel, alternarModulo, resetarTudo } = useProgresso();
+  const { progresso, aprovados, totalAprovados, concluidos, fracao, salvoVisivel, alternarModulo, resetarTudo } = useProgresso();
 
   function reset() {
     const ok = window.confirm('Isso vai apagar seu progresso e respostas de quiz salvos neste navegador. Deseja continuar?');
@@ -15,7 +18,7 @@ export default function Sidebar({ aberta }: { aberta: boolean }) {
     <aside className={'sidebar' + (aberta ? ' open' : '')} id="sidebar">
       <div className="clearance-panel">
         <div className="clearance-label">Nível de acesso</div>
-        <div className="clearance-rank">{rank.label}</div>
+        <Titulo className="clearance-rank" />
       </div>
 
       <div className="overall-progress">
@@ -32,37 +35,42 @@ export default function Sidebar({ aberta }: { aberta: boolean }) {
         </div>
       </div>
 
-      <div className="sidebar-title">Índice de acesso</div>
       <ul className="sidebar-nav">
         <li>
-          <NavLink to="/" end className={({ isActive }) => (isActive ? 'active' : '')}>Terminal Central</NavLink>
+          <NavLink to="/" end className={({ isActive }) => (isActive ? 'active' : '')}>Início</NavLink>
         </li>
-        {MODULOS.map((m) => {
-          const feito = !!progresso[m.num];
-          return (
-            <li key={m.num}>
-              <NavLink to={`/modulo/${m.num}`} className={({ isActive }) => (isActive ? 'active' : '')}>
-                <span
-                  className={'mod-check' + (feito ? ' done' : '')}
-                  role="checkbox"
-                  aria-checked={feito}
-                  aria-label={`Marcar Módulo ${m.num} como lido`}
-                  tabIndex={0}
-                  onClick={(e) => { e.preventDefault(); e.stopPropagation(); alternarModulo(m.num); }}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault(); e.stopPropagation(); alternarModulo(m.num);
-                    }
-                  }}
-                >
-                  {feito ? <IconeCheck /> : null}
-                </span>{' '}
-                Módulo {m.num} {aprovados[m.num] && <span className="selo-aprovado" title="Aprovado no quiz">◆</span>}<span className="mod-number">{m.rotulo}</span>
-              </NavLink>
-            </li>
-          );
-        })}
       </ul>
+
+      <div className="sidebar-title">Trilhas</div>
+      {TRILHAS.map((t) => (
+        <div key={t.id}>
+          <div className="sidebar-trilha" id={'menu-' + t.id}>{t.nome}</div>
+          <ul className="sidebar-nav" aria-labelledby={'menu-' + t.id}>
+            {t.modulos.map((num) => {
+              const m = modulo(num);
+              const feito = !!progresso[num];
+              return (
+                <li key={num} className="sidebar-item">
+                  <button
+                    type="button"
+                    className={'mod-check' + (feito ? ' done' : '')}
+                    role="checkbox"
+                    aria-checked={feito}
+                    aria-label={`Marcar Módulo ${num} como lido`}
+                    onClick={() => alternarModulo(num)}
+                  >
+                    {feito ? <IconeCheck /> : null}
+                  </button>
+                  <NavLink to={`/modulo/${num}`} className={({ isActive }) => (isActive ? 'active' : '')}>
+                    {num} · {m.curto}
+                    {aprovados[num] && <span className="selo-aprovado" title="Aprovado no quiz"> ◆</span>}
+                  </NavLink>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
 
       <div className="reset-progress-wrap">
         <button className="reset-progress-btn" type="button" onClick={reset}>Resetar progresso</button>

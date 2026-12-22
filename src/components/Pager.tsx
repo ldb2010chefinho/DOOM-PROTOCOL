@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom';
-import { MODULOS } from '../data/modulos';
+import { ORDEM, modulo } from '../lib/ordem';
 
 // Botões "anterior / próximo" no fim de cada módulo
 export default function Pager({ num }: { num: string }) {
-  const i = MODULOS.findIndex((m) => m.num === num);
-  const anterior = MODULOS[i - 1];
-  const proximo = MODULOS[i + 1];
+  const i = ORDEM.indexOf(num);
+  const anterior = i > 0 ? modulo(ORDEM[i - 1]) : undefined;
+  const proximo = ORDEM[i + 1] ? modulo(ORDEM[i + 1]) : undefined;
   const aoIndice = { rolarPara: 'modulos' };
 
   return (
@@ -16,7 +16,7 @@ export default function Pager({ num }: { num: string }) {
         </Link>
       ) : (
         <Link className="pager-link" to="/" state={aoIndice}>
-          <small>← Voltar</small>Índice de protocolos
+          <small>← Voltar</small>Trilhas
         </Link>
       )}
       {proximo ? (
@@ -25,7 +25,7 @@ export default function Pager({ num }: { num: string }) {
         </Link>
       ) : (
         <Link className="pager-link next" to="/" state={aoIndice}>
-          <small>Fim →</small>Índice de protocolos
+          <small>Fim →</small>Trilhas
         </Link>
       )}
     </nav>

@@ -151,12 +151,6 @@ pre::before { right: 76px; }
 .maquina-tela .terminal::before { content: none; }
 .maquina-tela { overflow: hidden; }
 
-/* ---------- Aparições do Doom ---------- */
-.aparicao { position: fixed; right: var(--e4); bottom: 80px; z-index: 1500; display: flex; align-items: flex-end; gap: var(--e3); max-width: calc(100vw - 2 * var(--e4)); animation: aparece 0.5s var(--ease); }
-.aparicao-fala { min-width: 0; max-width: 240px; background: var(--doom-bg-secondary); border: 1px solid var(--ouro); border-radius: 10px 10px 10px 2px; padding: var(--e3) var(--e4); color: var(--t1); font-size: 0.875rem; }
-.aparicao-fala strong { display: block; color: var(--ouro); margin-bottom: 4px; }
-.aparicao-fala button { margin-top: var(--e2); background: none; border: 1px solid var(--ouro-suave); border-radius: 6px; color: var(--t1); padding: 4px 12px; cursor: pointer; }
-@keyframes aparece { from { opacity: 0; transform: translateY(24px); } }
 
 /* ---------- O trono ---------- */
 .cena-trono { position: relative; width: 340px; max-width: 100%; line-height: 0; border: 2px solid var(--ouro-suave); border-radius: 6px; overflow: hidden; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55); }
@@ -164,8 +158,6 @@ pre::before { right: 76px; }
 /* a magia no chão respira */
 .cena-trono::after { content: ''; position: absolute; inset: 80% 0 0; background: radial-gradient(60% 60% at 50% 40%, rgba(77, 255, 99, 0.45), transparent); mix-blend-mode: screen; animation: magia 3.2s ease-in-out infinite; }
 @keyframes magia { 0%, 100% { opacity: 0.15; } 50% { opacity: 1; } }
-.aparicao .cena-trono { width: 190px; flex-shrink: 0; }
-@media (max-width: 480px) { .aparicao .cena-trono { width: 130px; } }
 
 /* ---------- Doom em movimento: a imagem respira e a névoa passa ---------- */
 .cena-trono img { animation: respira 7s ease-in-out infinite; transform-origin: 50% 60%; }
@@ -175,8 +167,6 @@ pre::before { right: 76px; }
   animation: nevoa 9s ease-in-out infinite alternate; }
 @keyframes nevoa { from { transform: translateX(-14%); } to { transform: translateX(14%); } }
 .cena-doom { aspect-ratio: 168 / 224; }
-.aparicao .cena-doom { width: 168px; flex-shrink: 0; }
-@media (max-width: 480px) { .aparicao .cena-doom { width: 112px; } }
 
 /* ---------- Chamada e bruxaria: o mesmo desenho, sem redesenhar ---------- */
 /* recorte de 56x56 px a partir de (56, 24) do quadro de 168x224 */
@@ -192,3 +182,55 @@ pre::before { right: 76px; }
 @keyframes orbe { 0%, 100% { scale: 0.75; opacity: 0.6; } 50% { scale: 1.25; opacity: 1; } }
 @keyframes faisca { from { transform: translateY(4px); opacity: 1; } to { transform: translateY(-26px); opacity: 0; } }
 @media (max-width: 480px) { .doom-chamada { width: 96px; } }
+
+/* ---------- Primeira visita e painel de quem volta ---------- */
+.link-botao { background: none; border: 0; border-bottom: 1px solid var(--linha); cursor: pointer; font-family: inherit; min-height: 44px; }
+.passos { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: var(--e2); padding: 0; margin: var(--e6) 0 0; color: var(--t2); font-size: 0.9375rem; }
+.passos li + li::before { content: '→'; margin-right: var(--e2); color: var(--ouro); }
+@media (max-width: 860px) {
+  .abertura .abertura-cena { order: 1; }
+  .abertura .passos { justify-content: center; }
+}
+.painel { display: flex; flex-direction: column; align-items: flex-start; gap: var(--e3); padding: var(--e6) 0; }
+.painel h1 { font-family: 'Orbitron', sans-serif; font-size: 1.5rem; color: var(--t1); margin: 0; }
+.painel-dados { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--e3); }
+.painel-seq { display: inline-flex; align-items: center; min-height: 44px; color: var(--ouro); font-weight: 600; }
+.painel-continuar { justify-content: center; text-align: center; }
+@media (max-width: 640px) {
+  .painel { padding: var(--e3) 0; align-items: stretch; }
+  .painel .link-botao { align-self: flex-start; }
+  .painel ~ .missao .section-header h2 { font-size: 1.25rem; }
+  .painel ~ .missao .missao-guardiao { display: none; }
+}
+
+/* ---------- Título do aluno (toque para entender) ---------- */
+.titulo { position: relative; }
+.titulo summary { cursor: pointer; list-style: none; min-height: 44px; display: inline-flex; align-items: center; gap: 4px; }
+.titulo summary::-webkit-details-marker { display: none; }
+.titulo summary::after { content: 'ⓘ'; margin-left: 4px; opacity: 0.7; }
+.titulo-explica { background: var(--doom-bg-elevated); border: 1px solid var(--ouro-suave); border-radius: 8px; padding: var(--e3); font: 400 0.875rem/1.5 'Inter', sans-serif; color: var(--t1); letter-spacing: 0; text-transform: none; max-width: 260px; }
+.titulo-explica p { margin: 0 0 var(--e2); }
+header .titulo-explica { position: absolute; right: 0; top: calc(100% + 8px); width: 240px; z-index: 1200; }
+
+/* ---------- Menu por trilhas ---------- */
+.sidebar-trilha { padding: var(--e3) var(--e6) var(--e2); font-size: 0.8125rem; color: var(--ouro); font-weight: 600; }
+.sidebar-item { display: flex; align-items: center; }
+.sidebar-item a { flex: 1; min-width: 0; min-height: 44px; padding-left: var(--e2); }
+.sidebar-nav .sidebar-item .mod-check { position: relative; flex-shrink: 0; margin: 0 0 0 var(--e4); padding: 0; cursor: pointer; }
+/* área de toque maior que o quadradinho */
+.sidebar-item .mod-check::after { content: ''; position: absolute; inset: -14px; }
+
+/* ---------- Fim do quiz ---------- */
+.quiz-fim { display: flex; flex-direction: column; align-items: center; gap: var(--e4); margin-top: var(--e4); }
+.comemoracao { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--e4); text-align: center; color: var(--t1); }
+.comemoracao strong { color: var(--ouro); font-size: 1.125rem; }
+.comemoracao .cena-trono { width: 190px; }
+.comemoracao .cena-doom { width: 168px; }
+.quiz-proxima { justify-content: center; min-height: 52px; font-size: 1.0625rem; width: min(100%, 360px); }
+@media (max-width: 640px) { .back-to-top { display: none; } }
+.painel ~ .missao .section-tag { display: none; }
+@media (max-width: 420px) {
+  header .logo { font-size: 0.875rem; letter-spacing: 0.02em; }
+  header .logo-brasao { width: 28px; height: 28px; margin-right: 6px; }
+  .header-left { gap: 8px; }
+}

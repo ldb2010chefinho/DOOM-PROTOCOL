@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useProgresso } from '../hooks/useProgresso';
 import { Logo } from './Arte';
 import { abrirMaquina } from './Maquina';
+import Titulo from './Titulo';
 
 interface Props {
   menuAberto: boolean;
@@ -10,7 +11,7 @@ interface Props {
 }
 
 export default function Header({ menuAberto, onAlternarMenu, onAbrirBusca }: Props) {
-  const { rank, animarRank } = useProgresso();
+  const { rank } = useProgresso();
 
   return (
     <header>
@@ -48,9 +49,7 @@ export default function Header({ menuAberto, onAlternarMenu, onAbrirBusca }: Pro
           <span className="search-trigger-label">Buscar</span>
           <kbd>Ctrl K</kbd>
         </button>
-        <div key={rank.label} className={'status-badge' + (animarRank ? ' rank-updated' : '')}>
-          Nível: {rank.label}
-        </div>
+        <Titulo key={rank.label} className="status-badge" prefixo="Nível: " />
       </div>
     </header>
   );
