@@ -1,9 +1,8 @@
 import { useMemo, useState } from 'react';
-import { lerDiario, perguntasDoDia, responder, PERGUNTAS_POR_DIA } from '../lib/diario';
+import { perguntasDoDia, responder, PERGUNTAS_POR_DIA, type Diario } from '../lib/diario';
 import { Guardiao } from './Arte';
 
-export default function MissaoDiaria() {
-  const [diario, setDiario] = useState(lerDiario);
+export default function MissaoDiaria({ diario, setDiario }: { diario: Diario; setDiario: (d: Diario) => void }) {
   const perguntas = useMemo(() => perguntasDoDia(diario.dia), [diario.dia]);
   // índice da pergunta na tela: fica nela depois de responder, até clicar em "Próxima"
   const [atual, setAtual] = useState(diario.escolhas.length);

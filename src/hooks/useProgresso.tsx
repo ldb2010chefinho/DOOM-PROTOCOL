@@ -40,13 +40,11 @@ interface ProgressoContexto {
   rank: Rank;
   animarRank: boolean; // true depois que o título mudou nesta visita
   salvoVisivel: boolean;
-  celebrando: boolean;
   alternarModulo: (mod: string) => void;
   aprovarModulo: (mod: string) => void;
   definirResposta: (mod: string, pergunta: number, opcao: number, total: number) => void;
   limparQuiz: (mod: string) => void;
   resetarTudo: () => void;
-  fecharCelebracao: () => void;
 }
 
 const Contexto = createContext<ProgressoContexto | null>(null);
@@ -77,7 +75,6 @@ export function ProgressoProvider({ children }: { children: ReactNode }) {
   const [respostas, setRespostas] = useState<Respostas>(() => ler<Respostas>(CHAVE_QUIZ));
   const [aprovados, setAprovados] = useState<Progresso>(lerAprovados);
   const [salvoVisivel, setSalvoVisivel] = useState(false);
-  const [celebrando, setCelebrando] = useState(false);
 
   const concluidos = useMemo(() => Object.values(progresso).filter(Boolean).length, [progresso]);
   const totalAprovados = useMemo(() => Object.values(aprovados).filter(Boolean).length, [aprovados]);
@@ -99,17 +96,6 @@ export function ProgressoProvider({ children }: { children: ReactNode }) {
     const t = setTimeout(() => setSalvoVisivel(false), 2000);
     return () => clearTimeout(t);
   }, [progresso, respostas, aprovados]);
-
-  // Celebração: só quando o último módulo é concluído nesta visita
-  const anterior = useRef(totalAprovados);
-  useEffect(() => {
-    const completou = anterior.current < TOTAL_MODULOS && totalAprovados === TOTAL_MODULOS;
-    anterior.current = totalAprovados;
-    if (!completou) return;
-    setCelebrando(true);
-    const t = setTimeout(() => setCelebrando(false), 9000);
-    return () => clearTimeout(t);
-  }, [totalAprovados]);
 
   const alternarModulo = useCallback((mod: string) => {
     setProgresso((p) => ({ ...p, [mod]: !p[mod] }));
@@ -139,7 +125,6 @@ export function ProgressoProvider({ children }: { children: ReactNode }) {
     setProgresso({});
     setRespostas({});
     setAprovados({});
-    setCelebrando(false);
   }, []);
 
   const valor: ProgressoContexto = {
@@ -152,13 +137,11 @@ export function ProgressoProvider({ children }: { children: ReactNode }) {
     rank,
     animarRank: rank.label !== rankInicial.current,
     salvoVisivel,
-    celebrando,
     alternarModulo,
     aprovarModulo,
     definirResposta,
     limparQuiz,
     resetarTudo,
-    fecharCelebracao: () => setCelebrando(false),
   };
 
   return <Contexto.Provider value={valor}>{children}</Contexto.Provider>;

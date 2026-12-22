@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { MODULOS } from '../data/modulos';
+import { lerDiario } from '../lib/diario';
+import { modulo, proximoModulo } from '../lib/ordem';
+import Titulo from '../components/Titulo';
 import { TRILHAS } from '../data/trilhas';
 import { useProgresso } from '../hooks/useProgresso';
 import { CenaTrono } from '../components/Arte';
@@ -22,32 +24,57 @@ export default function Home() {
     return () => clearTimeout(t);
   }, [state?.rolarPara, location.key]);
 
-  // próximo passo: o primeiro módulo ainda não aprovado, na ordem das trilhas
-  const proximo = TRILHAS.flatMap((t) => t.modulos).find((n) => !aprovados[n]);
-  const comecou = Object.keys(progresso).length > 0;
+  const [diario, setDiario] = useState(lerDiario);
+  const proximo = proximoModulo(aprovados);
+  // decidido ao abrir a página, para a tela não mudar no meio de uma resposta
+  const [voltou] = useState(() =>
+    [progresso, aprovados].some((r) => Object.values(r).some(Boolean)) || diario.ofensiva > 0 || diario.escolhas.length > 0);
+  const missao = <MissaoDiaria diario={diario} setDiario={setDiario} />;
 
   return (
     <>
-      <section className="abertura" id="inicio">
-        <div className="abertura-texto">
-          <h1>Aprenda cibersegurança mexendo</h1>
-          <p>Um Linux de verdade dentro do navegador, sem instalar nada.</p>
-          <div className="hero-actions">
-            <button type="button" className="btn-primary" onClick={abrirMaquina}>Ligar minha máquina</button>
-            {proximo && (
-              <Link className="btn-quiet" to={`/modulo/${proximo}`}>
-                {comecou ? `Continuar no módulo ${proximo}` : 'Começar pelo módulo 01'}
+      {voltou ? (
+        <>
+          <section className="painel" id="inicio">
+            <h1>Bom te ver de novo</h1>
+            <div className="painel-dados">
+              <span className="painel-seq">Sequência: {diario.ofensiva} {diario.ofensiva === 1 ? 'dia' : 'dias'}</span>
+              <Titulo prefixo="Nível: " />
+            </div>
+            {proximo ? (
+              <Link className="btn-primary painel-continuar" to={`/modulo/${proximo}`}>
+                Continuar: {modulo(proximo).titulo}
               </Link>
+            ) : (
+              <p>Você passou em todos os quizzes. Faça a missão de hoje para não esquecer.</p>
             )}
+            <button type="button" className="btn-quiet link-botao" onClick={abrirMaquina}>Testar o terminal</button>
+          </section>
+          {missao}
+        </>
+      ) : (
+        <section className="abertura" id="inicio">
+          <div className="abertura-texto">
+            <h1>Aprenda cibersegurança mexendo</h1>
+            <p>Do zero, com quizzes e um Linux de verdade no navegador. De graça.</p>
+            <div className="hero-actions">
+              <Link className="btn-primary" to={`/modulo/${proximo}`}>Começar do zero</Link>
+              <button type="button" className="btn-quiet link-botao" onClick={abrirMaquina}>Testar o terminal</button>
+            </div>
+            <ol className="passos">
+              <li>Aprenda</li>
+              <li>Pratique</li>
+              <li>Volte amanhã</li>
+            </ol>
           </div>
-        </div>
-        <div className="abertura-cena">
-          <CenaTrono />
-        </div>
-      </section>
+          <div className="abertura-cena">
+            <CenaTrono />
+          </div>
+        </section>
+      )}
 
       <section className="section" id="modulos">
-        <h2 className="titulo-simples">Escolha uma trilha</h2>
+        <h2 className="titulo-simples">{voltou ? 'Trilhas' : 'Escolha uma trilha'}</h2>
         <div className="trilhas">
           {TRILHAS.map((t) => {
             const feitos = t.modulos.filter((n) => aprovados[n]).length;
@@ -67,7 +94,7 @@ export default function Home() {
         {TRILHAS.map((t) => (
           <ul key={t.id} className="salas" hidden={t.id !== trilha}>
             {t.modulos.map((num) => {
-              const m = MODULOS.find((x) => x.num === num)!;
+              const m = modulo(num);
               const lido = !!progresso[num];
               return (
                 <li key={num}>
@@ -86,7 +113,7 @@ export default function Home() {
         ))}
       </section>
 
-      <MissaoDiaria />
+      {!voltou && missao}
 
       <p className="aviso-curto">
         Use estas técnicas só em máquinas suas ou com autorização escrita. Invadir sistemas é crime (art. 154-A do Código Penal).

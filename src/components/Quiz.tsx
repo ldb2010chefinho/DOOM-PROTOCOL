@@ -1,16 +1,20 @@
 import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { quizData } from '../data/quiz';
 import { useProgresso } from '../hooks/useProgresso';
 import { registrarCheckpoint } from '../lib/diario';
 import { Guardiao } from './Arte';
+import Comemoracao from './Comemoracao';
+import { modulo, proximoModulo } from '../lib/ordem';
 
 const APROVACAO_MINIMA = 0.7; // 70% de acertos libera o módulo
 
 export default function Quiz({ mod }: { mod: string }) {
   const perguntas = quizData[mod];
-  const { respostas, definirResposta, aprovarModulo, limparQuiz } = useProgresso();
+  const { respostas, aprovados, rank, definirResposta, aprovarModulo, limparQuiz } = useProgresso();
   const [corrigido, setCorrigido] = useState(false);
   const [tentativa, setTentativa] = useState(0);
+  const [tituloAntes, setTituloAntes] = useState('');
 
   // ordem das alternativas sorteada a cada tentativa (o que se salva é o índice original)
   const ordens = useMemo(
@@ -20,6 +24,8 @@ export default function Quiz({ mod }: { mod: string }) {
 
   if (!perguntas) return null;
 
+  const proximo = proximoModulo({ ...aprovados, [mod]: true }, mod);
+
   const marcadas = perguntas.map((_, i) => respostas[mod]?.[i] ?? null);
   const respondidas = marcadas.filter((m) => m !== null).length;
   const completo = respondidas === perguntas.length;
@@ -27,6 +33,7 @@ export default function Quiz({ mod }: { mod: string }) {
   const passou = acertos / perguntas.length >= APROVACAO_MINIMA;
 
   function corrigir() {
+    setTituloAntes(rank.label);
     setCorrigido(true);
     registrarCheckpoint();
     if (passou) aprovarModulo(mod); // passar no checkpoint aprova o módulo
@@ -81,13 +88,6 @@ export default function Quiz({ mod }: { mod: string }) {
           {completo || corrigido ? 'Verificar respostas' : `Responda todas (${respondidas}/${perguntas.length})`}
         </button>
 
-        {corrigido && (
-          <div className="quiz-guardiao">
-            <Guardiao tipo={passou ? 'automato-festa' : 'bruxa'} altura={122} />
-            <p className="fala">{passou ? 'Excelente! Mais um protocolo dominado.' : 'Quase. Revise os pontos marcados e tente de novo.'}</p>
-          </div>
-        )}
-
         <div className={'quiz-result' + (corrigido ? ' shown ' + (passou ? 'pass' : 'fail') : '')} aria-live="polite">
           {corrigido && (
             <>
@@ -101,6 +101,23 @@ export default function Quiz({ mod }: { mod: string }) {
             </>
           )}
         </div>
+
+        {corrigido && passou && (
+          <div className="quiz-fim">
+            <Comemoracao tituloAntes={tituloAntes} />
+            {proximo && (
+              <Link className="btn-primary quiz-proxima" to={`/modulo/${proximo}`}>
+                Próxima lição: {modulo(proximo).curto}
+              </Link>
+            )}
+          </div>
+        )}
+        {corrigido && !passou && (
+          <div className="quiz-guardiao">
+            <Guardiao tipo="automato" altura={122} />
+            <p className="fala">Quase. Revise os pontos marcados e tente de novo.</p>
+          </div>
+        )}
       </div>
     </div>
   );
