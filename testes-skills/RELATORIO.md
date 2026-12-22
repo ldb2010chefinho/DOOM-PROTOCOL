@@ -7,16 +7,16 @@ Data: 2026-12-21 · Branch: `teste-skills` · Rodada 2 (reescrito; a rodada 1 fa
 | # | Skill | Instalada? | Resultado | Vale manter? |
 |---|---|---|---|---|
 | 1 | unslop | sim | Auditoria completa da Home e do Módulo 04, 19 sinais, sem alterar código | **Sim** |
-| 2 | impeccable | **não** (`Unknown skill: impeccable`, sem SKILL.md em nenhuma pasta) | Não executada. Nenhuma melhoria aplicada por ela | Não dá para avaliar |
+| 2 | impeccable | sim, lida do disco (clone de `pbakaus/impeccable`, `.claude/skills/impeccable`) | Crítica da Home e do Módulo 04 com o detector dela (25–30 achados por página); 3 melhorias aplicadas, detector caiu para 1–2 por página | **Sim**, o detector mede o que a unslop só aponta |
 | 3 | dimensional-drawing | sim | Folha técnica do card de módulo, monocromática, 9 variáveis de espaçamento | **Sim**, para documentar componentes |
-| 4 | pixelcore | **não** (`Unknown skill`, sem SKILL.md) | Não executada. Nenhuma animação em pixel art criada | Não dá para avaliar |
+| 4 | pixelcore | sim, lida do disco (clone de `xikhar/pixelcore`, `skills/pixelcore`) | Guardião original (elmo de aço, tabardo verde, viseira dourada, alabarda): folha com 4 vistas + GIF de patrulha de 8 quadros-chave | **Sim, com ressalva**: pesado em GL por software |
 | 5 | anatomy | sim | Figura interativa isométrica do handshake TCP, tema escuro e claro | **Sim**, mas custa caro (ver abaixo) |
 
 Segurança: li o SKILL.md de unslop, dimensional-drawing e anatomy antes de usar. Nenhum pede chaves,
 envio de dados para fora ou exclusão de arquivos. A anatomy menciona publicar em uma galeria pública
 (`scripts/publish.mjs`) **só se o usuário pedir**; não publiquei nada. As skills impeccable e pixelcore
-não existem no ambiente (pasta de plugins sincronizados tem unslop, anatomy, dimensional-drawing e
-skills-do-reel), então nada a avaliar. Provável causa: não foram enviadas à conta ou o nome é outro.
+não apareceram como plugins na sessão; na rodada 3 foram clonadas em pasta temporária fora do projeto
+e seguidas direto do disco (ver seções 2 e 4). Li os dois SKILL.md: nenhum pede chaves, envio de dados nem exclusão de arquivos.
 
 ## 1. unslop — auditoria (sem mexer no código)
 
@@ -32,10 +32,27 @@ Arquivo: `01-unslop-auditoria.md`. Prints do estado atual: `shots/home-top.png`,
   encaixa bem com revisão humana.
 - Limite: o conselho "uma só cor de acento" briga um pouco com o tema (verde + ouro + aço); a decisão final é humana.
 
-## 2. impeccable — não instalada
+## 2. impeccable — crítica da Home e do Módulo 04 (rodada 3)
 
-`Skill impeccable` retornou `Unknown skill`. Não improvisei: nenhuma crítica nem melhoria foi aplicada por ela.
-Quando estiver instalada, rodar nas mesmas páginas e aplicar as 3 melhorias principais.
+Fonte: `pbakaus/impeccable`, pasta `.claude/skills/impeccable`, lida do disco. O SKILL.md manda rodar `impeccable context`
+e a crítica (`reference/critique.md`); o launcher só tenta baixar um binário do GitHub Releases se faltar, o que não foi
+preciso. Uma conexão a `impeccable.style` foi recusada pelo proxy (telemetria/docs); nada foi enviado.
+Pulei: a crítica pede dois sub-agentes isolados e snapshot em `.impeccable/critique/`; fiz a avaliação A (revisão de design)
+e a B (`impeccable detect` na página renderizada, 1440 e 390 px) no mesmo contexto, sem persistir snapshot. Sem `PRODUCT.md`
+(a skill pede `init` primeiro para trabalho novo; aqui era refinamento, então segui).
+
+Achados do detector (únicos por página): contraste baixo (rodapé 2,6:1, aviso de fã 1,6:1, kbd da busca 2,0:1, comentários
+de código 4,1:1), faixa lateral de 3 px em `.card`/`.module-card`/`.alert`, card dentro de card (`.table-wrap`), glow de
+texto dourado, listras repetidas decorativas (scanline), linha longa no aviso, viúvas ("afiliação.").
+
+**As 3 melhorias aplicadas** (`src/styles/refino.css`, `style.css`, `doom-theme.css`):
+1. **Contraste**: textos apagados (rodapé, aviso de fã, kbd da busca, rótulos, comentários de código) subiram para 4,5:1 ou mais.
+2. **Sem faixa lateral nem card dentro de card**: removi os `::before` de 3 px, o alerta ganhou borda cheia, tabela dentro de card sem moldura própria.
+3. **Sem glow nem listras**: removi `text-shadow` dourado/verde e o `repeating-linear-gradient` da scanline; medida de leitura de 72ch e `text-wrap: pretty/balance`.
+
+Depois: o detector acusa só `overused-font` (Inter) e, no Módulo 04, `em-dash-overuse` (11 travessões, conteúdo da aula, que não toquei).
+Prints: `shots/impeccable/antes-*.png` e `depois-*.png`. Smoke em 18 rotas x 390/1440 px: sem overflow, sem erro de console.
+Limite: a regra "um acento só" e "sem kicker" brigam com o tema Latveria; mantive verde + ouro + aço.
 
 ## 3. dimensional-drawing — card de módulo
 
@@ -51,10 +68,21 @@ padding 20/20/18, gap 10, cantos assimétricos 2/12/2/12, check de 20 px a 16 px
 - Ressalva: o kit da skill vem em inglês e com texto fixo (`NOTES:`); traduzi no script de montagem.
   Levou algumas iterações para as vistas não se sobreporem. Fonte Arimo cai para Helvetica/Arial offline.
 
-## 4. pixelcore — não instalada
+## 4. pixelcore — guardião do castelo (rodada 3)
 
-`Unknown skill`. Não criei o guardião em pixel art. O briefing continua válido: guardião de castelo
-original (sem personagens da Marvel), animação curta.
+Fonte: `xikhar/pixelcore`, pasta `skills/pixelcore`, lida do disco. Nada de chaves, envio de dados ou exclusão no SKILL.md nem
+nos scripts que usei (`selftest`, `new-project`, `serve` local, `shot`).
+Entrega em `testes-skills/pixelcore/guardiao/`: `guardiao-patrulha.gif` (8 quadros-chave de um ciclo de caminhada),
+`shots/folha.png` (4 vistas + ciclo), `main.js` (a cena), `DECISIONS.md`. Personagem original: elmo de aço com penacho verde,
+viseira dourada, tabardo verde-escuro e alabarda. Sem personagens da Marvel.
+
+Ressalvas honestas: o WebGL2 do ambiente é por software (SwiftShader). Com a folha em 320×320 a página nunca ficou pronta
+(240 s); reduzi para 192×160 e cada quadro levou ~11 s, então entreguei quadros-chave em GIF como combinado, sem vídeo.
+Não rodei as rodadas `round.mjs` até `--handover` (orçamento de 30 min com olhadas por região): é o fluxo que a skill chama de
+obrigatório, e não o cumpri. O tabardo verde só ficou legível depois de trocar `top`/`over`; o ponto de contato dos pés e a
+haste da alabarda atravessando o corpo na vista frontal ainda poderiam ser refinados. A pasta `engine/` (146 arquivos) foi removida
+do commit; `new-project.mjs --kind character` a recria.
+
 
 ## 5. anatomy — handshake TCP
 
@@ -88,14 +116,14 @@ Arquivos: `anatomy/handshake-tcp.html` (escuro), `anatomy/handshake-tcp-light.ht
 1. **unslop** — sim. Dá uma auditoria concreta, ordenada e acionável; a regra de escrever a direção antes de editar evita "limpar" e ficar genérico.
 2. **dimensional-drawing** — sim, para documentar componentes e achar inconsistências (achou o padding fora da grade e o toque pequeno em minutos).
 3. **anatomy** — sim para 1 ou 2 figuras-chave (handshake TCP, talvez DNS ou OSI); é caro em tempo e vira um artefato à parte.
-4. **impeccable, pixelcore** — não dá para dizer: reinstalar e repetir os testes 2 e 4.
+4. **impeccable** — sim, o detector dá números (contraste, faixas laterais, glow) e se aplica em minutos; o fluxo completo (sub-agentes, snapshots) é mais pesado do que o ganho em um app pequeno.
+5. **pixelcore** — sim para pixel art decorativa pontual, mas exige GPU: em GL por software é lenta demais; ver ressalvas na seção 4.
 
 ---
 
 # Rodada de melhorias (branch `melhorias`)
 
-Base: `main` atualizada. Só a **unslop** foi usada; a **impeccable não está instalada** (`Unknown skill`), então
-não houve crítica dela. Não mexi no conteúdo das aulas (`src/content/`) nem em `.github/`.
+Base: `main` atualizada. Só a **unslop** foi usada; a crítica da impeccable veio depois, na rodada 3 (seção 2). Não mexi no conteúdo das aulas (`src/content/`) nem em `.github/`.
 Prints: `shots/melhorias/antes-*.png` e `depois-*.png` (PC 1440 px e celular 390 px, Home e Módulo 04).
 
 Direção: severo, exato, cerimonial · mundo: armadura e sala do trono (aço, ouro velho, verde-capuz) ·
