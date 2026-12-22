@@ -1,6 +1,4 @@
-import { useEffect, useState } from 'react';
 import doomPe from '../assets/pixel/doom-pe.png';
-import seloDoom from '../assets/pixel/selo-doom.png';
 import doomTrono from '../assets/pixel/doom-trono.png';
 import bandeira from '../assets/pixel/bandeira.png';
 import brasao from '../assets/pixel/brasao.png';
@@ -54,18 +52,6 @@ export function Guardiao({ tipo, altura = 183 }: { tipo: keyof typeof GUARDIOES;
   );
 }
 
-// Logo do header: a máscara e o brasão se alternam de tempos em tempos
-export function LogoAlternada() {
-  const [mostraBrasao, setMostraBrasao] = useState(false);
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const t = window.setInterval(() => setMostraBrasao(v => !v), 7000);
-    return () => window.clearInterval(t);
-  }, []);
-  return (
-    <span className="logo-troca" aria-hidden="true">
-      <img src={seloDoom} alt="" className={mostraBrasao ? 'oculto' : ''} />
-      <img src={brasao} alt="" className={mostraBrasao ? '' : 'oculto'} />
-    </span>
-  );
+export function Logo() {
+  return <img className="logo-brasao" src={brasao} alt="" width={32} height={32} />;
 }

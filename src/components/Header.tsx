@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useProgresso } from '../hooks/useProgresso';
-import { LogoAlternada } from './Arte';
+import { Logo } from './Arte';
 import { abrirMaquina } from './Maquina';
 
 interface Props {
@@ -28,7 +28,7 @@ export default function Header({ menuAberto, onAlternarMenu, onAbrirBusca }: Pro
           </svg>
         </button>
         <div className="logo">
-          <LogoAlternada />
+          <Logo />
           <Link to="/" className="logo-link">DOOM PROTOCOL</Link>
         </div>
       </div>
