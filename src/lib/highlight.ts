@@ -10,6 +10,8 @@ import powershell from 'highlight.js/lib/languages/powershell';
 import xml from 'highlight.js/lib/languages/xml'; // cobre HTML
 import dos from 'highlight.js/lib/languages/dos';
 import dockerfile from 'highlight.js/lib/languages/dockerfile';
+import http from 'highlight.js/lib/languages/http';
+import plaintext from 'highlight.js/lib/languages/plaintext';
 
 hljs.registerLanguage('python', python);
 hljs.registerLanguage('bash', bash);
@@ -20,5 +22,7 @@ hljs.registerLanguage('xml', xml);
 hljs.registerLanguage('html', xml);
 hljs.registerLanguage('dos', dos);
 hljs.registerLanguage('dockerfile', dockerfile);
+hljs.registerLanguage('http', http);
+hljs.registerLanguage('plaintext', plaintext);
 
 export default hljs;
