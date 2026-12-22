@@ -1,3 +1,8 @@
+<div class="bloco objetivos">
+  <p><strong>Ao final você consegue:</strong></p>
+  <ul><li>dizer para que serve cada peça</li><li>explicar por que a RAM apaga ao desligar</li><li>descrever o caminho de um clique até o hardware</li></ul>
+</div>
+
 <div class="card">
         <h3>2.1 Componentes Essenciais</h3>
         <p><strong>CPU (Processador)</strong> — Cérebro do computador. Executa instruções de programas. Arquiteturas: x86, x64, ARM, RISC-V.</p>
@@ -14,11 +19,28 @@
 
 <div class="card">
         <h3>2.2 Como um Computador Funciona (Resumo)</h3>
-        <pre data-lang="fluxo"><code>Usuario -&gt; Software -&gt; Sistema Operacional -&gt; Drivers -&gt; Hardware</code></pre>
+        <p class="antes">O desenho mostra o caminho de um pedido até a peça física. Observe que o programa não fala direto com o hardware.</p>
+        <pre data-lang="fluxo"><code>Usuário -&gt; Software -&gt; Sistema Operacional -&gt; Drivers -&gt; Hardware</code></pre>
         <ol class="content-list">
-          <li>Usuario interage com software (aplicativo)</li>
+          <li>Usuário interage com software (aplicativo)</li>
           <li>Sistema Operacional gerencia recursos</li>
           <li>Drivers traduzem comandos para hardware</li>
-          <li>Hardware executa as operacoes fisicas</li>
+          <li>Hardware executa as operações físicas</li>
         </ol>
       </div>
+
+<div class="bloco">
+  <h3>Exercícios</h3>
+  <p><strong>A.</strong> Descubra quanta RAM, qual CPU e que tipo de disco o seu aparelho tem.</p>
+  <details><summary>Dica</summary><p>No Windows, o Gerenciador de Tarefas mostra; no Linux, free -h e lscpu.</p></details>
+  <p><strong>B.</strong> Ache o endereço MAC da sua placa de rede.</p>
+  <details><summary>Dica</summary><p>ipconfig /all no Windows, ip link no Linux.</p></details>
+</div>
+
+<div class="bloco">
+  <h3>Erros comuns</h3>
+  <ul>
+    <li><strong>Confundir RAM com armazenamento.</strong> RAM é a mesa de trabalho; SSD é o armário.</li>
+    <li><strong>Ignorar atualização de firmware.</strong> BIOS/UEFI também recebe correções do fabricante.</li>
+  </ul>
+</div>

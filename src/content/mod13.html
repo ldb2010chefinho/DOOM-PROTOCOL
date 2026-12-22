@@ -1,3 +1,8 @@
+<div class="bloco objetivos">
+  <p><strong>Ao final você consegue:</strong></p>
+  <ul><li>explicar a responsabilidade compartilhada</li><li>achar permissões e portas expostas</li><li>rodar um contêiner sem root</li></ul>
+</div>
+
 <div class="card">
         <h3>13.1 Modelos de Serviço Cloud</h3>
         <div class="table-wrap">
@@ -15,9 +20,10 @@
 
 <div class="card">
         <h3>13.2 Segurança em AWS (exemplos aplicáveis a Azure/GCP)</h3>
+        <p class="antes">Comandos de auditoria da AWS. Eles só consultam; observe buckets públicos e a porta 22 aberta para o mundo.</p>
         <pre data-lang="bash"><code class="language-bash"># AWS CLI — Auditoria de segurança básica
 
-# Listar TODOS os buckets S3 e conferir o bloqueio publico de cada um
+# Listar TODOS os buckets S3 e conferir o bloqueio público de cada um
 aws s3api list-buckets
 aws s3api get-public-access-block --bucket nome-do-bucket
 
@@ -53,6 +59,7 @@ aws cloudtrail lookup-events --lookup-attributes AttributeKey=EventName,Attribut
 
 <div class="card">
         <h3>13.3 Container Security (Docker &amp; Kubernetes)</h3>
+        <p class="antes">Um Dockerfile com boas práticas. Observe a imagem mínima e a linha USER.</p>
         <pre data-lang="dockerfile"><code class="language-dockerfile"># Dockerfile SEGURO — boas práticas
 # Use imagens oficiais e mínimas
 FROM python:3.11-slim
@@ -67,6 +74,7 @@ USER appuser
 
 EXPOSE 8080
 CMD ["python", "app.py"]</code></pre>
+        <p class="antes">Restrições de segurança em um Pod do Kubernetes. Observe o que é negado ao contêiner.</p>
         <pre data-lang="yaml"><code class="language-yaml"># Kubernetes — Security Context
 apiVersion: v1
 kind: Pod
@@ -87,3 +95,19 @@ spec:
         drop:
           - ALL</code></pre>
       </div>
+
+<div class="bloco">
+  <h3>Exercícios</h3>
+  <p><strong>A.</strong> Liste o que é responsabilidade sua em uma máquina virtual na nuvem.</p>
+  <details><summary>Dica</summary><p>O provedor cuida do prédio; e do sistema operacional?</p></details>
+  <p><strong>B.</strong> Pegue um Dockerfile e tire o que roda como root.</p>
+  <details><summary>Dica</summary><p>Procure a linha USER.</p></details>
+</div>
+
+<div class="bloco">
+  <h3>Erros comuns</h3>
+  <ul>
+    <li><strong>Deixar bucket público.</strong> Ative o bloqueio de acesso público.</li>
+    <li><strong>Usar a conta raiz no dia a dia.</strong> Crie identidades com o mínimo de permissão e MFA.</li>
+  </ul>
+</div>

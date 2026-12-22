@@ -1,3 +1,8 @@
+<div class="bloco objetivos">
+  <p><strong>Ao final você consegue:</strong></p>
+  <ul><li>explicar o papel do Red Team</li><li>reconhecer ofuscação para detectar</li></ul>
+</div>
+
 <div class="card">
         <h3>15.1 Diferença Pentest vs Red Team</h3>
         <div class="table-wrap">
@@ -16,14 +21,15 @@
 
 <div class="card">
         <h3>15.2 Técnicas de Evasão (conceitos, para fins de detecção defensiva)</h3>
+        <p class="antes">Exemplos curtos de codificação que um defensor precisa reconhecer. Use para detectar, nunca contra sistema sem autorização.</p>
         <pre data-lang="powershell"><code class="language-powershell"># Estes exemplos ilustram por que Defenders monitoram
-# ofuscacao e encoding — use para reconhecer e detectar, nao para atacar sistemas sem autorizacao.
+# ofuscação e encoding — use para reconhecer e detectar, não para atacar sistemas sem autorização.
 
 # Encoding de comandos (o que um SOC deve saber identificar em logs)
 $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes("whoami"))
 # powershell -enc &lt;base64&gt; costuma ser sinalizado por EDRs modernos
 
-# Living Off The Land (LOLBins) — binarios legitimos usados de forma maliciosa
+# Living Off The Land (LOLBins) — binários legítimos usados de forma maliciosa
 # Defensores devem monitorar uso anomalo de: certutil, bitsadmin, mshta, regsvr32</code></pre>
       </div>
 
@@ -36,3 +42,19 @@ $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes("whoami")
           <li><strong>HTTPS C2:</strong> Tráfego criptografado que se mistura com tráfego legítimo</li>
         </ul>
       </div>
+
+<div class="bloco">
+  <h3>Exercícios</h3>
+  <p><strong>A.</strong> Decodifique um texto em Base64 na máquina.</p>
+  <details><summary>Dica</summary><p>base64 -d.</p></details>
+  <p><strong>B.</strong> Compare pentest e Red Team em duas frases cada.</p>
+  <details><summary>Dica</summary><p>Pense no objetivo e no aviso à equipe de defesa.</p></details>
+</div>
+
+<div class="bloco">
+  <h3>Erros comuns</h3>
+  <ul>
+    <li><strong>Achar que codificar esconde de verdade.</strong> O defensor decodifica na hora.</li>
+    <li><strong>Agir sem regras de engajamento.</strong> Tudo é combinado por escrito.</li>
+  </ul>
+</div>

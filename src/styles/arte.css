@@ -251,3 +251,16 @@ header .titulo-explica { position: absolute; right: 0; top: calc(100% + 8px); wi
 .backup button, .backup label { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--e4); border: 1px solid var(--linha); border-radius: 6px; background: none; color: var(--t1); cursor: pointer; font: inherit; }
 .backup input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .backup label:focus-within { outline: 2px solid var(--ouro); outline-offset: 2px; }
+
+/* ---------- Páginas de módulo ---------- */
+.indice ul { list-style: none; display: flex; flex-wrap: wrap; gap: var(--e2); padding: 0; margin: 0 0 var(--e4); }
+.indice button { min-height: 44px; padding: 0 var(--e3); background: none; border: 1px solid var(--linha); border-radius: 6px; color: var(--t2); font: inherit; font-size: 0.875rem; text-align: left; cursor: pointer; }
+.indice button:hover { color: var(--t1); border-color: var(--ouro-suave); }
+.section h3 { scroll-margin-top: 80px; }
+.bloco { border: 1px solid var(--linha); border-radius: 10px; padding: var(--e4); margin-bottom: var(--e4); color: var(--t1); }
+.bloco h3 { font-size: 1.0625rem; margin: 0 0 var(--e3); color: var(--ouro); }
+.bloco ul { padding-left: 1.2em; margin: var(--e2) 0 0; }
+.bloco li, .bloco p { margin-bottom: var(--e2); line-height: 1.6; }
+.bloco summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--t2); }
+.antes { color: var(--t2); margin: var(--e3) 0 var(--e2); line-height: 1.6; }
+.codigo-longo > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; padding: 0 var(--e3); border: 1px solid var(--linha); border-radius: 8px; color: var(--t1); }

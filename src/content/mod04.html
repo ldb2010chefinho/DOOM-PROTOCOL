@@ -1,16 +1,21 @@
+<div class="bloco objetivos">
+  <p><strong>Ao final você consegue:</strong></p>
+  <ul><li>explicar as camadas OSI e TCP/IP</li><li>reconhecer IPs privados e ler um /24</li><li>ligar portas comuns aos serviços</li></ul>
+</div>
+
 <div class="card">
         <h3>4.1 Modelo OSI (7 Camadas)</h3>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Camada</th><th>Nome</th><th>Funcao</th><th>Exemplos</th></tr></thead>
+            <thead><tr><th>Camada</th><th>Nome</th><th>Função</th><th>Exemplos</th></tr></thead>
             <tbody>
-              <tr><td>7</td><td>Aplicacao</td><td>Interface com usuario</td><td>HTTP, FTP, SMTP, DNS</td></tr>
-              <tr><td>6</td><td>Apresentacao</td><td>Formatacao de dados</td><td>SSL/TLS, JPEG, ASCII</td></tr>
-              <tr><td>5</td><td>Sessao</td><td>Gerenciamento de sessoes</td><td>NetBIOS, RPC</td></tr>
-              <tr><td>4</td><td>Transporte</td><td>Entrega confiavel de dados</td><td>TCP, UDP</td></tr>
-              <tr><td>3</td><td>Rede</td><td>Enderecamento e roteamento</td><td>IP, ICMP, OSPF</td></tr>
-              <tr><td>2</td><td>Enlace de Dados</td><td>Transmissao entre nos</td><td>Ethernet, Wi-Fi (802.11), ARP, switches</td></tr>
-              <tr><td>1</td><td>Fisica</td><td>Sinais eletricos/opticos</td><td>Cabos, hubs</td></tr>
+              <tr><td>7</td><td>Aplicação</td><td>Interface com usuário</td><td>HTTP, FTP, SMTP, DNS</td></tr>
+              <tr><td>6</td><td>Apresentação</td><td>Formatação de dados</td><td>SSL/TLS, JPEG, ASCII</td></tr>
+              <tr><td>5</td><td>Sessão</td><td>Gerenciamento de sessões</td><td>NetBIOS, RPC</td></tr>
+              <tr><td>4</td><td>Transporte</td><td>Entrega confiável de dados</td><td>TCP, UDP</td></tr>
+              <tr><td>3</td><td>Rede</td><td>Endereçamento e roteamento</td><td>IP, ICMP, OSPF</td></tr>
+              <tr><td>2</td><td>Enlace de Dados</td><td>Transmissão entre nos</td><td>Ethernet, Wi-Fi (802.11), ARP, switches</td></tr>
+              <tr><td>1</td><td>Física</td><td>Sinais eletricos/opticos</td><td>Cabos, hubs</td></tr>
             </tbody>
           </table>
         </div>
@@ -22,7 +27,7 @@
           <table>
             <thead><tr><th>Camada</th><th>Protocolos</th></tr></thead>
             <tbody>
-              <tr><td>Aplicacao</td><td>HTTP, HTTPS, FTP, SSH, DNS, DHCP</td></tr>
+              <tr><td>Aplicação</td><td>HTTP, HTTPS, FTP, SSH, DNS, DHCP</td></tr>
               <tr><td>Transporte</td><td>TCP, UDP</td></tr>
               <tr><td>Internet</td><td>IP, ICMP, ARP</td></tr>
               <tr><td>Acesso a Rede</td><td>Ethernet, Wi-Fi</td></tr>
@@ -32,10 +37,11 @@
       </div>
 
 <div class="card">
-        <h3>4.3 Enderecamento IP</h3>
-        <p><strong>IPv4</strong> — 32 bits, formato decimal pontuado: 192.168.1.1. Classes de rede: A, B, C, D (multicast), E (experimental). Enderecos privados: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16</p>
-        <p><strong>IPv6</strong> — 128 bits, formato hexadecimal: 2001:0db8:85a3::8a2e:0370:7334. Espaco de enderecamento muito maior. Suporta IPsec, mas ele nao vem ligado sozinho; IPv6 mal configurado tambem e um risco.</p>
-        <p><strong>Mascara de Sub-rede e CIDR</strong></p>
+        <h3>4.3 Endereçamento IP</h3>
+        <p><strong>IPv4</strong> — 32 bits, formato decimal pontuado: 192.168.1.1. Classes de rede: A, B, C, D (multicast), E (experimental). Endereços privados: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16</p>
+        <p><strong>IPv6</strong> — 128 bits, formato hexadecimal: 2001:0db8:85a3::8a2e:0370:7334. Espaço de endereçamento muito maior. Suporta IPsec, mas ele não vem ligado sozinho; IPv6 mal configurado também e um risco.</p>
+        <p><strong>Máscara de Sub-rede e CIDR</strong></p>
+        <p class="antes">Quantos endereços cabem em cada tamanho de rede. Observe que quanto menor o número depois da barra, maior a rede.</p>
         <pre data-lang="bash"><code class="language-bash">192.168.1.0/24  -&gt;  256 IPs (254 hosts)
 192.168.0.0/16  -&gt;  65.536 IPs (65.534 hosts)
 10.0.0.0/8      -&gt;  16.777.216 IPs</code></pre>
@@ -45,11 +51,11 @@
         <h3>4.4 Protocolos Essenciais — TCP vs UDP</h3>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Caracteristica</th><th>TCP</th><th>UDP</th></tr></thead>
+            <thead><tr><th>Característica</th><th>TCP</th><th>UDP</th></tr></thead>
             <tbody>
-              <tr><td>Confiabilidade</td><td>Alta (confirma entrega)</td><td>Baixa (sem confirmacao)</td></tr>
-              <tr><td>Velocidade</td><td>Mais lento</td><td>Mais rapido</td></tr>
-              <tr><td>Ordem</td><td>Mantem ordem dos pacotes</td><td>Nao garante ordem</td></tr>
+              <tr><td>Confiabilidade</td><td>Alta (confirma entrega)</td><td>Baixa (sem confirmação)</td></tr>
+              <tr><td>Velocidade</td><td>Mais lento</td><td>Mais rápido</td></tr>
+              <tr><td>Ordem</td><td>Mantem ordem dos pacotes</td><td>Não garante ordem</td></tr>
               <tr><td>Uso</td><td>HTTP, FTP, SSH</td><td>DNS, streaming, jogos</td></tr>
               <tr><td>Handshake</td><td>3-way handshake</td><td>Sem handshake</td></tr>
             </tbody>
@@ -61,7 +67,7 @@
         <h3>4.4 Portas Comuns</h3>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Porta</th><th>Protocolo</th><th>Servico</th></tr></thead>
+            <thead><tr><th>Porta</th><th>Protocolo</th><th>Serviço</th></tr></thead>
             <tbody>
               <tr><td>20/21</td><td>TCP</td><td>FTP</td></tr>
               <tr><td>22</td><td>TCP</td><td>SSH</td></tr>
@@ -83,15 +89,18 @@
 
 <div class="card">
         <h3>4.5 DNS, DHCP, VPN</h3>
-        <p><strong>DNS</strong> — Traduz nomes de dominio em IPs:</p>
-        <pre data-lang="fluxo"><code>usuario -&gt; google.com -&gt; DNS -&gt; 142.250.80.46</code></pre>
+        <p><strong>DNS</strong> — Traduz nomes de domínio em IPs:</p>
+        <p class="antes">O caminho de uma consulta DNS: o nome entra e o IP volta.</p>
+        <pre data-lang="fluxo"><code>usuário -&gt; google.com -&gt; DNS -&gt; 142.250.80.46</code></pre>
         <p><strong>DHCP</strong> — Atribui IPs automaticamente a rede:</p>
+        <p class="antes">A conversa do DHCP quando um aparelho entra na rede.</p>
         <pre data-lang="fluxo"><code>Dispositivo -&gt; Solicita IP -&gt; DHCP Server -&gt; Atribui IP + Gateway + DNS</code></pre>
-        <p><strong>VPN</strong> — Cria tunel criptografado sobre rede publica. Site-to-Site conecta duas redes corporativas. Remote Access: usuario individual acessa rede corporativa. Protocolos: OpenVPN, WireGuard, IPSec, L2TP.</p>
+        <p><strong>VPN</strong> — Cria túnel criptografado sobre rede pública. Site-to-Site conecta duas redes corporativas. Remote Access: usuário individual acessa rede corporativa. Protocolos: OpenVPN, WireGuard, IPSec, L2TP.</p>
       </div>
 
 <div class="card">
-        <h3>4.6 Wireshark — Analise de Pacotes</h3>
+        <h3>4.6 Wireshark — Análise de Pacotes</h3>
+        <p class="antes">Filtros para usar na barra do Wireshark. Aplique um por vez e veja quantos pacotes sobram.</p>
         <pre data-lang="wireshark"><code>ip.addr == 192.168.1.1          # Filtrar por IP
 tcp.port == 80                  # Filtrar por porta
 dns                             # Apenas DNS
@@ -114,3 +123,19 @@ frame contains "password"       # Busca texto no payload</code></pre>
           </table>
         </div>
       </div>
+
+<div class="bloco">
+  <h3>Exercícios</h3>
+  <p><strong>A.</strong> Descubra seu IP, gateway e servidor DNS. O IP é privado?</p>
+  <details><summary>Dica</summary><p>ipconfig /all, ou ip addr e ip route.</p></details>
+  <p><strong>B.</strong> No Wireshark, capture só a sua rede e filtre dns enquanto abre um site.</p>
+  <details><summary>Dica</summary><p>Procure a pergunta (query) e a resposta com o IP.</p></details>
+</div>
+
+<div class="bloco">
+  <h3>Erros comuns</h3>
+  <ul>
+    <li><strong>Confundir IP público com privado.</strong> O roteador troca o privado pelo público na saída.</li>
+    <li><strong>Achar que porta aberta já é invasão.</strong> Primeiro descubra qual serviço está nela.</li>
+  </ul>
+</div>

@@ -1,3 +1,8 @@
+<div class="bloco objetivos">
+  <p><strong>Ao final você consegue:</strong></p>
+  <ul><li>dizer o que um SOC faz</li><li>listar os logs mais úteis</li><li>ler uma regra Sigma</li></ul>
+</div>
+
 <div class="card">
         <h3>14.1 Funções do Blue Team</h3>
         <ul class="content-list">
@@ -14,6 +19,7 @@
         <h3>14.2 SIEM — Security Information and Event Management</h3>
         <p>Ferramentas populares: Splunk, Elastic Stack (ELK), QRadar, Sentinel, Wazuh</p>
         <p><strong>Logs essenciais para correlacionar:</strong></p>
+        <p class="antes">Os registros que costumam ser cruzados. Observe que cada um conta uma parte da história.</p>
         <pre data-lang="plain"><code>- Firewall (conexões bloqueadas/permitidas)
 - IDS/IPS (alertas de assinaturas)
 - Windows Event Log (Event IDs: 4625=falha login, 4688=novo processo)
@@ -25,6 +31,7 @@
 
 <div class="card">
         <h3>14.3 Detecção com Sigma Rules (exemplo)</h3>
+        <p class="antes">Uma regra Sigma que procura um download feito pelo PowerShell. Observe a seção detection.</p>
         <pre data-lang="yaml"><code class="language-yaml">title: PowerShell Download Cradle Detected
 logsource:
     product: windows
@@ -48,3 +55,19 @@ level: high</code></pre>
         </ul>
         <div class="alert">Uso: Mapear detecções, identificar gaps de cobertura e priorizar defesas.</div>
       </div>
+
+<div class="bloco">
+  <h3>Exercícios</h3>
+  <p><strong>A.</strong> Para uma conta que falhou 50 vezes e depois entrou, diga quais logs você abriria.</p>
+  <details><summary>Dica</summary><p>Autenticação, origem do IP e o que veio depois.</p></details>
+  <p><strong>B.</strong> Explique a diferença entre alerta e incidente.</p>
+  <details><summary>Dica</summary><p>Todo alerta é um problema real?</p></details>
+</div>
+
+<div class="bloco">
+  <h3>Erros comuns</h3>
+  <ul>
+    <li><strong>Fechar alerta sem anotar o motivo.</strong> Registre o que conferiu.</li>
+    <li><strong>Tratar todo alerta como ataque.</strong> Verifique o contexto antes.</li>
+  </ul>
+</div>

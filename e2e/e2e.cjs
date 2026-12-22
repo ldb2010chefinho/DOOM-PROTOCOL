@@ -48,6 +48,13 @@ const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
     if(r.cards!==meta['mod'+n].cards || r.quiz!==5 || sem(r.h2)!==sem(meta['mod'+n].titulo)) bad.push([n,r]); }
   ok('19 módulos: cards, quiz (5 perguntas) e título conferem', bad.length===0, JSON.stringify(bad));
 
+  await p.goto(U+'#/modulo/07'); await p.waitForTimeout(500);
+  ok('módulo: índice, objetivos, exercícios e dica escondida', (await p.locator('.indice button').count())>=7 && (await p.locator('.bloco.objetivos').count())===1 && !(await p.locator('.bloco details p').first().isVisible()));
+  ok('código longo começa recolhido e abre', (await p.locator('details.codigo-longo').count())>0 && !(await p.locator('details.codigo-longo pre').first().isVisible()));
+  await p.locator('details.codigo-longo summary').first().click();
+  ok('código abre ao tocar', await p.locator('details.codigo-longo pre').first().isVisible());
+  await p.locator('.indice button').last().click(); await p.waitForTimeout(900);
+  ok('índice rola até a seção', await p.evaluate(()=>window.scrollY>500));
   // realce de código e botão de copiar
   await p.goto(U+'#/modulo/06'); await p.waitForTimeout(400);
   ok('mod06: código com realce (hljs) e botão copiar', (await p.locator('pre code.hljs').count())>0 && (await p.locator('.copy-btn').count())>0, 'pre='+await p.locator('pre').count()+' hljs='+await p.locator('pre code.hljs').count());

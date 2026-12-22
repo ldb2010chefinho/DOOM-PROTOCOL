@@ -1,12 +1,18 @@
+<div class="bloco objetivos">
+  <p><strong>Ao final você consegue:</strong></p>
+  <ul><li>filtrar texto com grep, awk e sed</li><li>agendar tarefas</li><li>escrever um script de verificação</li></ul>
+</div>
+
 <div class="card">
-        <h3>9.1 Comandos Avancados</h3>
+        <h3>9.1 Comandos Avançados</h3>
+        <p class="antes">Comandos de busca, filtro e rede. Teste cada um separado antes de juntar com |.</p>
         <pre data-lang="bash"><code class="language-bash"># ============================================
 # BUSCA E FILTRO
 # ============================================
 
 # Encontrar arquivos
 find / -name "*.conf" 2&gt;/dev/null
-find /var/log -name "*.log" -mtime -7  # Ultimos 7 dias
+find /var/log -name "*.log" -mtime -7  # Últimos 7 dias
 find / -perm -4000 2&gt;/dev/null        # Arquivos SUID (privesc)
 
 # Busca em arquivos
@@ -15,7 +21,7 @@ grep -i "error" /var/log/syslog
 grep -E "(error|fail|denied)" /var/log/auth.log
 
 # ============================================
-# PERMISSOES ESPECIAIS
+# PERMISSÕES ESPECIAIS
 # ============================================
 
 # SUID - executa como dono do arquivo
@@ -31,11 +37,11 @@ chmod +t /diretorio_compartilhado
 # REDIRECIONAMENTO
 # ============================================
 
-comando &gt; arquivo.txt     # Saida para arquivo (sobrescreve)
-comando &gt;&gt; arquivo.txt    # Saida para arquivo (append)
+comando &gt; arquivo.txt     # Saída para arquivo (sobrescreve)
+comando &gt;&gt; arquivo.txt    # Saída para arquivo (append)
 comando 2&gt; erro.log       # Erros para arquivo
-comando &amp;&gt; tudo.log       # Saida + erros
-comando | grep "ok"       # Pipe: saida como entrada
+comando &amp;&gt; tudo.log       # Saída + erros
+comando | grep "ok"       # Pipe: saída como entrada
 
 # ============================================
 # CRON (AGENDAMENTO)
@@ -44,21 +50,21 @@ comando | grep "ok"       # Pipe: saida como entrada
 # Editar crontab
 crontab -e
 
-# Formato: minuto hora dia_mes mes dia_semana comando
-# Backup diario as 2h da manha
+# Formato: minuto hora dia_mes mês dia_semana comando
+# Backup diário as 2h da manha
 0 2 * * * /home/usuario/backup.sh
 
-# Scan de seguranca toda segunda as 9h
+# Scan de segurança toda segunda as 9h
 0 9 * * 1 /home/usuario/security_scan.sh
 
-# Ver crontabs de todos usuarios
+# Ver crontabs de todos usuários
 for user in $(cut -f1 -d: /etc/passwd); do
     echo "=== $user ==="
     crontab -u $user -l 2&gt;/dev/null
 done
 
 # ============================================
-# REDE AVANCADA
+# REDE AVANÇADA
 # ============================================
 
 # Capturar pacotes (tcpdump)
@@ -66,7 +72,7 @@ sudo tcpdump -i eth0 -w captura.pcap
 tcpdump -i any port 80
 tcpdump -i any host 192.168.1.1
 
-# Monitorar conexoes em tempo real
+# Monitorar conexões em tempo real
 watch -n 1 'ss -tulpn'
 
 # Rastrear rota
@@ -79,7 +85,8 @@ ip neigh</code></pre>
       </div>
 
 <div class="card">
-        <h3>9.2 Shell Scripting para Seguranca</h3>
+        <h3>9.2 Shell Scripting para Segurança</h3>
+        <p class="antes">Um script que guarda o hash dos arquivos e depois compara. Observe os modos --init e --check.</p>
         <pre data-lang="bash"><code class="language-bash">#!/bin/bash
 # ============================================
 # SCRIPT: Verificador de Integridade de Arquivos
@@ -100,6 +107,7 @@ elif [ "$1" == "--check" ]; then
 else
     echo "Uso: $0 --init | --check"
 fi</code></pre>
+        <p class="antes">Um script que conta falhas de login no log. Observe o caminho do log, que muda entre distribuições.</p>
         <pre data-lang="bash"><code class="language-bash">#!/bin/bash
 # ============================================
 # SCRIPT: Monitor de Tentativas de Login Falhas
@@ -120,3 +128,19 @@ for ip in "${IPS[@]}"; do
     # iptables -A INPUT -s "$ip" -j DROP
 done</code></pre>
       </div>
+
+<div class="bloco">
+  <h3>Exercícios</h3>
+  <p><strong>A.</strong> Na máquina, crie um arquivo de log de mentira e conte as linhas com “erro”.</p>
+  <details><summary>Dica</summary><p>grep -c.</p></details>
+  <p><strong>B.</strong> Rode o verificador de integridade, mude um arquivo e rode o --check.</p>
+  <details><summary>Dica</summary><p>Primeiro --init.</p></details>
+</div>
+
+<div class="bloco">
+  <h3>Erros comuns</h3>
+  <ul>
+    <li><strong>Esquecer chmod +x no script.</strong> Ou rode com bash script.sh.</li>
+    <li><strong>Testar script com sudo direto.</strong> Entenda cada linha antes.</li>
+  </ul>
+</div>

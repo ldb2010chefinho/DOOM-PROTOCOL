@@ -1,14 +1,19 @@
+<div class="bloco objetivos">
+  <p><strong>Ao final você consegue:</strong></p>
+  <ul><li>diferenciar hash, cifra simétrica e assimétrica</li><li>dizer quais algoritmos evitar</li><li>conferir um certificado</li></ul>
+</div>
+
 <div class="card">
         <h3>12.1 Conceitos Fundamentais</h3>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Conceito</th><th>Descricao</th><th>Uso</th></tr></thead>
+            <thead><tr><th>Conceito</th><th>Descrição</th><th>Uso</th></tr></thead>
             <tbody>
-              <tr><td>Hash</td><td>Funcao unidirecional (nao reversivel)</td><td>Armazenar senhas, verificar integridade</td></tr>
-              <tr><td>Criptografia Simetrica</td><td>Mesma chave para criptografar e descriptografar</td><td>AES, ChaCha20 — dados em repouso</td></tr>
-              <tr><td>Criptografia Assimetrica</td><td>Par de chaves (publica/privada)</td><td>RSA, ECC — TLS, assinaturas digitais</td></tr>
+              <tr><td>Hash</td><td>Função unidirecional (não reversível)</td><td>Armazenar senhas, verificar integridade</td></tr>
+              <tr><td>Criptografia Simétrica</td><td>Mesma chave para criptografar e descriptografar</td><td>AES, ChaCha20 — dados em repouso</td></tr>
+              <tr><td>Criptografia Assimétrica</td><td>Par de chaves (publica/privada)</td><td>RSA, ECC — TLS, assinaturas digitais</td></tr>
               <tr><td>Assinatura Digital</td><td>Prova de autenticidade e nao-repudio</td><td>Documentos, certificados</td></tr>
-              <tr><td>PKI</td><td>Infraestrutura de Chaves Publicas</td><td>Certificados SSL/TLS</td></tr>
+              <tr><td>PKI</td><td>Infraestrutura de Chaves Públicas</td><td>Certificados SSL/TLS</td></tr>
             </tbody>
           </table>
         </div>
@@ -16,21 +21,22 @@
 
 <div class="card">
         <h3>12.2 Algoritmos e Protocolos</h3>
+        <p class="antes">Os algoritmos mais comuns e a situação de cada um. Observe os marcados como quebrados.</p>
         <pre data-lang="plain"><code>Hashing:
-  MD5     -&gt; 128 bits (QUEBRADO, nao use para seguranca)
+  MD5     -&gt; 128 bits (QUEBRADO, não use para segurança)
   SHA-1   -&gt; 160 bits (DEPRECADO)
-  SHA-256 -&gt; 256 bits (padrao atual)
+  SHA-256 -&gt; 256 bits (padrão atual)
   SHA-3   -&gt; Familia Keccak (futuro)
   bcrypt  -&gt; Para senhas (adaptativo, lento por design)
   Argon2  -&gt; Vencedor do Password Hashing Competition
 
-Criptografia Simetrica:
-  AES-128/256 -&gt; Padrao mundial (modos: GCM, CBC, CTR)
+Criptografia Simétrica:
+  AES-128/256 -&gt; Padrão mundial (modos: GCM, CBC, CTR)
   ChaCha20    -&gt; Alternativa moderna, resistente a timing attacks
 
-Criptografia Assimetrica:
+Criptografia Assimétrica:
   RSA-2048/4096 -&gt; Fatoracao de primos
-  ECC (P-256)   -&gt; Curvas elipticas, chaves menores, mesmo nivel de seguranca
+  ECC (P-256)   -&gt; Curvas elipticas, chaves menores, mesmo nível de segurança
   Diffie-Hellman -&gt; Troca segura de chaves em canal inseguro
 
 Protocolos:
@@ -41,7 +47,8 @@ Protocolos:
       </div>
 
 <div class="card">
-        <h3>12.3 TLS/SSL na Pratica</h3>
+        <h3>12.3 TLS/SSL na Prática</h3>
+        <p class="antes">Comandos do OpenSSL para olhar e gerar certificados. O auto-assinado serve só para teste.</p>
         <pre data-lang="bash"><code class="language-bash"># Verificar certificado de um site
 openssl s_client -connect google.com:443 -servername google.com
 
@@ -52,7 +59,7 @@ openssl req -new -key server.key -out server.csr -subj "/C=BR/ST=SP/L=Sao Paulo/
 # Gerar certificado auto-assinado (apenas para testes!)
 openssl x509 -req -days 365 -in server.csr -signkey server.key -out server.crt
 
-# Verificar configuracao TLS do servidor
+# Verificar configuração TLS do servidor
 nmap --script ssl-enum-ciphers -p 443 site.com</code></pre>
         <div class="table-wrap">
           <table>
@@ -67,3 +74,19 @@ nmap --script ssl-enum-ciphers -p 443 site.com</code></pre>
           </table>
         </div>
       </div>
+
+<div class="bloco">
+  <h3>Exercícios</h3>
+  <p><strong>A.</strong> Confira o certificado de um site que você usa: quem emitiu e quando vence.</p>
+  <details><summary>Dica</summary><p>Clique no ícone ao lado do endereço no navegador.</p></details>
+  <p><strong>B.</strong> Explique por que senha se guarda com hash lento e sal.</p>
+  <details><summary>Dica</summary><p>O que o atacante faria com um hash rápido?</p></details>
+</div>
+
+<div class="bloco">
+  <h3>Erros comuns</h3>
+  <ul>
+    <li><strong>Chamar Base64 de criptografia.</strong> É só uma codificação.</li>
+    <li><strong>Inventar o próprio algoritmo.</strong> Use bibliotecas conhecidas.</li>
+  </ul>
+</div>
