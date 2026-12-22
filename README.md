@@ -343,3 +343,11 @@ Desenvolvido para estudos utilizando Inteligência Artificial como ferramenta de
 ## Arte em pixel
 
 O Doom, a bandeira, os guardiões, o logo e o favicon são desenhados por `scripts/pixel-art.py` (Python + Pillow) e salvos em `src/assets/pixel/`. Para mudar a arte, edite o script e rode `python3 scripts/pixel-art.py`.
+
+## Usar como app
+
+Abra o site publicado e escolha **Instalar app** (Chrome e Edge, no PC ou Android) ou **Compartilhar → Adicionar à Tela de Início** (iPhone).
+
+## Publicar na Vercel
+
+Em vercel.com, **Add New → Project**, importe este repositório e clique em **Deploy**. A Vercel reconhece o Vite sozinha.

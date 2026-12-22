@@ -658,6 +658,18 @@ if __name__ == '__main__':
     for nome, im in figuras.items():
         im.save(SAIDA / f'{nome}.png', optimize=True)
         print(nome, im.width // Q, 'x', im.height)  # medidas usadas em src/components/Arte.tsx
+    # ícones do app instalado: a cabeça do autômato, com margem para o recorte do celular
+    publico = SAIDA.parents[2] / 'public'
+    publico.mkdir(exist_ok=True)
+    corpo = Image.new('RGBA', (LARG, ALT), (0, 0, 0, 0))
+    automato(corpo, 0)
+    cabeca = corpo.crop((CX - 40, 18, CX + 40, 98))
+    for lado in (192, 512):
+        icone = Image.new('RGBA', (lado, lado), rgb('#06140f'))
+        escala = int(lado * .8) // 80
+        peca = cabeca.resize((80 * escala, 80 * escala), Image.NEAREST)
+        icone.alpha_composite(peca, ((lado - peca.width) // 2, (lado - peca.height) // 2))
+        icone.save(publico / f'icone-{lado}.png', optimize=True)
     plana = bandeira_plana()
     tira([bandeira_quadro(q, plana) for q in range(Q)]).save(SAIDA / 'bandeira.png', optimize=True)
     selo_doom().save(SAIDA / 'selo-doom.png', optimize=True)
