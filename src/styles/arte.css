@@ -171,3 +171,11 @@ pre::before { right: 76px; }
 .aparicao .cena-trono.cena-pe { width: 168px; }
 .cena-pe::after { inset: 75% 0 0; }
 @media (max-width: 480px) { .aparicao .cena-trono.cena-pe { width: 112px; } }
+
+/* ---------- Doom em movimento: a imagem respira e a névoa passa ---------- */
+.cena-trono img { animation: respira 7s ease-in-out infinite; transform-origin: 50% 60%; }
+@keyframes respira { 50% { transform: scale(1.035) translateY(-0.6%); } }
+.cena-trono::before { content: ''; position: absolute; z-index: 1; top: 55%; bottom: 0; left: -60%; right: -60%; pointer-events: none;
+  background: radial-gradient(22% 30% at 30% 75%, rgba(150, 190, 120, 0.35), transparent 70%), radial-gradient(26% 36% at 70% 85%, rgba(110, 170, 100, 0.35), transparent 70%);
+  animation: nevoa 9s ease-in-out infinite alternate; }
+@keyframes nevoa { from { transform: translateX(-14%); } to { transform: translateX(14%); } }
