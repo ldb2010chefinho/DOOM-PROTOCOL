@@ -127,7 +127,7 @@ export default function Busca({ aberta, onFechar }: Props) {
           )}
           {consulta.trim() && resultados.length === 0 && (
             <div className="search-empty">
-              <Guardiao tipo="bruxa-magia" altura={97} />
+              <Guardiao tipo="automato" />
               Nenhum resultado para "{consulta}".
             </div>
           )}

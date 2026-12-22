@@ -24,7 +24,7 @@ const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
   await Promise.all([
   parte('home',async p=>{
   await p.goto(U); await p.waitForTimeout(2800);
-  ok('home: Doom no trono na abertura', await p.evaluate(()=>document.querySelector('.abertura .cena-trono img')?.naturalWidth>0));
+  ok('home: Doom de corpo inteiro na abertura', await p.evaluate(()=>document.querySelector('.abertura .cena-doom img')?.naturalWidth>0));
   ok('home: ilustrações das 4 trilhas carregadas', await p.evaluate(()=>[...document.querySelectorAll('.trilha img')].filter(i=>i.naturalWidth>0).length===4));
   // missão diária: 3 perguntas, sequência de 1 dia e nada se perde ao recarregar
   for(let i=0;i<3;i++){ await p.locator('.missao .quiz-option').first().click(); await p.locator('.missao .quiz-submit-btn').click(); }
@@ -124,7 +124,7 @@ const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
   await responder('01'); await p.click('.quiz-submit-btn'); await p.waitForTimeout(500);
   ok('19/19: rank Mestre de Latvéria', sem(await p.textContent('.clearance-rank .titulo-nome'))==='mestre de latveria');
   await p.screenshot({path:S+'/r_trono.png'});
-  ok('19/19: trono dentro do resultado', (await p.locator('.quiz-fim .cena-trono').count())===1);
+  ok('19/19: Doom com bruxaria no resultado', (await p.locator('.quiz-fim .doom-magia').count())===1);
   // reset
   p.once('dialog',d=>d.accept()); await p.click('.reset-progress-btn'); await p.waitForTimeout(300);
   ok('reset zera tudo (0/17 + storage limpo)', (await p.textContent('.overall-progress-label span:last-child'))==='0/19' && (await p.evaluate(()=>localStorage.getItem('doomProtocol.progressoModulos.v1')))===null);

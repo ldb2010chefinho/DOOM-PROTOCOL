@@ -114,7 +114,7 @@ export default function Quiz({ mod }: { mod: string }) {
         )}
         {corrigido && !passou && (
           <div className="quiz-guardiao">
-            <Guardiao tipo="automato" altura={122} />
+            <Guardiao tipo="automato" />
             <p className="fala">Quase. Revise os pontos marcados e tente de novo.</p>
           </div>
         )}
