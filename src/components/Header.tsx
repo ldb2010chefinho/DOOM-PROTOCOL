@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useProgresso } from '../hooks/useProgresso';
-import { Emblema } from './Mascara';
+import { LogoAlternada } from './Mascara';
 
 interface Props {
   menuAberto: boolean;
@@ -27,7 +27,7 @@ export default function Header({ menuAberto, onAlternarMenu, onAbrirBusca }: Pro
           </svg>
         </button>
         <div className="logo">
-          <Emblema className="logo-emblem" mini />
+          <LogoAlternada />
           DOOM PROTOCOL <span>| Instituto de Treinamento Latveriano</span>
         </div>
       </div>

@@ -4,7 +4,7 @@ import { MODULOS, RESUMO } from '../data/modulos';
 import { obterConteudo } from '../lib/conteudo';
 import { ativarReveal } from '../lib/reveal';
 import { useProgresso } from '../hooks/useProgresso';
-import { Emblema } from '../components/Mascara';
+import { Emblema, Brasao } from '../components/Mascara';
 import { IconeCheck } from '../components/Icones';
 import ConteudoHtml from '../components/ConteudoHtml';
 
@@ -66,6 +66,7 @@ export default function Home() {
           <p className="hero-facts">17 módulos · teoria e prática · 15 projetos</p>
         </div>
         <div className="hero-visual">
+          <Brasao className="hero-brasao" />
           <Emblema className="hero-emblem" />
         </div>
         <div className="hero-foot">

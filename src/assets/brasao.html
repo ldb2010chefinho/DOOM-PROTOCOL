@@ -1,0 +1,33 @@
+<!-- Brasão de Latvéria (desenho original): escudo de aço, campo verde, coroa e losango dourados -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="br-field" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3e7a47"/><stop offset=".55" stop-color="#1f4a2a"/><stop offset="1" stop-color="#0a1b0e"/>
+    </linearGradient>
+    <linearGradient id="br-steel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b3bdc8"/><stop offset=".5" stop-color="#6b7683"/><stop offset="1" stop-color="#2b333c"/>
+    </linearGradient>
+    <linearGradient id="br-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ece27a"/><stop offset=".5" stop-color="#d0c416"/><stop offset="1" stop-color="#5e5809"/>
+    </linearGradient>
+    <path id="br-shield" d="M100 8 L184 28 V120 C184 176 146 214 100 232 C54 214 16 176 16 120 V28 Z"/>
+    <clipPath id="br-clip"><use href="#br-shield"/></clipPath>
+  </defs>
+  <symbol id="latveria-crest" viewBox="0 0 200 240">
+    <use href="#br-shield" fill="url(#br-steel)" stroke="#0b1015" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M100 18 L174 35 V120 C174 168 142 203 100 220 C58 203 26 168 26 120 V35 Z" fill="url(#br-field)" stroke="#0b1015" stroke-width="2"/>
+    <path d="M100 24 L168 40 V120 C168 164 138 197 100 213 C62 197 32 164 32 120 V40 Z" fill="none" stroke="#d0c416" stroke-opacity=".55" stroke-width="1.6"/>
+    <!-- faixa diagonal de aço -->
+    <g clip-path="url(#br-clip)"><path d="M16 60 L184 150 L184 168 L16 78 Z" fill="#202a30" opacity=".55"/></g>
+    <!-- coroa -->
+    <path d="M70 76 L76 50 L89 64 L100 44 L111 64 L124 50 L130 76 Z" fill="url(#br-gold)" stroke="#3d3a07" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M70 76 H130" stroke="#3d3a07" stroke-width="3"/>
+    <circle cx="76" cy="50" r="3" fill="#ece27a"/><circle cx="100" cy="44" r="3.4" fill="#ece27a"/><circle cx="124" cy="50" r="3" fill="#ece27a"/>
+    <!-- losango dourado -->
+    <path d="M100 96 L140 134 L100 172 L60 134 Z" fill="none" stroke="url(#br-gold)" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M100 112 L124 134 L100 156 L76 134 Z" fill="url(#br-gold)" stroke="#3d3a07" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="100" cy="134" r="8" fill="#14501a" stroke="#3d3a07" stroke-width="1.5"/><circle cx="100" cy="134" r="4.6" fill="#4dff63"/>
+    <!-- rebites -->
+    <g fill="#e6edf3" stroke="#10151b" stroke-width="1"><circle cx="36" cy="38" r="3.2"/><circle cx="164" cy="38" r="3.2"/><circle cx="100" cy="226" r="0"/></g>
+  </symbol>
+</svg>
