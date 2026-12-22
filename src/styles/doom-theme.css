@@ -6,22 +6,22 @@
 :root {
   --doom-steel: #8a97a6;
   --doom-steel-dark: #363f4b;
-  --doom-gold: #c9a227;
-  --doom-gold-soft: rgba(201, 162, 39, 0.35);
-  --doom-cloak: #0a2a0e;
+  --doom-gold: #d0c416;
+  --doom-gold-soft: rgba(208, 196, 22, 0.35);
+  --doom-cloak: #101b0e;
 }
 
 /* Fundo: vinheta de capa sobre a grade */
 body {
   background:
-    radial-gradient(ellipse at 50% -10%, rgba(31, 107, 36, 0.28), transparent 55%),
+    radial-gradient(ellipse at 50% -10%, rgba(47, 93, 57, 0.28), transparent 55%),
     radial-gradient(ellipse at 50% 120%, rgba(0, 0, 0, 0.7), transparent 60%),
     var(--doom-bg-primary);
   background-attachment: fixed;
 }
 
 /* ---------- Logo do header ---------- */
-.logo-emblem { width: 30px; height: 36px; filter: drop-shadow(0 0 8px rgba(46, 204, 64, 0.55)); }
+.logo-emblem { width: 30px; height: 36px; filter: drop-shadow(0 0 8px rgba(122, 169, 92, 0.55)); }
 
 /* ---------- Olhos pulsando ---------- */
 .doom-eye { animation: doom-eye-pulse 3.2s ease-in-out infinite; transform-origin: center; }
@@ -35,7 +35,7 @@ body {
 
 .hero::before {
   width: 720px; height: 720px;
-  background: radial-gradient(circle, rgba(46, 204, 64, 0.16) 0%, rgba(31, 107, 36, 0.08) 35%, transparent 70%);
+  background: radial-gradient(circle, rgba(122, 169, 92, 0.16) 0%, rgba(47, 93, 57, 0.08) 35%, transparent 70%);
 }
 
 /* feixe de luz descendo do capuz */
@@ -54,7 +54,7 @@ body {
   width: 150px;
   height: 180px;
   margin-bottom: 20px;
-  filter: drop-shadow(0 0 26px rgba(46, 204, 64, 0.45)) drop-shadow(0 8px 14px rgba(0, 0, 0, 0.7));
+  filter: drop-shadow(0 0 26px rgba(122, 169, 92, 0.45)) drop-shadow(0 8px 14px rgba(0, 0, 0, 0.7));
 }
 
 .hero-kicker {
@@ -75,7 +75,7 @@ body {
   background-clip: text;
   color: transparent;
   text-shadow: none;
-  filter: drop-shadow(0 0 22px rgba(46, 204, 64, 0.35));
+  filter: drop-shadow(0 0 22px rgba(122, 169, 92, 0.35));
   margin-bottom: 10px;
 }
 
@@ -130,7 +130,7 @@ body {
   border-radius: 50%;
   opacity: 0.75;
 }
-.card:hover { border-color: var(--doom-gold-soft); box-shadow: 0 0 26px rgba(46, 204, 64, 0.1), 0 8px 24px rgba(0, 0, 0, 0.45); }
+.card:hover { border-color: var(--doom-gold-soft); box-shadow: 0 0 26px rgba(122, 169, 92, 0.1), 0 8px 24px rgba(0, 0, 0, 0.45); }
 .card h3::before { content: '◆'; color: var(--doom-gold); font-size: 0.7em; }
 
 /* ---------- Cards de módulo ---------- */
@@ -139,7 +139,7 @@ body {
 .module-card-num { color: var(--doom-gold); text-shadow: 0 0 12px var(--doom-gold-soft); }
 
 /* ---------- Badges e alertas ---------- */
-.badge.gold { border-color: var(--doom-gold); color: #e3c566; background: rgba(201, 162, 39, 0.1); }
+.badge.gold { border-color: var(--doom-gold); color: #e3c566; background: rgba(208, 196, 22, 0.1); }
 .alert { border-left: 3px solid var(--doom-gold); }
 
 /* ---------- Acessibilidade de movimento ---------- */
@@ -173,5 +173,5 @@ body {
 }
 .pager-link small { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--doom-gold); letter-spacing: 0.1em; text-transform: uppercase; }
 .pager-link.next { text-align: right; }
-.pager-link:hover { border-color: var(--doom-gold-soft); box-shadow: 0 0 20px rgba(46, 204, 64, 0.1); transform: translateY(-2px); }
+.pager-link:hover { border-color: var(--doom-gold-soft); box-shadow: 0 0 20px rgba(122, 169, 92, 0.1); transform: translateY(-2px); }
 @media (max-width: 640px) { .pager { flex-direction: column; } }
