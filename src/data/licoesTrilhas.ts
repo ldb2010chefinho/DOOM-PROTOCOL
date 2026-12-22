@@ -37,7 +37,7 @@ export const LICOES_TRILHAS: Licao[] = [
   l('05-2', 'Ler, decidir, registrar', 7,
     `<p>Quase todo script de segurança faz três coisas: <strong>lê</strong> algo, <strong>decide</strong> e <strong>registra</strong>.</p>
 <pre><code>grep Failed /var/log/auth.log | awk '{print $NF}' | sort | uniq -c</code></pre>
-<p>O <code>grep</code> escolhe as linhas, o <code>awk</code> pega a última palavra (o IP), e <code>sort | uniq -c</code> conta as repetições.</p>
+<p>O <code>grep</code> escolhe as linhas, o <code>awk</code> pega a última palavra (o IP), e <code>sort | uniq -c</code> conta as repetições. Em outro log, o IP pode estar em outra posição.</p>
 <p><strong>Teste agora:</strong> abra a máquina e rode. Qual IP mais aparece?</p>`,
     [['No comando da lição, quem faz a parte de "decidir"?', 'grep, que escolhe as linhas', 'sort, que põe em ordem', 'O arquivo de log', 'O teclado', 'Ele separa o que interessa do resto.'],
      ['O que o "uniq -c" acrescenta?', 'A contagem de repetições', 'Uma cópia do arquivo', 'Uma cor', 'Uma senha', 'Por isso o sort vem antes: ele junta as iguais.'],

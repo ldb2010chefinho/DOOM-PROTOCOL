@@ -17,13 +17,13 @@
 
 <div class="card">
         <h3>14.2 SIEM — Security Information and Event Management</h3>
-        <p>Ferramentas populares: Splunk, Elastic Stack (ELK), QRadar, Sentinel, Wazuh</p>
+        <p>Ferramentas populares: Splunk, Elastic Stack (ELK), QRadar, Microsoft Sentinel, Wazuh</p>
         <p><strong>Logs essenciais para correlacionar:</strong></p>
         <p class="antes">Os registros que costumam ser cruzados. Observe que cada um conta uma parte da história.</p>
         <pre data-lang="plain"><code>- Firewall (conexões bloqueadas/permitidas)
 - IDS/IPS (alertas de assinaturas)
 - Windows Event Log (Event IDs: 4625=falha login, 4688=novo processo)
-- Sysmon (Event ID 1=process creation, 3=network connection, 10=process access)
+- Sysmon (Event ID 1=process creation, 3=network connection, desligado por padrão, 10=process access)
 - Proxy/Web (URLs acessadas, downloads)
 - DNS (resoluções de nomes suspeitas)
 - DHCP (atribuições de IP)</code></pre>
@@ -109,4 +109,9 @@ Próximo passo pedido: bloquear a conta e revisar a atividade</code></pre>
     <li><strong>Fechar alerta sem anotar o motivo.</strong> Registre o que conferiu.</li>
     <li><strong>Tratar todo alerta como ataque.</strong> Verifique o contexto antes.</li>
   </ul>
+</div>
+
+<div class="bloco fontes">
+  <p><strong>Fontes oficiais</strong></p>
+  <ul><li><a href="https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon" target="_blank" rel="noopener">Microsoft: Sysmon</a></li><li><a href="https://attack.mitre.org/tactics/enterprise/" target="_blank" rel="noopener">MITRE ATT&amp;CK</a></li><li><a href="https://github.com/SigmaHQ/sigma-specification" target="_blank" rel="noopener">Especificação do Sigma</a></li></ul>
 </div>

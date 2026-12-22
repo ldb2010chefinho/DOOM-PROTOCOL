@@ -99,7 +99,7 @@ Get-History</code></pre>
 /etc        -&gt; Arquivos de configuração
 /home       -&gt; Diretórios dos usuários
 /lib        -&gt; Bibliotecas compartilhadas
-/media      -&gt; Midias removiveis
+/media      -&gt; Mídias removíveis
 /mnt        -&gt; Pontos de montagem
 /opt        -&gt; Softwares opcionais
 /proc       -&gt; Informações de processos
@@ -149,7 +149,7 @@ ls -la                # a primeira coluna do "ls -la" mostra as permissões no f
 # PROCESSOS
 # ============================================
 ps aux                # a = todos os processos, u = formato com usuário dono, x = inclui processos sem terminal
-top                   # monitor interativo em tempo real de CPU/memoria por processo (pressione "q" para sair)
+top                   # monitor interativo em tempo real de CPU/memória por processo (pressione "q" para sair)
 kill -9 PID           # -9 = sinal SIGKILL, força o encerramento imediato do processo pelo número de PID
 systemctl status ssh  # mostra se o serviço "ssh" está ativo (active/running), parado ou com erro
 
@@ -169,7 +169,7 @@ ssh user@192.168.1.10  # abre uma sessão de terminal remota autenticando como "
 # ============================================
 journalctl -xe        # -x = adiciona contexto explicativo aos eventos, -e = pula direto para o final do log
 cat /var/log/syslog   # exibe o log geral do sistema (em distros baseadas em systemd, prefira "journalctl")
-df -h                 # "disk free": espaço em disco por particao; -h = valores legíveis (GB/MB em vez de blocos)
+df -h                 # "disk free": espaço em disco por partição; -h = valores legíveis (GB/MB em vez de blocos)
 free -h               # memória RAM total, usada e livre; -h = valores legíveis (GB/MB)
 du -sh /pasta         # "disk usage": -s = resume em um total (não lista cada arquivo), -h = valores legíveis</code></pre>
       </div>
@@ -196,9 +196,9 @@ IP="$1"   # guarda o argumento numa variável com nome mais claro
 # &gt; /dev/null 2&gt;&amp;1  = descarta toda a saída (stdout e stderr), só nos interessa se o comando teve sucesso
 # O "if" aqui testa o CÓDIGO DE SAÍDA do ping: 0 = sucesso (respondeu), != 0 = falhou
 if ping -c 1 -W 2 "$IP" &gt; /dev/null 2&gt;&amp;1; then
-    echo "[ONLINE] $IP esta respondendo"
+    echo "[ONLINE] $IP está respondendo"
 else
-    echo "[OFFLINE] $IP nao responde"
+    echo "[OFFLINE] $IP não responde"
 fi</code></pre>
         <p class="antes">Um script de backup que compacta uma pasta. Observe a data no nome do arquivo e a checagem de erro no final.</p>
         <pre data-lang="bash"><code class="language-bash">#!/bin/bash

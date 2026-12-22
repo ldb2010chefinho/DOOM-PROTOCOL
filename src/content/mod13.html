@@ -11,7 +11,7 @@
             <tbody>
               <tr><td>IaaS</td><td>AWS EC2, Azure VMs, GCP Compute</td><td>SO, apps, dados, configurações de rede</td></tr>
               <tr><td>PaaS</td><td>AWS Elastic Beanstalk, Heroku, Cloud Run</td><td>Aplicação e dados</td></tr>
-              <tr><td>SaaS</td><td>Office 365, Google Workspace, Salesforce</td><td>Dados e acesso dos usuários</td></tr>
+              <tr><td>SaaS</td><td>Microsoft 365, Google Workspace, Salesforce</td><td>Dados e acesso dos usuários</td></tr>
             </tbody>
           </table>
         </div>
@@ -45,7 +45,7 @@ aws cloudtrail lookup-events --lookup-attributes AttributeKey=EventName,Attribut
             <thead><tr><th>Comando</th><th>O que faz</th></tr></thead>
             <tbody>
               <tr><td><code>aws s3api list-buckets</code></td><td>Lista todos os buckets S3 da conta — o primeiro passo para depois checar quais estão configurados como públicos por engano</td></tr>
-              <tr><td><code>aws s3api get-public-access-block --bucket &lt;nome&gt;</code></td><td>Mostra as configurações de bloqueio de acesso público daquele bucket específico; se vier vazio/erro, o bucket pode não ter proteção nenhuma configurada</td></tr>
+              <tr><td><code>aws s3api get-public-access-block --bucket &lt;nome&gt;</code></td><td>Mostra as configurações de bloqueio de acesso público daquele bucket específico; se der erro, não há essa configuração no bucket. Buckets novos já nascem sem acesso público, mas uma política ou permissão pode abrir</td></tr>
               <tr><td><code>aws ec2 describe-security-groups --filters ...</code></td><td>Filtra os Security Groups (firewalls da AWS) que liberam a porta especificada — combinado com um filtro de origem <code>0.0.0.0/0</code> identifica portas administrativas abertas para a internet inteira</td></tr>
               <tr><td><code>aws iam list-users</code></td><td>Lista todos os usuários IAM (contas de acesso) cadastrados na conta</td></tr>
               <tr><td><code>aws iam list-mfa-devices --user-name &lt;user&gt;</code></td><td>Mostra se o usuário tem um dispositivo MFA (autenticação em dois fatores) registrado — resposta vazia = usuário sem MFA, um risco de segurança</td></tr>
@@ -110,4 +110,9 @@ spec:
     <li><strong>Deixar bucket público.</strong> Ative o bloqueio de acesso público.</li>
     <li><strong>Usar a conta raiz no dia a dia.</strong> Crie identidades com o mínimo de permissão e MFA.</li>
   </ul>
+</div>
+
+<div class="bloco fontes">
+  <p><strong>Fontes oficiais</strong></p>
+  <ul><li><a href="https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility" target="_blank" rel="noopener">Microsoft: responsabilidade compartilhada</a></li><li><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html" target="_blank" rel="noopener">AWS: bloqueio de acesso público no S3</a></li><li><a href="https://github.com/kubernetes/website/blob/main/content/en/docs/tasks/configure-pod-container/security-context.md" target="_blank" rel="noopener">Kubernetes: security context</a></li></ul>
 </div>

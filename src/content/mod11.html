@@ -88,13 +88,15 @@ User.objects.filter(username=input_user).first()
 # 3. Whitelist de caracteres permitidos
 import re
 if not re.match(r'^[a-zA-Z0-9_]+$', user_input):
-    raise ValueError("Input invalido")</code></pre>
+    raise ValueError("Entrada inválida")</code></pre>
         <p class="antes">Um usuário de banco que só faz o que a aplicação precisa. Observe o GRANT.</p>
         <pre data-lang="sql"><code class="language-sql">-- 4. Princípio do menor privilégio no DB
 -- Criar usuário de app apenas com permissões necessárias
 CREATE USER 'app_user'@'localhost' IDENTIFIED BY 'senha_forte';
 GRANT SELECT, INSERT, UPDATE ON seguranca_db.* TO 'app_user'@'localhost';
-REVOKE DELETE, DROP ON seguranca_db.* FROM 'app_user'@'localhost';</code></pre>
+-- DELETE e DROP não foram concedidos: então ele não pode apagar
+-- Para retirar algo que já foi concedido, use REVOKE:
+-- REVOKE UPDATE ON seguranca_db.* FROM 'app_user'@'localhost';</code></pre>
       </div>
 
 <div class="bloco">
