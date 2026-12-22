@@ -66,7 +66,7 @@ export default function Home() {
           <p className="hero-facts">17 módulos · teoria e prática · 15 projetos</p>
         </div>
         <div className="hero-visual">
-          <Brasao className="hero-brasao" />
+          <Brasao className="hero-brasao" aro />
           <Emblema className="hero-emblem" />
         </div>
         <div className="hero-foot">

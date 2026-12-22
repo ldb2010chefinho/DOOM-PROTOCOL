@@ -1,18 +1,23 @@
-/* Hero: a máscara ganha chão e um brasão atrás, em vez de flutuar no vazio */
+/* Hero: a máscara fica dentro do aro de Latvéria, sobre a faixa da bandeira, em vez de flutuar */
 .hero-visual { position: relative; align-items: center; min-height: 340px; isolation: isolate; }
 .hero-brasao {
-  position: absolute; width: 300px; height: 360px; left: 50%; top: 46%;
-  transform: translate(-50%, -50%); opacity: 0.22; z-index: -1;
+  position: absolute; width: 330px; height: 330px; left: 50%; top: 50%;
+  transform: translate(-50%, -50%); z-index: -1;
 }
-.hero-visual::before { /* chão: sombra elíptica sob a máscara */
-  content: ''; position: absolute; left: 50%; bottom: 10px; width: 280px; height: 34px;
-  transform: translateX(-50%); z-index: -1;
-  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.75), transparent 70%);
+.hero-visual::before { /* faixa preta com filetes vermelho e verde, como a cruz da bandeira */
+  content: ''; position: absolute; left: -20px; right: -20px; top: 50%; height: 124px;
+  transform: translateY(-50%); z-index: -2;
+  background: linear-gradient(to bottom,
+    #a80f10 0 3px, #050807 3px 8px, #27763e 8px 11px, #050807 11px 113px,
+    #27763e 113px 116px, #050807 116px 121px, #a80f10 121px 124px);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  opacity: 0.85;
 }
-.hero-visual::after { /* filete dourado do pedestal */
-  content: ''; position: absolute; left: 50%; bottom: 22px; width: 220px; height: 1px;
+.hero-visual::after { /* chão: sombra sob a máscara */
+  content: ''; position: absolute; left: 50%; bottom: 8px; width: 260px; height: 30px;
   transform: translateX(-50%); z-index: -1;
-  background: linear-gradient(90deg, transparent, var(--ouro-suave), transparent);
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.7), transparent 70%);
 }
 .hero-emblem { position: relative; z-index: 1; }
 
@@ -20,5 +25,5 @@
 .logo-troca { position: relative; display: inline-block; width: 30px; height: 36px; flex-shrink: 0; }
 .logo-troca .logo-emblem { position: absolute; inset: 0; width: 30px; height: 36px; transition: opacity 0.8s ease; }
 .logo-troca .oculto { opacity: 0; }
-@media (max-width: 768px) { .hero-brasao { width: 200px; height: 240px; } .hero-visual { min-height: 220px; } .hero-visual::before { width: 180px; } }
+@media (max-width: 768px) { .hero-brasao { width: 220px; height: 220px; } .hero-visual { min-height: 240px; } .hero-visual::before { height: 80px; background-size: 100% 100%; } }
 @media (prefers-reduced-motion: reduce) { .logo-troca .logo-emblem { transition: none; } }
