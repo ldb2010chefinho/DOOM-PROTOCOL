@@ -72,3 +72,89 @@ pre::before { right: 76px; }
   header .logo { font-size: 0.95rem; letter-spacing: 0.02em; }
   .header-left { gap: 8px; }
 }
+
+/* ---------- Abertura ---------- */
+/* na página inicial a lista lateral some: as trilhas fazem esse papel */
+@media (min-width: 769px) {
+  .sem-lateral .sidebar { display: none; }
+  .sem-lateral main, .sem-lateral footer { margin-left: auto; margin-right: auto; max-width: 1080px; width: 100%; }
+  .menu-toggle { display: none; }
+}
+.logo-link { color: inherit; text-decoration: none; }
+.nav-links button { background: none; border: 0; cursor: pointer; color: var(--t2); font: inherit; font-size: 0.875rem; padding: 0; }
+.nav-links button:hover { color: var(--t1); }
+
+.abertura { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--e8); align-items: center; padding: var(--e12) 0; }
+.abertura h1 { font-family: 'Orbitron', sans-serif; font-size: clamp(1.9rem, 4vw, 3.1rem); line-height: 1.15; color: var(--t1); margin: 0 0 var(--e4); text-wrap: balance; }
+.abertura p { color: var(--t2); font-size: 1.125rem; margin: 0; }
+.abertura button.btn-primary { border: 0; cursor: pointer; font-family: inherit; }
+.abertura-cena { display: flex; align-items: flex-end; }
+.mini-terminal { flex: 1; min-width: 0; min-height: 190px; text-align: left; cursor: pointer; background: #030605; border: 2px solid var(--ouro-suave); border-radius: 10px; padding: 0 var(--e4) var(--e6); color: #d8f5dc; font: 0.8rem/2 'JetBrains Mono', monospace; }
+.mini-terminal:hover { border-color: var(--ouro); }
+.mini-barra { display: flex; gap: 6px; padding: var(--e3) 0; }
+.mini-barra i { width: 10px; height: 10px; border-radius: 50%; background: var(--doom-accent); }
+.mini-terminal b { display: inline-block; width: 8px; height: 1em; vertical-align: middle; background: var(--ouro); animation: pisca 1s steps(1) infinite; }
+@keyframes pisca { 50% { opacity: 0; } }
+.abertura-cena .guardiao { margin: 0 0 0 calc(-1 * var(--e6)); position: relative; z-index: 1; }
+
+.titulo-simples { font-size: 1.5rem; color: var(--t1); margin: 0 0 var(--e6); }
+.trilhas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--e4); }
+.trilha { display: flex; flex-direction: column; gap: var(--e2); text-align: left; padding: 0 0 var(--e4); overflow: hidden; cursor: pointer; background: var(--doom-bg-secondary); border: 2px solid transparent; border-radius: 10px; font: inherit; color: var(--t2); }
+.trilha img { width: 100%; aspect-ratio: 8 / 5; image-rendering: pixelated; display: block; }
+.trilha strong, .trilha > span { margin: 0 var(--e3); }
+.trilha strong { color: var(--t1); font-size: 1rem; }
+.trilha span { font-size: 0.8125rem; }
+.trilha:hover { border-color: var(--ouro-suave); }
+.trilha.ativa { border-color: var(--ouro); }
+.trilha-barra { display: block; height: 6px; margin-top: auto !important; background: var(--doom-bg-elevated); border-radius: 3px; overflow: hidden; }
+.trilha-barra i { display: block; height: 100%; background: var(--ouro); }
+
+.salas { list-style: none; padding: 0; margin: var(--e6) 0 0; display: grid; gap: var(--e2); }
+.salas[hidden] { display: none; }
+.salas li { display: flex; align-items: center; gap: var(--e3); }
+.salas .module-card { flex: 1; min-width: 0; flex-direction: row; align-items: center; gap: var(--e4); padding: var(--e3) var(--e4); margin: 0; }
+.salas .module-card-num { font-size: 1rem; width: 2.5em; }
+.salas .module-card-title { flex: 1; min-width: 0; }
+.salas .module-card-check { position: static; flex-shrink: 0; }
+.salas .module-card-check::before { content: none; }
+.sala-tempo { font-size: 0.75rem; color: var(--t3); white-space: nowrap; }
+.aviso-curto { font-size: 0.8125rem; color: var(--t3); text-align: center; margin: var(--e8) auto; }
+
+@media (max-width: 860px) {
+  .abertura { grid-template-columns: minmax(0, 1fr); padding: var(--e6) 0; }
+  .trilhas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .sala-tempo { display: none; }
+  .abertura-cena .guardiao { width: 62px !important; }
+}
+
+/* ---------- Máquina virtual ---------- */
+.maquina { position: fixed; inset: 0; z-index: 2500; display: none; flex-direction: column; background: var(--doom-bg-primary); }
+.maquina.aberta { display: flex; }
+.maquina-barra { display: flex; align-items: center; gap: var(--e3); padding: var(--e3) var(--e4); border-bottom: 1px solid var(--linha); color: var(--t1); }
+.maquina-estado { flex: 1; font-size: 0.8125rem; color: var(--t3); }
+.maquina-luz { width: 10px; height: 10px; border-radius: 50%; background: var(--ouro); }
+.maquina-luz.ligada { background: #4dff63; }
+.maquina-luz.erro { background: var(--doom-danger); }
+.maquina-barra button, .desafio button, .abrir-maquina { background: transparent; color: var(--t1); border: 1px solid var(--ouro-suave); border-radius: 6px; padding: 6px 12px; cursor: pointer; font-size: 0.8125rem; }
+.maquina-corpo { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 320px; }
+.maquina-tela { background: #030605; padding: var(--e3); overflow: auto; }
+.desafios { list-style: none; margin: 0; padding: var(--e4); overflow-y: auto; border-left: 1px solid var(--linha); }
+.desafios-topo { font-size: 0.8125rem; color: var(--t3); margin-bottom: var(--e4); }
+.desafio { border-top: 1px solid var(--linha); padding: var(--e3) 0; font-size: 0.875rem; color: var(--t2); }
+.desafio strong { color: var(--t1); }
+.desafio.feito strong, .desafio-ok { color: var(--ouro); }
+.desafio p { margin: var(--e2) 0; }
+.desafio-erro:empty { margin: 0; }
+.desafio form { display: flex; gap: var(--e2); }
+.desafio input { flex: 1; min-width: 0; background: var(--doom-bg-elevated); border: 1px solid var(--linha); border-radius: 6px; color: var(--t1); padding: 6px 10px; font-size: 1rem; }
+.desafio summary { cursor: pointer; color: var(--ouro); padding-top: var(--e2); }
+@media (max-width: 800px) {
+  .maquina-corpo { grid-template-columns: minmax(0, 1fr); grid-template-rows: 55% 45%; }
+  .desafios { border-left: 0; border-top: 1px solid var(--linha); }
+}
+/* o site tem uma classe .terminal antiga; o emulador usa o mesmo nome */
+.maquina-tela .terminal { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; margin: 0; height: 100%; overflow: hidden; font-size: inherit; line-height: normal; }
+.maquina-tela .terminal::before { content: none; }
+.maquina-tela { overflow: hidden; }

@@ -62,7 +62,7 @@ export default function Busca({ aberta, onFechar }: Props) {
 
   function irPara(item: ItemBusca) {
     onFechar();
-    if (item.modulo === 'resumo') navigate('/', { state: { rolarPara: 'resumo', card: item.card } });
+    if (item.modulo === 'resumo') navigate('/glossario', { state: { card: item.card } });
     else navigate(`/modulo/${item.modulo}`, { state: { card: item.card } });
   }
 
