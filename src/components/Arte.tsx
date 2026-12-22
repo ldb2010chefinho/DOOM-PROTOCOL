@@ -1,4 +1,4 @@
-import doomPe from '../assets/pixel/doom-pe.png';
+import cenaDoom from '../assets/pixel/cena-doom.png';
 import doomTrono from '../assets/pixel/doom-trono.png';
 import bandeira from '../assets/pixel/bandeira.png';
 import brasao from '../assets/pixel/brasao.png';
@@ -10,11 +10,11 @@ import bruxaMagia from '../assets/pixel/bruxa-magia.png';
 // A arte em pixel é gerada por scripts/pixel-art.py.
 // Cada animação é uma tira de 8 quadros; o CSS anda um quadro por vez (steps).
 
-// De pé, corpo inteiro
+// De pé, corpo inteiro (tira de 8 quadros)
 export function CenaDoom() {
   return (
-    <div className="cena-trono cena-pe">
-      <img src={doomPe} width={168} height={221} alt="Doctor Doom de pé, de corpo inteiro" />
+    <div className="sprite cena-doom">
+      <img src={cenaDoom} alt="Doctor Doom de pé, de corpo inteiro" />
     </div>
   );
 }
