@@ -65,7 +65,7 @@ const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
   const res=await p.textContent('.quiz-result');
   ok('quiz 5/5 libera o acesso', /5\/5/.test(res)&&/liberado/.test(res), res);
   ok('passar no quiz conclui o módulo (1/19)', (await p.textContent('.overall-progress-label span:last-child'))==='1/19');
-  ok('Doom aparece ao passar no módulo', (await p.locator('.aparicao .cena-doom').count())===1);
+  ok('Doom aparece ao passar no módulo', (await p.locator('.aparicao .cena-perto').count())===1);
   await p.screenshot({path:S+'/r_aparicao.png'});
   await p.click('.aparicao button'); ok('aparição fecha', (await p.locator('.aparicao').count())===0);
   ok('botão do módulo mostra Lido', /Lido/.test(await p.textContent('.mark-complete-btn')));
