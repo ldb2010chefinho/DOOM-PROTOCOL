@@ -304,3 +304,8 @@ header::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; b
   .back-to-top { bottom: 76px; }
 }
 @media print { .barra-baixo { display: none; } }
+@media (min-width: 769px) and (max-width: 1150px) {
+  header { padding: 0 16px; }
+  header .status-badge, .nav-links svg, .search-trigger kbd, .search-trigger-label { display: none; }
+  .nav-links { gap: 0; }
+}

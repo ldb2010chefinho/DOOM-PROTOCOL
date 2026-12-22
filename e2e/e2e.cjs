@@ -171,6 +171,8 @@ const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
   const b=await m.evaluate(()=>{const r=document.querySelector('.abertura .btn-primary').getBoundingClientRect(), n=document.querySelector('.barra-baixo').getBoundingClientRect();return {livre:r.bottom<n.top,itens:document.querySelectorAll('.barra-baixo a,.barra-baixo button').length};});
   ok('mobile: barra com 4 destinos não cobre o botão principal', b.livre && b.itens===4, JSON.stringify(b));
   await m.screenshot({path:S+'/r_mobile.png'});
+  const largos=[]; for(const w of [375,769,1024,1151]){ await m.setViewportSize({width:w,height:800}); await m.waitForTimeout(80); if(await m.evaluate(()=>document.querySelector('header').scrollWidth>innerWidth)) largos.push(w); }
+  ok('cabeçalho cabe do celular ao computador', largos.length===0, JSON.stringify(largos));
   }),
   ]);
   console.log('ERROS DE JS:', errs.length?errs:'nenhum'); await b.close();
