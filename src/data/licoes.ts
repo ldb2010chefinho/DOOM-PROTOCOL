@@ -1,6 +1,7 @@
 import type { Pergunta } from './quiz';
+import { LICOES_TRILHAS } from './licoesTrilhas';
 
-// Lições curtas (5 a 10 min) dos módulos 01 a 04 e do 14 (SOC): uma ideia, um exemplo, 3 perguntas.
+// Lições curtas (5 a 10 min) dos módulos 01 a 04 e do 14 (SOC); o resto vem de licoesTrilhas.ts: uma ideia, um exemplo, 3 perguntas.
 export interface Licao {
   id: string;        // "01-2" = segunda lição do módulo 01
   mod: string;
@@ -231,6 +232,7 @@ icmp                     só ping</code></pre>
       p("A severidade desse caso é:", "Alta ou crítica", ["Baixa", "Nenhuma", "Média, sempre"], "Há acesso e persistência."),
       p("O que preservar?", "Os logs", ["O papel de parede", "Os favoritos", "O cache do navegador do analista"], "São a evidência."),
     ] },
+  ...LICOES_TRILHAS,
 ];
 
 export const licoesDe = (mod: string) => LICOES.filter((l) => l.mod === mod);

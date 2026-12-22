@@ -277,3 +277,8 @@ header .titulo-explica { position: absolute; right: 0; top: calc(100% + 8px); wi
   .maquina.aba-terminal .maquina-teclas { display: grid; grid-template-columns: repeat(8, 1fr); }
   .maquina-teclas button { min-width: 0; border: 1px solid var(--linha); color: var(--t1); font-size: 0.8125rem; }
 }
+.caminho-caixa { flex-basis: 100%; margin: 0 0 var(--e2) var(--e4); }
+.caminho-caixa summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: var(--e2); color: var(--t2); font-size: 0.875rem; }
+.caminho-caixa summary::before { content: '▸'; }
+.caminho-caixa[open] summary::before { content: '▾'; }
+.licao-texto ol { padding-left: 1.4em; margin: var(--e3) 0; }

@@ -113,6 +113,9 @@ export default function Home() {
                     {lido ? <IconeCheck /> : null}
                   </button>
                   {passosDe(num).length > 1 && (
+                    // só o módulo da vez começa aberto, para a página não ficar enorme
+                    <details className="caminho-caixa" open={num === proximo?.mod}>
+                    <summary>{passosDe(num).filter((x) => feito(x, aprovados, licoes)).length} de {passosDe(num).length} passos</summary>
                     <ol className="caminho" aria-label={`Lições do módulo ${num}`}>
                       {passosDe(num).map((passo) => {
                         const pronto = feito(passo, aprovados, licoes);
@@ -129,6 +132,7 @@ export default function Home() {
                       })}
                       <li><Link to={`/modulo/${num}`}><i aria-hidden="true">≡</i>Ler o módulo completo</Link></li>
                     </ol>
+                    </details>
                   )}
                 </li>
               );

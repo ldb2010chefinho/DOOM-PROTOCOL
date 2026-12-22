@@ -47,6 +47,13 @@ const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
     if(r.cards!==meta['mod'+n].cards || r.quiz!==5 || sem(r.h2)!==sem(meta['mod'+n].titulo)) bad.push([n,r]); }
   ok('24 módulos: cards, quiz (5 perguntas) e título conferem', bad.length===0, JSON.stringify(bad));
 
+  // toda lição dos caminhos abre, tem texto e pelo menos 3 perguntas
+  await p.goto(U); await p.waitForTimeout(500);
+  const rotas=await p.$$eval('.caminho a[href*="/licao/"]',a=>a.map(x=>x.getAttribute('href')));
+  const ruins=[]; for(const r of rotas){ await p.goto(U+r); await p.waitForTimeout(40);
+    if((await p.locator('.licao-texto').count())!==1 || !/Responder [3-5] perguntas/.test(await p.textContent('.licao-acoes .btn-primary')) || await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth)) ruins.push(r); }
+  ok('todas as lições abrem: '+rotas.length, rotas.length===82 && ruins.length===0, JSON.stringify(ruins));
+  ok('só o caminho do módulo da vez começa aberto', (await p.goto(U), await p.waitForTimeout(400), await p.locator('.caminho-caixa[open]').count())===1);
   await p.goto(U+'#/modulo/07'); await p.waitForTimeout(500);
   ok('módulo: índice, objetivos, exercícios e dica escondida', (await p.locator('.indice button').count())>=7 && (await p.locator('.bloco.objetivos').count())===1 && !(await p.locator('.bloco details p').first().isVisible()));
   ok('código longo começa recolhido e abre', (await p.locator('details.codigo-longo').count())>0 && !(await p.locator('details.codigo-longo pre').first().isVisible()));
