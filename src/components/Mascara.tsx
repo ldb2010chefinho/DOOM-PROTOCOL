@@ -18,10 +18,10 @@ export function Emblema({ className, mini = false }: { className: string; mini?:
 }
 
 // Brasão de Latvéria (escudo com coroa e losango)
-export function Brasao({ className }: { className: string }) {
+export function Brasao({ className, aro = false }: { className: string; aro?: boolean }) {
   return (
-    <svg className={className} viewBox="0 0 200 240" role="img" aria-label="Brasão de Latvéria">
-      <use href="#latveria-crest" />
+    <svg className={className} viewBox="0 0 200 200" role="img" aria-label="Brasão de Latvéria">
+      <use href={aro ? '#latveria-aro' : '#latveria-crest'} />
     </svg>
   );
 }
