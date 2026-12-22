@@ -30,8 +30,8 @@
     <filter id="dm-blur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.2"/></filter>
     <filter id="dm-blur-s" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="1.1"/></filter>
 
-    <!-- placa facial: 100 x 138, testa larga, bochechas anguladas, queixo quadrado -->
-    <path id="dm-face" d="M100 44 L128 47 L146 62 L150 88 L149 108 L143 130 L134 150 L124 168 L116 182 L84 182 L76 168 L66 150 L57 130 L51 108 L50 88 L54 62 L72 47 Z"/>
+    <!-- placa facial: 92 x 140 (proporção 0,66), topo em cúpula, queixo em trapézio -->
+    <path id="dm-face" d="M100 44 C122 44 142 54 146 78 L147 108 L142 132 L134 150 L126 166 L120 184 L80 184 L74 166 L66 150 L58 132 L53 108 L54 78 C58 54 78 44 100 44 Z"/>
     <clipPath id="dm-face-clip"><use href="#dm-face"/></clipPath>
     <path id="dm-open" d="M100 36 C68 36 40 58 38 90 L38 114 C38 136 50 156 64 170 L78 194 L122 194 L136 170 C150 156 162 136 162 114 L162 90 C160 58 132 36 100 36 Z"/>
 
@@ -46,38 +46,30 @@
 
     <!-- detalhes do rosto (lado esquerdo; o direito é o espelho) -->
     <g id="dm-side">
-      <!-- planos das bochechas e linhas de junção entre as chapas -->
-      <path d="M51 104 L70 126 L90 150 L70 152 L58 132 Z" fill="#fff" opacity=".1"/>
-      <path d="M56 112 L90 146" fill="none" stroke="#10151b" stroke-opacity=".55" stroke-width="1.3"/>
-      <path d="M57 113.4 L91 147.4" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width=".8"/>
-      <path d="M88 134 L78 158" fill="none" stroke="#10151b" stroke-opacity=".5" stroke-width="1.2"/>
-      <path d="M98 50 L81 84 M86 48 L65 79" fill="none" stroke="#10151b" stroke-opacity=".55" stroke-width="1.3" stroke-linecap="round"/>
-      <path d="M99.2 50.5 L82.2 84.5 M87.2 48.6 L66.2 79.6" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width=".8" stroke-linecap="round"/>
-
-      <!-- sombra sob a sobrancelha -->
-      <path d="M52 94 L99 110 L99 120 L56 104 Z" fill="#000" opacity=".5" filter="url(#dm-blur-s)"/>
-      <!-- sobrancelha: ressalto grosso em V aberto -->
-      <path d="M50 80 L99 97 L99 110 L52 94 Z" fill="url(#dm-steel-dark)" stroke="#0b1015" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M51 80.9 L98 97.6" stroke="#dfe7ee" stroke-opacity=".55" stroke-width="1"/>
-      <path d="M62 98 L99 108 L99 113 L67 105 L67 122 L62.5 121.5 Z" fill="#2b333c" stroke="#0b1015" stroke-width="1" stroke-linejoin="round"/>
-      <path d="M62.6 99 L98 108.6" stroke="#dfe7ee" stroke-opacity=".4" stroke-width=".8"/>
-      <path d="M61 96.6 L99 106.8 M62 123 L99 128.6" fill="none" stroke="#10151b" stroke-opacity=".55" stroke-width="1" stroke-dasharray="1.6 1.3"/>
-      <!-- órbita na sombra e olho anguloso (cerca de 22 x 9) -->
-      <path d="M67 102 L98 111 L98 125 L71 119 Z" fill="#04080a"/>
-      <circle class="doom-eye" cx="83" cy="113" r="12" fill="url(#dm-eye)"/>
-      <path d="M72 106.5 L94 113 L93 120 L74 114.5 Z" fill="#b8ffbf"/>
-      <path d="M75 109 L91 113.8 L90.6 116 L76 111.8 Z" fill="#fff" opacity=".9"/>
-
-      <!-- rebites (sombra + metal) -->
-      <g stroke="#10151b" stroke-width=".7">
-        <circle cx="75.2" cy="56.5" r="2.5" fill="#000" opacity=".45" stroke="none"/><circle cx="74" cy="55" r="2.5" fill="url(#dm-rivet)"/>
-        <circle cx="59.2" cy="71.5" r="2.5" fill="#000" opacity=".45" stroke="none"/><circle cx="58" cy="70" r="2.5" fill="url(#dm-rivet)"/>
-        <circle cx="55.2" cy="107.5" r="2.5" fill="#000" opacity=".45" stroke="none"/><circle cx="54" cy="106" r="2.5" fill="url(#dm-rivet)"/>
-        <circle cx="65.2" cy="143.5" r="2.5" fill="#000" opacity=".45" stroke="none"/><circle cx="64" cy="142" r="2.5" fill="url(#dm-rivet)" opacity=".5"/>
-        <circle cx="79.2" cy="163.5" r="2.5" fill="#000" opacity=".45" stroke="none"/><circle cx="78" cy="162" r="2.5" fill="url(#dm-rivet)" opacity=".5"/>
-      </g>
+      <!-- emenda vertical da bochecha -->
+      <path d="M62 124 L65 148 L72 166" fill="none" stroke="#10151b" stroke-opacity=".6" stroke-width="1.4"/>
+      <path d="M63.2 124 L66.2 148 L73.2 166" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width=".8"/>
+      <path d="M54 118 L62 124 L66 150 L58 134 Z" fill="#fff" opacity=".07"/>
+      <!-- faixa em V da testa -->
+      <path d="M54.6 68 L100 92 L100 86 L57 62 Z" fill="url(#dm-steel-dark)" stroke="#0b1015" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M57 62.6 L99.6 86.2" stroke="#dfe7ee" stroke-opacity=".5" stroke-width=".9"/>
+      <g><circle cx="58.5" cy="62.8" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="58.0" cy="62.2" r="1.15" fill="#cdd6df"/><circle cx="61.4" cy="64.4" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="60.9" cy="63.8" r="1.15" fill="#cdd6df"/><circle cx="64.2" cy="66.1" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="63.7" cy="65.5" r="1.15" fill="#cdd6df"/><circle cx="67.1" cy="67.7" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="66.6" cy="67.1" r="1.15" fill="#cdd6df"/><circle cx="70.0" cy="69.3" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="69.5" cy="68.7" r="1.15" fill="#cdd6df"/><circle cx="70.5" cy="69.6" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="70.0" cy="69.0" r="1.15" fill="#cdd6df"/><circle cx="73.4" cy="71.2" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="72.9" cy="70.6" r="1.15" fill="#cdd6df"/><circle cx="76.2" cy="72.9" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="75.7" cy="72.3" r="1.15" fill="#cdd6df"/><circle cx="79.1" cy="74.5" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="78.6" cy="73.9" r="1.15" fill="#cdd6df"/><circle cx="82.0" cy="76.1" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="81.5" cy="75.5" r="1.15" fill="#cdd6df"/><circle cx="84.5" cy="77.6" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="84.0" cy="77.0" r="1.15" fill="#cdd6df"/><circle cx="87.4" cy="79.2" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="86.9" cy="78.6" r="1.15" fill="#cdd6df"/><circle cx="90.3" cy="80.7" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="89.8" cy="80.1" r="1.15" fill="#cdd6df"/><circle cx="93.2" cy="82.3" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="92.7" cy="81.7" r="1.15" fill="#cdd6df"/><circle cx="96.1" cy="83.9" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="95.6" cy="83.3" r="1.15" fill="#cdd6df"/></g>
+      <!-- moldura da janela do olho (grande, em relevo) -->
+      <path d="M54.5 91 L98 97.5 L98 119 L56 115 Z" fill="url(#dm-steel-dark)" stroke="#0b1015" stroke-width="1.3" stroke-linejoin="round"/>
+      <path d="M55 91.8 L97.6 98.2" stroke="#dfe7ee" stroke-opacity=".55" stroke-width=".9"/>
+      <path d="M60 96 L94 101.2 L94 114 L61 111 Z" fill="#04080a" stroke="#0b1015" stroke-width="1"/>
+      <circle class="doom-eye" cx="78" cy="106.4" r="13" fill="url(#dm-eye)"/>
+      <path d="M66 103 L90 106.4 L89.5 111.6 L67 108.6 Z" fill="#b8ffbf"/>
+      <path d="M69 104.6 L87 107.2 L86.8 109 L70 106.6 Z" fill="#fff" opacity=".9"/>
+      <g><circle cx="56.1" cy="89.4" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="55.6" cy="88.8" r="1.15" fill="#cdd6df"/><circle cx="59.4" cy="89.9" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="58.9" cy="89.3" r="1.15" fill="#cdd6df"/><circle cx="62.6" cy="90.4" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="62.1" cy="89.8" r="1.15" fill="#cdd6df"/><circle cx="65.9" cy="90.9" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="65.4" cy="90.3" r="1.15" fill="#cdd6df"/><circle cx="69.1" cy="91.4" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="68.6" cy="90.8" r="1.15" fill="#cdd6df"/><circle cx="70.5" cy="91.6" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="70.0" cy="91.0" r="1.15" fill="#cdd6df"/><circle cx="73.8" cy="92.1" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="73.3" cy="91.5" r="1.15" fill="#cdd6df"/><circle cx="77.0" cy="92.6" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="76.5" cy="92.0" r="1.15" fill="#cdd6df"/><circle cx="80.3" cy="93.1" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="79.8" cy="92.5" r="1.15" fill="#cdd6df"/><circle cx="83.5" cy="93.6" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="83.0" cy="93.0" r="1.15" fill="#cdd6df"/><circle cx="84.5" cy="93.8" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="84.0" cy="93.2" r="1.15" fill="#cdd6df"/><circle cx="87.8" cy="94.3" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="87.3" cy="93.7" r="1.15" fill="#cdd6df"/><circle cx="91.0" cy="94.8" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="90.5" cy="94.2" r="1.15" fill="#cdd6df"/><circle cx="94.3" cy="95.3" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="93.8" cy="94.7" r="1.15" fill="#cdd6df"/></g>
+      <g><circle cx="58.5" cy="122.0" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="58.0" cy="121.4" r="1.15" fill="#cdd6df"/><circle cx="61.8" cy="122.4" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="61.3" cy="121.8" r="1.15" fill="#cdd6df"/><circle cx="65.1" cy="122.7" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="64.6" cy="122.1" r="1.15" fill="#cdd6df"/><circle cx="68.3" cy="123.1" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="67.8" cy="122.5" r="1.15" fill="#cdd6df"/><circle cx="71.6" cy="123.5" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="71.1" cy="122.9" r="1.15" fill="#cdd6df"/><circle cx="72.5" cy="123.6" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="72.0" cy="123.0" r="1.15" fill="#cdd6df"/><circle cx="75.8" cy="124.0" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="75.3" cy="123.4" r="1.15" fill="#cdd6df"/><circle cx="79.1" cy="124.3" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="78.6" cy="123.7" r="1.15" fill="#cdd6df"/><circle cx="82.3" cy="124.7" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="81.8" cy="124.1" r="1.15" fill="#cdd6df"/><circle cx="85.5" cy="125.0" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="85.0" cy="124.4" r="1.15" fill="#cdd6df"/><circle cx="88.8" cy="125.3" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="88.3" cy="124.7" r="1.15" fill="#cdd6df"/><circle cx="92.1" cy="125.6" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="91.6" cy="125.0" r="1.15" fill="#cdd6df"/><circle cx="95.4" cy="125.9" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="94.9" cy="125.3" r="1.15" fill="#cdd6df"/></g>
+      <!-- contas ao longo da lateral da bochecha -->
+      <g><circle cx="60.1" cy="128.6" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="59.6" cy="128.0" r="1.15" fill="#cdd6df"/><circle cx="60.6" cy="131.9" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="60.1" cy="131.3" r="1.15" fill="#cdd6df"/><circle cx="61.1" cy="135.1" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="60.6" cy="134.5" r="1.15" fill="#cdd6df"/><circle cx="61.6" cy="138.4" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="61.1" cy="137.8" r="1.15" fill="#cdd6df"/><circle cx="61.9" cy="140.6" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="61.4" cy="140.0" r="1.15" fill="#cdd6df"/><circle cx="62.9" cy="143.7" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="62.4" cy="143.1" r="1.15" fill="#cdd6df"/><circle cx="64.0" cy="146.9" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="63.5" cy="146.3" r="1.15" fill="#cdd6df"/><circle cx="65.0" cy="150.0" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="64.5" cy="149.4" r="1.15" fill="#cdd6df"/><circle cx="65.5" cy="151.6" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="65.0" cy="151.0" r="1.15" fill="#cdd6df"/><circle cx="67.1" cy="154.5" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="66.6" cy="153.9" r="1.15" fill="#cdd6df"/><circle cx="68.7" cy="157.4" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="68.2" cy="156.8" r="1.15" fill="#cdd6df"/><circle cx="70.3" cy="160.3" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="69.8" cy="159.7" r="1.15" fill="#cdd6df"/></g>
+      <!-- contas da moldura da boca (carranca) -->
+      <g><circle cx="74.1" cy="163.6" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="73.6" cy="163.0" r="1.15" fill="#cdd6df"/><circle cx="75.2" cy="160.5" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="74.7" cy="159.9" r="1.15" fill="#cdd6df"/><circle cx="76.4" cy="157.4" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="75.9" cy="156.8" r="1.15" fill="#cdd6df"/><circle cx="76.5" cy="157.0" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="76.0" cy="156.4" r="1.15" fill="#cdd6df"/><circle cx="79.0" cy="154.8" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="78.5" cy="154.2" r="1.15" fill="#cdd6df"/><circle cx="81.5" cy="152.6" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="81.0" cy="152.0" r="1.15" fill="#cdd6df"/><circle cx="81.5" cy="152.6" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="81.0" cy="152.0" r="1.15" fill="#cdd6df"/><circle cx="84.6" cy="151.6" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="84.1" cy="151.0" r="1.15" fill="#cdd6df"/><circle cx="87.8" cy="150.6" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="87.3" cy="150.0" r="1.15" fill="#cdd6df"/><circle cx="89.5" cy="150.0" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="89.0" cy="149.4" r="1.15" fill="#cdd6df"/><circle cx="92.8" cy="149.6" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="92.3" cy="149.0" r="1.15" fill="#cdd6df"/><circle cx="96.1" cy="149.3" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="95.6" cy="148.7" r="1.15" fill="#cdd6df"/></g>
+      <g><circle cx="77.5" cy="171.0" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="77.0" cy="170.4" r="1.15" fill="#cdd6df"/><circle cx="80.6" cy="169.9" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="80.1" cy="169.3" r="1.15" fill="#cdd6df"/><circle cx="83.7" cy="168.9" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="83.2" cy="168.3" r="1.15" fill="#cdd6df"/><circle cx="84.5" cy="168.6" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="84.0" cy="168.0" r="1.15" fill="#cdd6df"/><circle cx="87.8" cy="168.0" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="87.3" cy="167.4" r="1.15" fill="#cdd6df"/><circle cx="91.0" cy="167.5" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="90.5" cy="166.9" r="1.15" fill="#cdd6df"/><circle cx="91.5" cy="167.4" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="91.0" cy="166.8" r="1.15" fill="#cdd6df"/><circle cx="94.8" cy="167.1" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="94.3" cy="166.5" r="1.15" fill="#cdd6df"/><circle cx="98.1" cy="166.8" r="1.15" fill="#0b1015" opacity=".5"/><circle cx="97.6" cy="166.2" r="1.15" fill="#cdd6df"/></g>
       <!-- arranhões discretos -->
-      <path d="M66 74 l7 2 M60 118 l5 3 M70 132 l6 1" stroke="#fff" stroke-opacity=".18" stroke-width=".7" stroke-linecap="round"/>
+      <path d="M66 72 l7 2 M60 132 l5 3 M70 52 l8 -2" stroke="#fff" stroke-opacity=".16" stroke-width=".7" stroke-linecap="round"/>
     </g>
   </defs>
 
@@ -112,21 +104,19 @@
     <use href="#dm-side"/>
     <use href="#dm-side" transform="translate(200 0) scale(-1 1)"/>
 
-    <path d="M96.5 95 L100 108 L103.5 95 Z" fill="#05090c" stroke="#0b1015" stroke-width=".8" stroke-linejoin="round"/>
-    <!-- nariz: triangular, reto, com facetas duras (cerca de 33 de altura, 19 de base) -->
-    <path d="M100 106 L90 137 L100 141 L110 137 Z" fill="#5a6672" stroke="#10151b" stroke-width="1.2" stroke-linejoin="round"/>
-    <path d="M100 108 L91.6 136 L100 139 Z" fill="#c7d1da" opacity=".5"/>
-    <path d="M100 108 V139 M93.5 123.5 H106.5" stroke="#080c10" stroke-opacity=".6" stroke-width=".9"/>
-    <path d="M100 108 L108.4 136 L100 139 Z" fill="#161c23" opacity=".6"/>
-
-    <!-- boca: grade de 5 barras, cantos puxados para baixo (cerca de 39 x 12) -->
-    <path d="M79 151 Q100 145.5 121 151 L119 162 Q100 157 81 162 Z" fill="#070b0f" stroke="#1b222b" stroke-width="1" stroke-linejoin="round"/>
-    <path d="M88 151.6 V159.6 M94 149.8 V159 M100 149.4 V158.4 M106 149.8 V159 M112 151.6 V159.6" stroke="#8795a3" stroke-width="2.2" stroke-linecap="butt"/>
-
-    <!-- queixo quadrado e pesado -->
-    <path d="M83 170 L85 180 M117 170 L115 180" fill="none" stroke="#10151b" stroke-opacity=".55" stroke-width="1.3" stroke-linecap="round"/>
-    <path d="M86 175 H114" fill="none" stroke="#10151b" stroke-opacity=".5" stroke-width="1.2" stroke-linecap="round"/>
-    <path d="M86.4 176.3 H113.6" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width=".7" stroke-linecap="round"/>
+    <!-- nariz: lâmina facetada, estreita na ponte e longa -->
+    <path d="M100 96 L96 108 L88 140 L100 146 L112 140 L104 108 Z" fill="#5a6672" stroke="#10151b" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M100 98 L96.6 109 L89.4 139 L100 144 Z" fill="#c7d1da" opacity=".55"/>
+    <path d="M100 98 L103.4 109 L110.6 139 L100 144 Z" fill="#161c23" opacity=".6"/>
+    <path d="M100 98 V144 M93 124 H107" stroke="#080c10" stroke-opacity=".55" stroke-width=".9"/>
+    <!-- boca: moldura em carranca com grade segmentada -->
+    <path d="M74 162 Q76 152 88 148.4 H112 Q124 152 126 162 L122 169 H78 Z" fill="url(#dm-steel-dark)" stroke="#0b1015" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M80 153 H120 V161 H80 Z" fill="#05080b" stroke="#0b1015" stroke-width="1"/>
+    <path d="M86 153 V161 M92 153 V161 M98 153 V161 M104 153 V161 M110 153 V161 M116 153 V161 M80 157 H120" stroke="#8795a3" stroke-width="1.5"/>
+    <!-- queixo: placa trapezoidal mais clara, separada por uma emenda -->
+    <path d="M79 171 H121 L118 184 H82 Z" fill="#aeb8c3" stroke="#10151b" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M80 172.4 H120" stroke="#10151b" stroke-opacity=".6" stroke-width="1"/>
+    <path d="M83 181 L117 181 M81.4 177 L118.6 177" stroke="#fff" stroke-opacity=".25" stroke-width=".7"/>
 
     <!-- broche dourado -->
     <path d="M100 198 L113 212 L100 226 L87 212 Z" fill="url(#dm-gold)" stroke="#3d3a07" stroke-width="1.3" stroke-linejoin="round"/>
@@ -141,12 +131,13 @@
     <use href="#dm-open" fill="#020805"/>
     <path d="M30 176 H170 L190 238 H10 Z" fill="#2b333c" stroke="#0b1015" stroke-width="4"/>
     <use href="#dm-face" fill="url(#dm-steel)" stroke="#0b1015" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M50 78 L99 96 L99 112 L52 96 Z M150 78 L101 96 L101 112 L148 96 Z" fill="#2b333c" stroke="#0b1015" stroke-width="3"/>
-    <path d="M68 104 L98 112 L97 124 L72 118 Z M132 104 L102 112 L103 124 L128 118 Z" fill="#04080a"/>
-    <path d="M68 104 L98 112.5 L97 123 L71 116 Z M132 104 L102 112.5 L103 123 L129 116 Z" fill="#eaffec"/>
-    <path d="M100 108 L89 138 L100 142 L111 138 Z" fill="#59656f" stroke="#0b1015" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M80 151 Q100 146 120 151 L118 163 Q100 158 82 163 Z" fill="#05080b" stroke="#0b1015" stroke-width="3"/>
-    <path d="M91 151 V160 M100 149 V159 M109 151 V160" stroke="#8795a3" stroke-width="4"/>
+    <path d="M54.5 91 L98 97.5 L98 119 L56 115 Z M145.5 91 L102 97.5 L102 119 L144 115 Z" fill="#2b333c" stroke="#0b1015" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M60 96 L94 101.2 L94 114 L61 111 Z M140 96 L106 101.2 L106 114 L139 111 Z" fill="#04080a"/>
+    <path d="M64 100 L93 104 L92.6 111 L65 108 Z M136 100 L107 104 L107.4 111 L135 108 Z" fill="#eaffec"/>
+    <path d="M100 98 L88 140 L100 146 L112 140 Z" fill="#59656f" stroke="#0b1015" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M74 162 Q76 152 88 148.4 H112 Q124 152 126 162 L122 169 H78 Z" fill="#05080b" stroke="#0b1015" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M79 171 H121 L118 184 H82 Z" fill="#aeb8c3" stroke="#0b1015" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M88 153 V162 M100 152 V162 M112 153 V162" stroke="#8795a3" stroke-width="4"/>
     <path d="M100 198 L113 212 L100 226 L87 212 Z" fill="#b3a812" stroke="#3d3a07" stroke-width="3"/>
   </symbol>
 </svg>
