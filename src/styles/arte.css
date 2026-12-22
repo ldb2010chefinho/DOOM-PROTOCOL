@@ -35,3 +35,7 @@
 .search-empty .guardiao { margin-bottom: var(--e3); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (max-width: 700px) { .missao-corpo { grid-template-columns: minmax(0, 1fr); } }
+
+/* Lido x aprovado */
+.aprovados-label { display: flex; justify-content: space-between; margin-top: var(--e3); font-size: 0.75rem; color: var(--t2); }
+.selo-aprovado { color: var(--ouro); font-size: 0.75rem; margin-right: var(--e2); }

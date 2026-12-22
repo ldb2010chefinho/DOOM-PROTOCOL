@@ -11,7 +11,7 @@ import { IconeCheck } from '../components/Icones';
 export default function ModuloPage() {
   const { num } = useParams();
   const location = useLocation();
-  const { progresso, alternarModulo } = useProgresso();
+  const { progresso, aprovados, alternarModulo } = useProgresso();
   const modulo = MODULOS.find((m) => m.num === num);
 
   useEffect(() => {
@@ -33,11 +33,12 @@ export default function ModuloPage() {
           <span className={`section-tag ${modulo.classe}`.trim()}>{modulo.nivel}</span>
           <span className="est-time">{modulo.tempo}</span>
           <div className="section-progress">
+            {aprovados[modulo.num] && <span className="selo-aprovado">◆ Aprovado no quiz</span>}
             <button
               className={'mark-complete-btn' + (feito ? ' done' : '')}
               onClick={() => alternarModulo(modulo.num)}
             >
-              {feito ? <>Concluído <IconeCheck /></> : 'Marcar concluído'}
+              {feito ? <>Lido <IconeCheck /></> : 'Marcar como lido'}
             </button>
           </div>
         </div>

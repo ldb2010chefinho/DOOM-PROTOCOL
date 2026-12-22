@@ -9,7 +9,7 @@ export default function Celebracao() {
       {celebrando && <Guardiao tipo="automato-festa" altura={92} />}
       <div className="celebration-banner-text">
         <strong>O reino o reconhece</strong>
-        Todos os {TOTAL_MODULOS} módulos concluídos. Título concedido: Mestre de Latvéria.
+        Todos os {TOTAL_MODULOS} quizzes aprovados. Título concedido: Mestre de Latvéria.
       </div>
       <button className="celebration-close" aria-label="Fechar" onClick={fecharCelebracao}>✕</button>
     </div>

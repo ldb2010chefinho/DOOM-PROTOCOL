@@ -1,10 +1,12 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { TOTAL_MODULOS } from '../data/modulos';
 import { obterRank, type Rank } from '../lib/ranks';
+import { quizData } from '../data/quiz';
 
 // Mesmas chaves do site antigo: quem já tinha progresso salvo não perde nada.
 const CHAVE_PROGRESSO = 'doomProtocol.progressoModulos.v1';
 const CHAVE_QUIZ = 'doomProtocol.quizAnswers.v1';
+const CHAVE_APROVADOS = 'doomProtocol.aprovados.v1';
 
 type Progresso = Record<string, boolean>;
 type Respostas = Record<string, (number | null)[]>;
@@ -29,7 +31,9 @@ function gravar(chave: string, valor: object) {
 }
 
 interface ProgressoContexto {
-  progresso: Progresso;
+  progresso: Progresso; // módulos marcados como lidos
+  aprovados: Progresso; // módulos com o quiz aprovado
+  totalAprovados: number;
   respostas: Respostas;
   concluidos: number;
   fracao: number;
@@ -38,7 +42,7 @@ interface ProgressoContexto {
   salvoVisivel: boolean;
   celebrando: boolean;
   alternarModulo: (mod: string) => void;
-  concluirModulo: (mod: string) => void;
+  aprovarModulo: (mod: string) => void;
   definirResposta: (mod: string, pergunta: number, opcao: number, total: number) => void;
   limparQuiz: (mod: string) => void;
   resetarTudo: () => void;
@@ -47,47 +51,73 @@ interface ProgressoContexto {
 
 const Contexto = createContext<ProgressoContexto | null>(null);
 
+// Quem passou no quiz antigo (2 perguntas) continua aprovado
+function lerAprovados(): Progresso {
+  try {
+    if (localStorage.getItem(CHAVE_APROVADOS) !== null) return ler<Progresso>(CHAVE_APROVADOS);
+  } catch {
+    return {};
+  }
+  const respostas = ler<Respostas>(CHAVE_QUIZ);
+  const antigos: Progresso = {};
+  for (const [mod, marcadas] of Object.entries(respostas)) {
+    // módulos 16 e 17 trocaram as perguntas antigas, então vale o "lido" salvo
+    const trocou = mod === '16' || mod === '17';
+    const passou = trocou
+      ? ler<Progresso>(CHAVE_PROGRESSO)[mod] && marcadas.length === 2
+      : [0, 1].every((i) => marcadas[i] === quizData[mod]?.[i].correct);
+    if (passou) antigos[mod] = true;
+  }
+  gravar(CHAVE_APROVADOS, antigos);
+  return antigos;
+}
+
 export function ProgressoProvider({ children }: { children: ReactNode }) {
   const [progresso, setProgresso] = useState<Progresso>(() => ler<Progresso>(CHAVE_PROGRESSO));
   const [respostas, setRespostas] = useState<Respostas>(() => ler<Respostas>(CHAVE_QUIZ));
+  const [aprovados, setAprovados] = useState<Progresso>(lerAprovados);
   const [salvoVisivel, setSalvoVisivel] = useState(false);
   const [celebrando, setCelebrando] = useState(false);
 
   const concluidos = useMemo(() => Object.values(progresso).filter(Boolean).length, [progresso]);
+  const totalAprovados = useMemo(() => Object.values(aprovados).filter(Boolean).length, [aprovados]);
   const fracao = concluidos / TOTAL_MODULOS;
-  const rank = obterRank(fracao);
+  const rank = obterRank(totalAprovados / TOTAL_MODULOS); // o título vem dos quizzes, não da leitura
   const rankInicial = useRef(rank.label);
 
   // Salva quando algo muda (e só então: carregar a página não "salva" nada)
-  const ultimoSalvo = useRef(JSON.stringify([progresso, respostas]));
+  const ultimoSalvo = useRef(JSON.stringify([progresso, respostas, aprovados]));
   useEffect(() => {
-    const serial = JSON.stringify([progresso, respostas]);
+    const serial = JSON.stringify([progresso, respostas, aprovados]);
     if (serial === ultimoSalvo.current) return;
     ultimoSalvo.current = serial;
     gravar(CHAVE_PROGRESSO, progresso);
     gravar(CHAVE_QUIZ, respostas);
+    // grava mesmo vazio, para a migração não repetir
+    try { localStorage.setItem(CHAVE_APROVADOS, JSON.stringify(aprovados)); } catch { /* só em memória */ }
     setSalvoVisivel(true);
     const t = setTimeout(() => setSalvoVisivel(false), 2000);
     return () => clearTimeout(t);
-  }, [progresso, respostas]);
+  }, [progresso, respostas, aprovados]);
 
   // Celebração: só quando o último módulo é concluído nesta visita
-  const anterior = useRef(concluidos);
+  const anterior = useRef(totalAprovados);
   useEffect(() => {
-    const completou = anterior.current < TOTAL_MODULOS && concluidos === TOTAL_MODULOS;
-    anterior.current = concluidos;
+    const completou = anterior.current < TOTAL_MODULOS && totalAprovados === TOTAL_MODULOS;
+    anterior.current = totalAprovados;
     if (!completou) return;
     setCelebrando(true);
     const t = setTimeout(() => setCelebrando(false), 9000);
     return () => clearTimeout(t);
-  }, [concluidos]);
+  }, [totalAprovados]);
 
   const alternarModulo = useCallback((mod: string) => {
     setProgresso((p) => ({ ...p, [mod]: !p[mod] }));
   }, []);
 
-  const concluirModulo = useCallback((mod: string) => {
+  const aprovarModulo = useCallback((mod: string) => {
     setProgresso((p) => (p[mod] ? p : { ...p, [mod]: true }));
+    setAprovados((a) => (a[mod] ? a : { ...a, [mod]: true }));
   }, []);
 
   const definirResposta = useCallback((mod: string, pergunta: number, opcao: number, total: number) => {
@@ -108,11 +138,14 @@ export function ProgressoProvider({ children }: { children: ReactNode }) {
   const resetarTudo = useCallback(() => {
     setProgresso({});
     setRespostas({});
+    setAprovados({});
     setCelebrando(false);
   }, []);
 
   const valor: ProgressoContexto = {
     progresso,
+    aprovados,
+    totalAprovados,
     respostas,
     concluidos,
     fracao,
@@ -121,7 +154,7 @@ export function ProgressoProvider({ children }: { children: ReactNode }) {
     salvoVisivel,
     celebrando,
     alternarModulo,
-    concluirModulo,
+    aprovarModulo,
     definirResposta,
     limparQuiz,
     resetarTudo,

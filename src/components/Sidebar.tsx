@@ -4,7 +4,7 @@ import { useProgresso } from '../hooks/useProgresso';
 import { IconeCheck } from './Icones';
 
 export default function Sidebar({ aberta }: { aberta: boolean }) {
-  const { progresso, concluidos, fracao, rank, salvoVisivel, alternarModulo, resetarTudo } = useProgresso();
+  const { progresso, aprovados, totalAprovados, concluidos, fracao, rank, salvoVisivel, alternarModulo, resetarTudo } = useProgresso();
 
   function reset() {
     const ok = window.confirm('Isso vai apagar seu progresso e respostas de quiz salvos neste navegador. Deseja continuar?');
@@ -20,11 +20,15 @@ export default function Sidebar({ aberta }: { aberta: boolean }) {
 
       <div className="overall-progress">
         <div className="overall-progress-label">
-          <span>Progresso geral</span>
+          <span>Módulos lidos</span>
           <span>{concluidos}/{TOTAL_MODULOS}</span>
         </div>
         <div className="progress-wrap">
           <div className="progress-fill" style={{ width: fracao * 100 + '%' }} />
+        </div>
+        <div className="aprovados-label">
+          <span>Aprovados no quiz</span>
+          <span>{totalAprovados}/{TOTAL_MODULOS}</span>
         </div>
       </div>
 
@@ -42,7 +46,7 @@ export default function Sidebar({ aberta }: { aberta: boolean }) {
                   className={'mod-check' + (feito ? ' done' : '')}
                   role="checkbox"
                   aria-checked={feito}
-                  aria-label={`Marcar Módulo ${m.num} como concluído`}
+                  aria-label={`Marcar Módulo ${m.num} como lido`}
                   tabIndex={0}
                   onClick={(e) => { e.preventDefault(); e.stopPropagation(); alternarModulo(m.num); }}
                   onKeyDown={(e) => {
@@ -53,7 +57,7 @@ export default function Sidebar({ aberta }: { aberta: boolean }) {
                 >
                   {feito ? <IconeCheck /> : null}
                 </span>{' '}
-                Módulo {m.num} <span className="mod-number">{m.rotulo}</span>
+                Módulo {m.num} {aprovados[m.num] && <span className="selo-aprovado" title="Aprovado no quiz">◆</span>}<span className="mod-number">{m.rotulo}</span>
               </NavLink>
             </li>
           );
