@@ -98,7 +98,7 @@ export default function Home() {
 
         <div className="curva">
           <Mapa estagio={estagio} pontos={pontos} largo={largo} magia={chamou} />
-          {cena === 1 && <div className="feitico-castelo" aria-hidden="true">{[-13, 0, 13].map((d, n) => <i key={d} className="orbe" style={{ left: `${(pontos[pontos.length - 1][0] / larg) * 100 + d * (largo ? 0.5 : 1)}%`, top: `${((pontos[pontos.length - 1][1] - (largo ? 190 : 110) - (n === 1 ? 30 : 0)) / alt) * 100}%` }} />)}</div>}
+          {cena === 1 && <div className="feitico-castelo" aria-hidden="true">{[-1, 0, 1].map((d, n) => <i key={d} className="orbe" style={{ left: `${((pontos[pontos.length - 1][0] + d * (largo ? 185 : 122)) / larg) * 100}%`, top: `${((pontos[pontos.length - 1][1] - (largo ? 250 : 156) - (n === 1 ? 34 : 0)) / alt) * 100}%` }} />)}</div>}
           <ol>
             {passos.map((p, i) => {
               const pronto = feito(p, aprovados, licoes);
@@ -123,7 +123,7 @@ export default function Home() {
             <div className="mapa-guarda" style={largo
               // no mapa largo há espaço: ele fica ao lado do marco, do lado sem placa
               ? { left: `${((guarda[0] + (guarda[0] > LL / 2 ? 78 : -78)) / LL) * 100}%`, top: `${((guarda[1] - 10) / LA) * 100}%` }
-              : { left: `${guarda[0] < L / 2 ? 90 : 10}%`, top: `${(Math.max(guarda[1], 260) / A) * 100}%` }}>
+              : { left: `${guarda[0] < L / 2 ? 90 : 10}%`, top: `${(Math.max(guarda[1], 300) / A) * 100}%` }}>
               <button type="button" className="mapa-chamar" onClick={() => setChamou((c) => !c)} aria-pressed={chamou} aria-label="Chamar o Doom">
                 <Guardiao tipo="automato" />
               </button>

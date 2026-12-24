@@ -1,5 +1,6 @@
 import type { ReactElement } from 'react';
 import cenaDoom from '../assets/pixel/cena-doom.png';
+import automatoPng from '../assets/pixel/automato.png';
 
 // Latvéria em pixel, desenhada aqui. A jornada tem um cenário por módulo, em seis regiões:
 // aldeias, Bosque de Doom, Cárpatos, Doomstadt, as muralhas e, por fim, dentro do Castelo Doom.
@@ -15,80 +16,56 @@ export const LUGARES = [
 ];
 
 export const L = 360, A = 516, LL = 1280, LA = 640;
-const PORTAO: [number, number] = [180, 168];
-const PORTAO_LARGO: [number, number] = [1060, 372];
+const PORTAO: [number, number] = [180, 206];
+const PORTAO_LARGO: [number, number] = [1010, 424];
 
-/** Onde cada marco fica: as lições sobem em zigue-zague e a prova é o fim da estrada */
+/** Onde cada marco fica: as lições sobem em zigue-zague e a prova é o portão, no fim da estrada */
 export function postos(total: number): [number, number][] {
   const n = total - 1;
   const lados = [104, 254, 140, 270, 96, 230];
-  return [...Array(n)].map((_, i): [number, number] => [lados[i % lados.length], n === 1 ? 340 : Math.round(432 - (i * 198) / (n - 1))]).concat([PORTAO]);
+  return [...Array(n)].map((_, i): [number, number] => [lados[i % lados.length], n === 1 ? 350 : Math.round(448 - (i * 176) / (n - 1))]).concat([PORTAO]);
 }
 
 /** No computador o mapa é deitado: a estrada vai da esquerda para a direita */
 export function postosLargos(total: number): [number, number][] {
   const n = total - 1;
-  return [...Array(n)].map((_, i): [number, number] => [n === 1 ? 560 : Math.round(230 + (i * 620) / (n - 1)), i % 2 ? 450 : 540]).concat([PORTAO_LARGO]);
+  return [...Array(n)].map((_, i): [number, number] => [n === 1 ? 520 : Math.round(230 + (i * 550) / (n - 1)), i % 2 ? 486 : 566]).concat([PORTAO_LARGO]);
 }
 
-// ---------- Peças. Cada uma é desenhada com o pé no ponto (0, 0). ----------
-const janela = (x: number, y: number, a = 0) => <path className="anima pisca" style={{ animationDelay: `${a}s` }} fill="#f4e66a" d={`M${x} ${y}h7v7h-7z`} />;
+// Os desenhos saem de scripts/cenario.py; cada pixel deles vale 2 unidades do mapa
+const ARTE = import.meta.glob('../assets/pixel/cenario/*.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+const url = (nome: string) => ARTE[`../assets/pixel/cenario/${nome}.png`];
+const TAMANHOS: Record<string, [number, number]> = {
+  pinheiro: [23, 36], 'pinheiro-escuro': [23, 36], 'pinheiro-neve': [23, 36], casa: [44, 36], 'casa-verde': [44, 36], moinho: [40, 48], pas: [47, 47],
+  tenda: [36, 28], 'tenda-verde': [36, 28], ruina: [30, 50], pico: [53, 36], predio0: [32, 62], predio1: [32, 62], muro: [48, 30], coluna: [24, 68],
+  estante: [40, 50], bancada: [40, 38], sebe: [40, 23], trono: [72, 84], lua: [36, 36], 'lua-cheia': [36, 36], nuvem: [64, 24], castelo: [170, 112],
+};
+/** um desenho com o pé (meio da base) em (x, y) */
+const desenho = (nome: string, x = 0, y = 0, classe?: string, atraso = 0) => {
+  const [w, h] = TAMANHOS[nome];
+  return <image href={url(nome)} x={x - w} y={y - h * 2} width={w * 2} height={h * 2} className={classe} style={classe ? { animationDelay: `${atraso}s` } : undefined} />;
+};
 
-const casa = (a: number) => (
+// ---------- Peças: cada uma tem o pé no ponto (0, 0) ----------
+const janela = (x: number, y: number, a = 0) => <path className="anima pisca" style={{ animationDelay: `${a}s` }} fill="#fff6a0" d={`M${x} ${y}h10v10h-10z`} />;
+
+const casa = (nome: string) => (a: number) => (
   <>
-    <path fill="#22352b" d="M-18-22h36v22h-36z" />
-    <path fill="#5a1f1c" d="M-21-22h42v-4h-6v-4h-6v-4h-6v-4h-6v4h-6v4h-6v4h-6z" />
-    <path fill="#3a2a22" d="M6-42h6v12H6z" />
-    <path className="anima fumaca" style={{ animationDelay: `${a}s` }} fill="#5d6b66" d="M6-50h6v6H6z" />
-    {janela(-12, -16, a)}{janela(5, -16, a + 1.3)}
+    {desenho(nome)}
+    <path className="anima fumaca" style={{ animationDelay: `${a}s` }} fill="#8d9a96" fillOpacity="0.7" d="M14-72h8v8h-8z" />
+    {janela(-26, -16, a)}
   </>
 );
-
-const pinheiro = (cor: string, a: number) => (
-  <path className="anima balanca" style={{ animationDelay: `${a}s` }} fill={cor} d="M-2-30h4v6h4v6h4v6h4v6H2v8h-4v-8h-12v-6h4v-6h4v-6h4z" />
-);
-
-const moinho = (
+const pinheiro = (nome: string) => (a: number) => desenho(nome, 0, 0, 'anima balanca', a);
+const moinho = () => (
   <>
-    <path fill="#3b3a30" d="M-14 0l4-46h20l4 46z" />
-    <path fill="#5a1f1c" d="M-14-46h28l-14-14z" />
-    <g transform="translate(0 -46)"><path className="anima gira" fill="#cfc9a6" d="M-2-34h4v32h32v4H2v32h-4V2h-32v-4h32z" /></g>
-    {janela(-3, -20)}
+    {desenho('moinho')}
+    <image className="anima gira" href={url('pas')} x="-47" y="-111" width="94" height="94" />
   </>
 );
-
-const tenda = (cor: string) => (
-  <>
-    <path fill="#3a2a22" d="M-18-20h3v20h-3zM15-20h3v20h-3zM-18-8h36v5h-36z" />
-    <path fill={cor} d="M-22-20h44l-8-12h-28z" />
-    <path fill="#f4ecc0" d="M-10-32h6l-3 12h-7zM4-32h6l4 12H7z" />
-  </>
-);
-
-const torreVelha = (a: number) => (
-  <>
-    <path fill="#27343a" d="M-12 0v-52h6v6h4v-10h8v8h6v48z" />
-    <path fill="#35464d" d="M-12 0v-52h5V0z" />
-    {janela(-3, -34, a)}
-  </>
-);
+const fixo = (nome: string) => () => desenho(nome);
 
 const morcego = <path fill="#05090a" d="M-10-2h4v-2h3v3h6v-3h3v2h4v4h-3v-2h-3v3h-8v-3h-3v2h-3z" />;
-
-const pico = (neve: string) => (
-  <>
-    <path fill="#22393d" d="M-44 0l32-48h8l8 10 8-6 32 44z" />
-    <path fill={neve} d="M-12-48h8l8 10 8-6 8 12-8-4-8 6-8-8-10 6z" />
-  </>
-);
-
-const predio = (alto: number, a: number) => (
-  <>
-    <path fill="#1f2c31" d={`M-14 ${-alto}h28V0h-28z`} />
-    <path fill="#1f5c35" d={`M-17 ${-alto}l17-18 17 18z`} />
-    {janela(-9, -alto + 9, a)}{janela(2, -alto + 9, a + 0.7)}{janela(-9, -alto + 25, a + 1.9)}
-  </>
-);
 
 const bandeira = (a: number) => (
   <>
@@ -105,257 +82,141 @@ const tocha = (a: number) => (
   </>
 );
 
-const muro = (
-  <>
-    <path fill="#27343a" d="M-30-26h60V0h-60z" />
-    <path fill="#35464d" d="M-30-34h10v8h-10zM-10-34h10v8h-10zM10-34h10v8h-10z" />
-    <path fill="#1f2c31" d="M-30-13h60v2h-60zM-12-26h2v13h-2zM8-11h2v11H8z" />
-  </>
-);
-
+// o mesmo guardião, menor: um quadro da tira de 8 (89x183)
 const automatozinho = (a: number) => (
   <g className="anima marcha" style={{ animationDelay: `${a}s` }}>
-    <path fill="#8fa0a8" d="M-5-30h10v9H-5zM-8-20h16v12H-8zM-6-8h4v8h-4zM2-8h4v8H2z" />
-    <path fill="#1f6b3b" d="M-11-20h3v16h-3zM8-20h3v16H8z" />
-    <path className="anima pisca" fill="#4dff63" d="M-3-27h2v2h-2zM1-27h2v2H1z" />
+    <svg x="-22" y="-90" width="44" height="90" viewBox="0 0 89 183"><image href={automatoPng} width="712" height="183" /></svg>
   </g>
-);
-
-const sebe = (
-  <>
-    <path fill="#1a5230" d="M-20-14h40V0h-40zM-14-22h28v8h-28z" />
-    <path fill="#c0392b" d="M-10-16h4v4h-4zM6-12h4v4H6zM-2-20h4v4h-4z" />
-  </>
-);
-
-const coluna = (a: number) => (
-  <>
-    <path fill="#35464d" d="M-9-70h18v70H-9z" />
-    <path fill="#4a5f66" d="M-13-76h26v8h-26zM-13-6h26v6h-26zM-9-68h4v62h-4z" />
-    <path className="anima chama" style={{ animationDelay: `${a}s` }} fill="#4dff63" d="M-4-44h8v-6H2v-5h-4v5h-2z" />
-  </>
-);
-
-const estante = (
-  <>
-    <path fill="#3a2a22" d="M-22-56h44V0h-44z" />
-    <path fill="#1f6b3b" d="M-18-52h6v12h-6zM-2-52h6v12h-6zM-10-34h6v12h-6zM8-16h6v12H8z" />
-    <path fill="#c0392b" d="M-10-52h6v12h-6zM6-34h6v12H6zM-18-16h6v12h-6z" />
-    <path fill="#d0c416" d="M8-52h6v12H8zM-18-34h6v12h-6zM-2-16h6v12h-6z" />
-    <path fill="#8a7a50" d="M-22-40h44v3h-44zM-22-22h44v3h-44z" />
-  </>
-);
-
-const frasco = (a: number) => (
-  <>
-    <path fill="#35464d" d="M-20-10h40v5h-40zM-17-5h4v5h-4zM13-5h4v5h-4z" />
-    <path fill="#9fc6c0" d="M-4-34h8v10l8 14h-24l8-14z" />
-    <path fill="#4dff63" d="M-8-16h16l4 6h-24z" />
-    <path className="anima fumaca" style={{ animationDelay: `${a}s` }} fill="#4dff63" d="M-3-42h6v6h-6z" />
-  </>
-);
-
-const trono = (
-  <>
-    <path fill="#1f6b3b" d="M-24-78h48v60h-48z" />
-    <path fill="#d0c416" d="M-30-88h8v70h-8zM22-88h8v70h-8zM-24-84h48v6h-48zM-4-96h8v12h-8zM-34-36h14v8h-14zM20-36h14v8H20z" />
-    <path fill="#857c0a" d="M-24-30h48v12h-48zM-30-18h60v8h-60zM-40-10h80v10h-80z" />
-    <path className="anima pisca" fill="#4dff63" d="M-6-68h12v12H-6z" />
-  </>
 );
 
 // O Doom na janela: um recorte do desenho que já existe (tira de 8 quadros de 168x224), sem alteração.
 // (x, y) é o canto da janela; a largura define o tamanho dela.
-const janelaDoom = (x: number, y: number, w: number) => {
+const janelaDoom = (x: number, y: number, w: number, moldura = true) => {
   const h = (w * 74) / 56, arco = (m: number) => `M${x - m} ${y + h + m}v${-h + w / 2 - m}a${w / 2 + m} ${w / 2 + m} 0 0 1 ${w + 2 * m} 0v${h - w / 2 + m}z`;
   const id = `arco-${x}-${y}`;
   return (
     <g className="doom-janela">
-      <path fill="#d0c416" d={arco(4)} />
+      {moldura && <path fill="#d0c416" d={arco(4)} />}
       <clipPath id={id}><path d={arco(0)} /></clipPath>
       <g clipPath={`url(#${id})`}>
         <svg x={x} y={y} width={w} height={h} viewBox="46 22 76 100" preserveAspectRatio="xMidYMid slice">
           <image className="quadros" href={cenaDoom} width="1344" height="224" style={{ imageRendering: 'pixelated' }} />
         </svg>
       </g>
-      <path fill="#35464d" d={`M${x - 8} ${y + h}h${w + 16}v7h${-w - 16}z`} />
+      {moldura && <path fill="#56707a" d={`M${x - 8} ${y + h}h${w + 16}v7h${-w - 16}z`} />}
     </g>
   );
 };
 
-// Castelo Doom: medidas do mapa em pé, com o portão em (180, 168)
+// Castelo Doom: (0, 0) é a porta, que fica logo acima do marco da prova
 const castelo = (
   <g>
-    <path fill="#132019" d="M82 176h20v-8h156v8h20v16H82z" />
-    {([[98, 84], [232, 84]] as const).map(([x, y]) => (
-      <g key={x}>
-        <path fill="#27343a" d={`M${x} ${y}h30v88h-30z`} />
-        <path fill="#35464d" d={`M${x} ${y}h6v88h-6z`} />
-        <path fill="#1f5c35" d={`M${x - 5} ${y}l20-32l20 32z`} />
-        <path fill="#d0c416" d={`M${x + 14} ${y - 42}h2v12h-2z`} />
-        <path className="anima pisca" style={{ animationDelay: `${x % 3}s` }} fill="#4dff63" d={`M${x + 12} ${y + 14}h7v12h-7zM${x + 12} ${y + 44}h7v12h-7z`} />
-      </g>
-    ))}
-    <path fill="#27343a" d="M128 36h104v136H128z" />
-    <path fill="#35464d" d="M128 36h6v136h-6zM126 28h12v8h-12zM150 28h12v8h-12zM198 28h12v8h-12zM222 28h12v8h-12z" />
-    <path fill="#1f5c35" d="M156 36l24-30 24 30z" />
-    <path fill="#d0c416" d="M179-4h2v12h-2z" />
-    <path className="anima pisca" fill="#4dff63" d="M138 60h6v12h-6zM216 60h6v12h-6zM138 98h6v12h-6zM216 98h6v12h-6z" />
-    {janelaDoom(152, 54, 56)}
+    <image href={url('castelo')} x="-170" y="-198" width="340" height="224" />
+    {janelaDoom(-28, -136, 56, false)}
+    {/* brilho das janelas e das tochas do portão */}
+    {[[-122, -96], [122, -96], [-122, -68], [122, -68], [-90, -48], [90, -48]].map(([x, y], n) => <circle key={n} className="anima pisca brilho" style={{ animationDelay: `${n * 0.6}s` }} cx={x} cy={y} r="11" />)}
+    {[-40, 40].map((x, n) => <g key={x} transform={`translate(${x} -4)`}><circle className="anima pisca brilho" cy="-26" r="16" />{tocha(n * 0.3)}</g>)}
   </g>
 );
 
 // ---------- As seis regiões ----------
 type Peca = (i: number) => ReactElement;
-interface Regiao { ceu: string[]; chao: string; fundo: string; pecas: Peca[][] }
-
-const verde = '#1b4a31', escuro = '#123524';
-const REGIOES: Regiao[] = [
-  { // aldeias
-    ceu: ['#1c2b4a', '#14283d', '#2a2440', '#0f2a30'], chao: '#0c2416', fundo: '#143226',
-    pecas: [
-      [casa, casa, (i) => pinheiro(verde, i)],
-      [() => moinho, casa, (i) => pinheiro(verde, i)],
-      [() => tenda('#c0392b'), casa, () => tenda('#1f6b3b'), bandeira],
-      [casa, (i) => pinheiro(verde, i), casa, bandeira],
-    ],
-  },
-  { // Bosque de Doom
-    ceu: ['#0a1a1c', '#08171f', '#141628', '#0b201c'], chao: '#07150f', fundo: '#0e261c',
-    pecas: [
-      [(i) => pinheiro(escuro, i), (i) => pinheiro(verde, i)],
-      [(i) => pinheiro(escuro, i)],
-      [(i) => pinheiro(escuro, i), () => <g />, torreVelha, (i) => pinheiro(escuro, i)],
-      [(i) => pinheiro(verde, i), (i) => pinheiro(escuro, i)],
-    ],
-  },
-  { // Cárpatos
-    ceu: ['#14283d', '#22344a', '#1d1533', '#0a1830'], chao: '#12201f', fundo: '#10262a',
-    pecas: [
-      [() => pico('#9fc6c0'), (i) => pinheiro(escuro, i)],
-      [() => pico('#eef8f4'), (i) => pinheiro('#2b5548', i), () => pico('#eef8f4')],
-      [() => pico('#4dff63'), (i) => pinheiro(escuro, i)],
-      [() => pico('#eef8f4'), () => pico('#cfe8d6'), bandeira],
-    ],
-  },
-  { // Doomstadt
-    ceu: ['#1d2336', '#2a2440', '#14283d', '#0b1024'], chao: '#14201e', fundo: '#15262a',
-    pecas: [
-      [(i) => predio(36, i), bandeira, () => muro],
-      [(i) => predio(48, i), (i) => predio(34, i), casa],
-      [(i) => predio(40, i), bandeira, () => tenda('#1f6b3b'), automatozinho],
-      [(i) => predio(56, i), (i) => predio(42, i)],
-    ],
-  },
-  { // muralhas
-    ceu: ['#101a2c', '#0f2a30', '#20183a', '#08111f'], chao: '#0f1b18', fundo: '#132019',
-    pecas: [
-      [() => muro, tocha, () => muro, bandeira],
-      [automatozinho, automatozinho, tocha],
-      [() => sebe, () => sebe, tocha, (i) => pinheiro(verde, i)],
-      [torreVelha, tocha, () => muro],
-    ],
-  },
-  { // dentro do castelo
-    ceu: ['#1a1622', '#17130f', '#0d1d1a', '#1c1018'], chao: '#161b1d', fundo: '#20262b',
-    pecas: [
-      [coluna, bandeira],
-      [() => estante, () => estante, tocha],
-      [frasco, frasco, coluna],
-      [coluna, bandeira, tocha],
-    ],
-  },
+const pin = pinheiro('pinheiro'), escuro = pinheiro('pinheiro-escuro'), nevado = pinheiro('pinheiro-neve');
+const vila = casa('casa'), vilaVerde = casa('casa-verde');
+const REGIOES: Peca[][][] = [
+  [[vila, vilaVerde, pin], [moinho, vila, pin], [fixo('tenda'), vilaVerde, fixo('tenda-verde'), bandeira], [vila, pin, vilaVerde, bandeira]], // aldeias
+  [[escuro, pin], [escuro], [escuro, fixo('ruina'), escuro, pin], [pin, escuro]], // Bosque de Doom
+  [[fixo('pico'), escuro], [fixo('pico'), nevado, fixo('pico')], [fixo('pico'), escuro, nevado], [fixo('pico'), fixo('pico'), bandeira]], // Cárpatos
+  [[fixo('predio0'), bandeira, fixo('muro')], [fixo('predio1'), fixo('predio0'), vilaVerde], [fixo('predio0'), bandeira, fixo('tenda-verde'), automatozinho], [fixo('predio1'), fixo('predio0')]], // Doomstadt
+  [[fixo('muro'), tocha, fixo('muro'), bandeira], [automatozinho, automatozinho, tocha], [fixo('sebe'), fixo('sebe'), tocha, pin], [fixo('ruina'), tocha, fixo('muro')]], // muralhas
+  [[fixo('coluna'), bandeira], [fixo('estante'), fixo('estante'), tocha], [fixo('bancada'), fixo('bancada'), fixo('coluna')], [fixo('coluna'), bandeira, tocha]], // dentro do castelo
 ];
+// tom do céu de cada módulo da região
+const TONS = ['transparent', '#5a1a7a', '#0a6a4a', '#000018'];
 
 // Onde as peças ficam: nas margens, longe da estrada
-const VAGAS: [number, number][] = [[30, 214], [326, 222], [24, 322], [338, 340], [28, 428], [336, 440], [52, 500], [300, 498], [116, 514], [250, 514]];
-const VAGAS_LARGAS: [number, number][] = [[60, 420], [150, 402], [290, 396], [660, 396], [760, 420], [900, 600], [1220, 450], [1180, 560], [720, 610], [430, 612], [100, 530], [180, 600], [1020, 580], [330, 610]];
-const ESTRELAS: [number, number][] = [[40, 30], [96, 14], [150, 44], [232, 20], [276, 54], [338, 76], [58, 78], [322, 110]];
+const VAGAS: [number, number][] = [[30, 272], [332, 280], [24, 340], [338, 354], [28, 414], [336, 424], [30, 496], [332, 500]];
+const VAGAS_LARGAS: [number, number][] = [[60, 420], [160, 404], [300, 396], [430, 408], [570, 400], [690, 414], [1224, 500], [1180, 600], [1060, 590], [900, 640], [430, 640], [80, 520]];
 
 export default function Mapa({ estagio, pontos, largo, magia }: { estagio: number; pontos: [number, number][]; largo: boolean; magia: boolean }) {
   const i = Math.max(0, Math.min(LUGARES.length - 1, estagio));
   const regiao = Math.floor(i / 4), vez = i % 4;
-  const r = REGIOES[regiao];
   const dentro = regiao === 5;
   const [w, h] = largo ? [LL, LA] : [L, A];
   const [gx, gy] = pontos[pontos.length - 1];
-  const horizonte = largo ? 330 : 150;
-  const esc = largo ? 1.6 : 1;
-  const inicio = largo ? [-30, 600] : [180, h + 20];
-  const estrada = [inicio, ...pontos].map((p) => p.join(' ')).join(' L ');
-  const pecas = r.pecas[vez];
-  const sx = w / 360; // espalha o céu pela largura
+  const horizonte = largo ? 330 : 172;
+  const inicio = largo ? [-30, 620] : [180, h + 20];
+  const estrada = 'M' + [inicio, ...pontos].map((p) => p.join(' ')).join(' L ');
+  const pecas = REGIOES[regiao][vez];
+  const lua = vez === 2 ? 'lua-cheia' : 'lua';
+  const escala = (largo ? [1.2, 1.3, 1.38, 1.46, 1.56] : [0.88, 0.91, 0.94, 0.97, 1])[regiao];
+  const vagas = (largo ? VAGAS_LARGAS : VAGAS).map((v, n) => ({ v, n })).sort((a, b) => a.v[1] - b.v[1]); // as de trás primeiro
 
   return (
     <svg className="mapa-fundo" viewBox={`0 0 ${w} ${h}`} shapeRendering="crispEdges" role="img" aria-label="Mapa de Latvéria, com o Doctor Doom na janela do castelo">
-      <path fill={r.ceu[vez]} d={`M0 0h${w}v${horizonte}H0z`} />
-      {dentro ? (
-        // paredes de pedra e janelas em arco
-        <g>
-          <path stroke="#000" strokeOpacity="0.35" strokeWidth="2" fill="none" d={[1, 2, 3, 4, 5].map((n) => `M0 ${(n * horizonte) / 6}h${w}`).join('')} />
-          {[0.16, 0.84].map((f) => (
-            <g key={f} transform={`translate(${w * f} ${horizonte - 30}) scale(${esc})`}>
-              <path fill="#0a1830" d="M-16 0v-46l8-12h16l8 12V0z" />
-              <path fill="#e8e6c4" d="M2-46h8v8H2z" />
-              <path fill="#35464d" d="M-2-58h4V0h-4zM-16-30h32v3h-32z" />
-            </g>
-          ))}
-        </g>
-      ) : (
+      <image href={url(`fundo${regiao}-${largo ? 'l' : 'p'}`)} width={w} height={h} preserveAspectRatio="none" />
+      <path fill={TONS[vez]} fillOpacity="0.16" d={`M0 0h${w}v${horizonte - (largo ? 80 : 50)}H0z`} />
+      {!dentro && (
         <>
-          <g fill="#cfe8d6">
-            {ESTRELAS.map(([x, y], n) => <path key={n} className="anima brilha" style={{ animationDelay: `${n * 0.45}s` }} d={`M${x * sx} ${y * (largo ? 1.5 : 1)}h3v3h-3z`} />)}
+          <g fill="#fff">
+            {[[40, 30], [96, 14], [150, 44], [232, 20], [276, 54], [338, 76], [58, 78], [322, 110]].map(([x, y], n) => <path key={n} className="anima brilha" style={{ animationDelay: `${n * 0.45}s` }} d={`M${(x * w) / 360} ${y * (largo ? 1.5 : 1)}h3v3h-3z`} />)}
           </g>
           {/* a lua muda de lugar a cada módulo da região */}
-          <g transform={`translate(${w * [0.84, 0.16, 0.74, 0.9][vez]} ${largo ? 120 : 30}) scale(${esc})`}>
-            <g className="anima boia">
-              <path fill="#e8e6c4" d="M-8-12H8v4h4v4h4V8h-4v4H8v4H-8v-4h-4V8h-4V-4h4v-4h4z" />
-              {vez !== 2 && <path fill={r.ceu[vez]} d="M0-12h8v4h4v4h4V6H8V2H4v-6H0z" />}
-            </g>
-          </g>
-          <path fill={r.fundo} transform={`scale(${sx} 1) translate(0 ${horizonte - 150})`} d="M0 151V104l20-16h10l18-20h8l26 30h10l20-18 26 34 24-20h40l26 20 30-44h8l24 30h14l20-22h8l28 34v39z" />
+          <g transform={`translate(${w * (largo ? [0.64, 0.24, 0.57, 0.3] : [0.9, 0.1, 0.86, 0.12])[vez]} ${largo ? 210 : 70})`}><g className="anima boia">{desenho(lua)}</g></g>
+          {[0, 1, 2].map((n) => <g key={n} transform={`translate(${w * (0.18 + n * 0.32)} ${(largo ? 140 : 40) + n * 34})`}><image className="anima nuvem" style={{ animationDelay: `${-n * 17}s` }} href={url('nuvem')} x="-64" y="-24" width="128" height="48" /></g>)}
         </>
       )}
-      <path fill={r.chao} d={`M0 ${horizonte}h${w}v${h - horizonte}H0z`} />
 
       {/* água: o rio da ponte e a cachoeira */}
       {(i === 3 || i === 7) && (
-        <g transform={largo ? 'translate(330 352)' : 'translate(0 184)'}>
-          <path fill="#123a48" d={largo ? 'M0 0h200v12h60v20H0z' : 'M0 0h64v10h24v14H0z'} />
-          <path className="anima corre" fill="#4a93a0" d="M8 6h30v3H8zM44 16h22v3H44z" />
-          {i === 7 && <g className="anima cai"><path fill="#9fd6dc" d={largo ? 'M70-40h6v34h-6zM88-52h6v30h-6z' : 'M14-30h5v24h-5zM28-38h5v22h-5z'} /></g>}
+        <g transform={largo ? 'translate(330 372)' : 'translate(0 216)'}>
+          <path fill="#123a5a" d={largo ? 'M0 0h200v12h60v22H0z' : 'M0 0h64v12h24v16H0z'} />
+          <path className="anima corre" fill="#7fc0d8" d="M8 6h30v3H8zM44 18h22v3H44z" />
+          {i === 7 && <path className="anima cai" fill="#bfe8f0" d={largo ? 'M70-44h8v40h-8zM90-56h8v34h-8z' : 'M14-34h6v30h-6zM30-44h6v28h-6z'} />}
         </g>
       )}
 
-      {/* o castelo é o fim da estrada e cresce a cada região */}
-      {!dentro && <g transform={`translate(${gx} ${gy}) scale(${(largo ? [1.45, 1.6, 1.75, 1.85, 2] : [0.84, 0.89, 0.94, 0.98, 1])[regiao]}) translate(-180 -168)`}>{castelo}</g>}
+      {!dentro && <g transform={`translate(${gx} ${gy - 8}) scale(${escala})`}>{castelo}</g>}
       {/* dentro dele, o Doom está na sala: na última, no trono */}
       {dentro && (
-        <g transform={`translate(${gx} ${gy}) scale(${largo ? 1.8 : 1}) translate(-180 -168)`}>
-          {i === 23 && <g transform="translate(180 176) scale(1.7)">{trono}</g>}
-          {janelaDoom(152, 56, 56)}
+        <g transform={`translate(${gx} ${gy - 8}) scale(${largo ? 1.6 : 1})`}>
+          {i === 23 ? (
+            <g>
+              <image href={url('trono')} x="-90" y="-196" width="180" height="210" />
+              {janelaDoom(-37, -150, 74, false)}
+            </g>
+          ) : (
+            <>
+              <path fill="#3c515d" d="M-48 20v-126a48 48 0 0 1 96 0v126z" />
+              <path fill="#141c24" d="M-40 20v-126a40 40 0 0 1 80 0v126z" />
+              {janelaDoom(-28, -128, 56)}
+              <path fill="#56707a" d="M-56 8h112v8H-56zM-64 16h128v8H-64z" />
+            </>
+          )}
+          {[-70, 70].map((x, n) => <g key={x} transform={`translate(${x} ${i === 23 ? -20 : -40}) scale(1.6)`}><circle className="anima pisca brilho" cy="-26" r="14" />{tocha(n * 0.3)}</g>)}
         </g>
       )}
       {/* a magia dele, quando chamado */}
       {magia && (
         <g className="doom-magica" fill="#4dff63">
-          {[[-44, -96], [40, -104], [-50, -60], [48, -54], [-32, -124], [30, -128], [0, -140]].map(([dx, dy], n) => <path key={n} className="anima faisca" style={{ animationDelay: `${n * 0.2}s` }} d={`M${gx + dx * (largo ? 1.9 : 1)} ${gy + dy * (largo ? 1.9 : 1)}h6v6h-6z`} />)}
+          {[[-44, -96], [40, -104], [-50, -60], [48, -54], [-32, -150], [30, -158], [0, -176]].map(([dx, dy], n) => <path key={n} className="anima faisca" style={{ animationDelay: `${n * 0.2}s` }} d={`M${gx + dx * (largo ? 1.6 : 1)} ${gy + dy * (largo ? 1.6 : 1)}h6v6h-6z`} />)}
         </g>
       )}
 
-      <path className="mapa-estrada" style={dentro ? { stroke: '#14452a' } : undefined} d={'M' + estrada} />
-      <path className="mapa-pedras" style={dentro ? { stroke: '#d0c416' } : undefined} d={'M' + estrada} />
+      <path className="mapa-borda" d={estrada} />
+      <path className="mapa-estrada" style={dentro ? { stroke: '#1f6b3b' } : undefined} d={estrada} />
+      <path className="mapa-pedras" style={dentro ? { stroke: '#d0c416' } : undefined} d={estrada} />
 
-      {(largo ? VAGAS_LARGAS : VAGAS).map(([x, y], n) => (
-        <g key={n} transform={`translate(${x} ${y}) scale(${esc})`}>{pecas[n % pecas.length](n * 0.37)}</g>
+      {vagas.map(({ v: [x, y], n }) => (
+        <g key={n} transform={`translate(${x} ${y})`}>{pecas[n % pecas.length](n * 0.37)}</g>
       ))}
 
       {/* o que se move no ar */}
-      {(i === 5 || i === 18) && <g fill="#e4ff7a">{VAGAS.map(([x, y], n) => <path key={n} className="anima vaga" style={{ animationDelay: `${n * 0.6}s` }} d={`M${x * sx + (n % 2 ? -30 : 30)} ${y * (h / A) - 40}h4v4h-4z`} />)}</g>}
-      {(i === 9 || i === 11) && <g fill="#eef8f4">{[...Array(28)].map((_, n) => <path key={n} className="anima neva" style={{ animationDelay: `${-(n % 9) * 0.9}s` }} d={`M${(n * 53) % w} ${(n * 37) % (h - 90)}h3v3h-3z`} />)}</g>}
+      {(i === 5 || i === 18) && <g fill="#e4ff7a">{VAGAS.map(([x, y], n) => <path key={n} className="anima vaga" style={{ animationDelay: `${n * 0.6}s` }} d={`M${(x * w) / 360 + (n % 2 ? -30 : 30)} ${y * (h / A) - 40}h4v4h-4z`} />)}</g>}
+      {(i === 9 || i === 11) && <g fill="#eef8f4">{[...Array(36)].map((_, n) => <path key={n} className="anima neva" style={{ animationDelay: `${-(n % 9) * 0.9}s` }} d={`M${(n * 53) % w} ${(n * 37) % (h - 90)}h3v3h-3z`} />)}</g>}
       {(i === 6 || i === 15 || i === 19) && (
-        <g transform={`translate(0 ${largo ? 220 : 96})`}>
-          {[0, 1, 2].map((n) => <g key={n} transform={`translate(${w * (0.1 + n * 0.09)} ${n * 18}) scale(${esc})`}><g className="anima voa" style={{ animationDelay: `${n * 1.7}s` }}>{morcego}</g></g>)}
+        <g transform={`translate(0 ${largo ? 220 : 110})`}>
+          {[0, 1, 2].map((n) => <g key={n} transform={`translate(${w * (0.1 + n * 0.09)} ${n * 18}) scale(${largo ? 1.6 : 1})`}><g className="anima voa" style={{ animationDelay: `${n * 1.7}s` }}>{morcego}</g></g>)}
         </g>
       )}
       {(i === 10 || i === 22) && <g fill="#4dff63">{[0, 1, 2, 3, 4, 5].map((n) => <path key={n} className="anima sobe" style={{ animationDelay: `${n * 0.7}s` }} d={`M${gx - 60 + n * 24} ${gy - 20}h5v5h-5z`} />)}</g>}

@@ -383,7 +383,9 @@ header::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; b
 .faixa h1 { font: 700 1.125rem/1.3 'Orbitron', 'Inter', sans-serif; color: var(--ouro); margin: 0; }
 .curva { position: relative; margin-top: var(--e3); aspect-ratio: 360 / 516; }
 .mapa-fundo { display: block; width: 100%; height: 100%; }
-.mapa-estrada { fill: none; stroke: #2a2f26; stroke-width: 26; stroke-linejoin: round; }
+.mapa-fundo image { image-rendering: pixelated; }
+.mapa-borda { fill: none; stroke: #0a120e; stroke-opacity: 0.75; stroke-width: 34; stroke-linejoin: round; }
+.mapa-estrada { fill: none; stroke: #4a4536; stroke-width: 26; stroke-linejoin: round; }
 .mapa-pedras { fill: none; stroke: #8a8668; stroke-width: 4; stroke-dasharray: 8 10; }
 .curva ol { list-style: none; margin: 0; padding: 0; }
 .curva li { position: absolute; width: 0; height: 0; margin: 0; }
@@ -465,8 +467,14 @@ header::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; b
 @keyframes neva { from { transform: translate(0, -40px); } to { transform: translate(18px, 120px); opacity: 0; } }
 @keyframes voa { to { transform: translate(120px, -24px); } }
 @keyframes sobe { from { opacity: 1; } to { transform: translateY(-90px); opacity: 0; } }
+.brilho { fill: #f4e66a; fill-opacity: 0.22; }
+.nuvem { animation: nuvem 46s linear infinite alternate; }
+@keyframes nuvem { from { transform: translateX(-40px); } to { transform: translateX(60px); } }
 .quadros { animation: quadros 2.4s steps(8) infinite; }
 @keyframes quadros { to { transform: translateX(-1344px); } }
 .faisca { animation: faisca 1.2s steps(4) infinite; }
 @keyframes faisca { 50% { transform: translateY(-10px); opacity: 0.2; } }
-@media (prefers-reduced-motion: reduce) { .anima, .quadros { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .anima, .brilho { fill: #f4e66a; fill-opacity: 0.22; }
+.nuvem { animation: nuvem 46s linear infinite alternate; }
+@keyframes nuvem { from { transform: translateX(-40px); } to { transform: translateX(60px); } }
+.quadros { animation: none !important; } }
