@@ -6,6 +6,7 @@ import { registrarConclusao } from '../lib/diario';
 import { proximoPasso } from '../lib/ordem';
 import { Guardiao } from './Arte';
 import Comemoracao from './Comemoracao';
+import Recompensa, { useAntes } from './Recompensa';
 import Perguntas, { Revisar } from './Perguntas';
 
 const APROVACAO_MINIMA = 0.7; // 70% de acertos libera o módulo
@@ -13,6 +14,7 @@ const APROVACAO_MINIMA = 0.7; // 70% de acertos libera o módulo
 export default function Quiz({ mod }: { mod: string }) {
   const perguntas = quizData[mod];
   const { respostas, aprovados, licoes, rank, definirResposta, aprovarModulo, limparQuiz } = useProgresso();
+  const antes = useAntes();
   const marcadas = (perguntas ?? []).map((_, i) => respostas[mod]?.[i] ?? null);
   // quem já viu o resultado volta direto nele; se faltou clicar em "Ver resultado", ainda precisa clicar
   const [fim, setFim] = useState(() => marcadas.every((m) => m !== null)
@@ -56,6 +58,7 @@ export default function Quiz({ mod }: { mod: string }) {
             {passou ? (
               <div className="quiz-fim">
                 <Comemoracao tituloAntes={tituloAntes} />
+                <Recompensa antes={antes} />
                 {proximo && <Link className="btn-primary quiz-proxima" to={proximo.rota}>Próxima lição: {proximo.titulo}</Link>}
               </div>
             ) : (

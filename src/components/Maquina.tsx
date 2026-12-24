@@ -3,6 +3,7 @@ import { Terminal } from '@xterm/xterm';
 import { FitAddon } from '@xterm/addon-fit';
 import '@xterm/xterm/css/xterm.css';
 import type { V86 } from 'v86';
+import { VALOR } from '../lib/premios';
 import { DESAFIOS, type Desafio } from '../data/desafios';
 
 const CHAVE = 'doomProtocol.maquina.v1';
@@ -40,7 +41,7 @@ function Cartao({ d, feito, aoAcertar }: { d: Desafio; feito: boolean; aoAcertar
       <strong>{feito ? '◆' : '◇'} {d.titulo}</strong>
       <p>{d.pedido}</p>
       {feito ? (
-        <p className="desafio-ok">Resolvido</p>
+        <p className="desafio-ok">Resolvido: +{VALOR.desafio} francos</p>
       ) : (
         <>
           <form onSubmit={conferir}>

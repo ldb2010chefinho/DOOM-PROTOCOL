@@ -1,11 +1,17 @@
 import { useMemo, useState } from 'react';
-import { missaoDoDia, responder, PERGUNTAS_POR_DIA, type Diario } from '../lib/diario';
+import { ACERTOS_DA_MISSAO, missaoDoDia, responder, PERGUNTAS_POR_DIA, type Diario } from '../lib/diario';
 import { registrarResposta } from '../lib/revisao';
 import { useProgresso } from '../hooks/useProgresso';
+import { folgaDeOntem, lerPremios, VALOR } from '../lib/premios';
 import { Guardiao } from './Arte';
+import Recompensa, { Bau, useAntes } from './Recompensa';
 
 export default function MissaoDiaria({ diario, setDiario }: { diario: Diario; setDiario: (d: Diario) => void }) {
-  const { progresso, licoes } = useProgresso();
+  const { progresso, licoes, aprovados } = useProgresso();
+  const antes = useAntes();
+  // o baú só aparece para quem já concluiu algo: no primeiro acesso, menos é melhor
+  const comecou = [licoes, aprovados].some((r) => Object.values(r).some(Boolean));
+  const bauAberto = 'bau:' + diario.dia in lerPremios();
   // sorteia uma vez por dia; estudar mais no mesmo dia não troca as perguntas
   const perguntas = useMemo(() => missaoDoDia(diario, progresso, licoes), [diario.dia]); // eslint-disable-line react-hooks/exhaustive-deps
   // índice da pergunta na tela: fica nela depois de responder, até clicar em "Próxima"
@@ -26,16 +32,16 @@ export default function MissaoDiaria({ diario, setDiario }: { diario: Diario; se
     : respondida
       ? acertou ? 'Acertou! Sistemas em festa.' : 'Errar faz parte do treino. Leia a explicação e siga.'
       : respondidas === 0
-        ? diario.ofensiva > 0 ? `Não deixe sua sequência de ${diario.ofensiva} dia(s) apagar!` : 'Três perguntas. Menos de 3 minutos. Vamos?'
+        ? folgaDeOntem() ? 'Você faltou ontem, mas uma folga guardada segurou sua sequência.' : diario.ofensiva > 0 ? `${diario.ofensiva === 1 ? 'Um dia' : diario.ofensiva + ' dias'} de treino em Latvéria. Vamos ao próximo?` : 'Três perguntas. Menos de 3 minutos. Vamos?'
         : 'Continue, falta pouco.';
 
   const tarefas = [
     { feita: cumprida, texto: `Responder ${PERGUNTAS_POR_DIA} perguntas (${Math.min(respondidas, PERGUNTAS_POR_DIA)}/${PERGUNTAS_POR_DIA})` },
-    { feita: acertos >= 2, texto: `Acertar pelo menos 2 (${acertos}/2)` },
+    { feita: acertos >= ACERTOS_DA_MISSAO, texto: `Acertar pelo menos ${ACERTOS_DA_MISSAO} (${acertos}/${ACERTOS_DA_MISSAO})` },
     { feita: diario.checkpoint, texto: 'Concluir uma lição ou prova' },
   ];
 
-  const feliz = acertos >= 2;
+  const feliz = acertos >= ACERTOS_DA_MISSAO;
 
   return (
     <section className="section missao" id="missao">
@@ -59,6 +65,9 @@ export default function MissaoDiaria({ diario, setDiario }: { diario: Diario; se
             ))}
           </ul>}
 
+          {comecou && (!aberta || !pergunta) && (
+            <p className="missao-bau"><Bau aberto={bauAberto} />{bauAberto ? 'Baú do castelo aberto hoje.' : !pergunta && !feliz ? 'O baú do castelo volta amanhã.' : `As três tarefas abrem o baú do castelo: +${VALOR.bau} francos.`}</p>
+          )}
           {pergunta && !aberta && <button type="button" className="quiz-submit-btn" onClick={() => setAberta(true)}>Fazer a missão</button>}
           {pergunta && aberta && (
             <div className="quiz-question">
@@ -89,7 +98,7 @@ export default function MissaoDiaria({ diario, setDiario }: { diario: Diario; se
               )}
             </div>
           )}
-          {!pergunta && <p>Você acertou {acertos} de {PERGUNTAS_POR_DIA} hoje.</p>}
+          {!pergunta && <><p>Você acertou {acertos} de {PERGUNTAS_POR_DIA} hoje.</p><Recompensa antes={antes} /></>}
         </div>
       </div>
     </section>

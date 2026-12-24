@@ -325,7 +325,7 @@ header::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; b
 .perfil { max-width: 760px; margin-inline: auto; }
 .perfil-topo { display: flex; align-items: center; gap: var(--e6); margin-bottom: var(--e6); }
 .perfil-topo .titulo-simples { margin-bottom: var(--e1); }
-.perfil-numeros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e3); margin: 0 0 var(--e6); }
+.perfil-numeros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--e3); margin: 0 0 var(--e6); }
 .perfil-numeros > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: var(--e4); background: var(--doom-bg-secondary); border-radius: 10px; }
 .perfil-numeros dt { color: var(--t2); font-size: 0.8125rem; }
 .perfil-numeros dd { margin: 0; color: var(--t1); font-size: 1.25rem; font-weight: 600; }
@@ -375,3 +375,22 @@ header::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; b
   .hoje .tarefas { margin-bottom: var(--e2); padding: 0; }
   .hoje + footer, .sem-lateral footer { margin-top: 0; padding-block: var(--e3); }
 }
+
+/* ---------- Recompensas ---------- */
+.recompensa { display: flex; align-items: center; justify-content: center; gap: var(--e4); padding: var(--e3) var(--e4); border: 1px solid var(--ouro-suave); border-radius: 10px; color: var(--t1); font-size: 0.9375rem; line-height: 1.5; text-align: left; max-width: 520px; }
+.recompensa p { margin: 0; }
+.recompensa p + p { margin-top: var(--e2); }
+.recompensa strong { color: var(--ouro); }
+.bau { flex-shrink: 0; }
+.missao-bau { display: flex; align-items: center; gap: var(--e3); margin: 0 0 var(--e4); color: var(--t2); font-size: 0.875rem; line-height: 1.5; }
+.missao-card .recompensa { margin-top: var(--e4); }
+.hoje-francos { display: inline-flex; align-items: center; min-height: 44px; color: var(--t1); text-decoration: none; }
+.perfil-folgas { color: var(--t2); font-size: 0.875rem; margin: 0 0 var(--e6); }
+.perfil .selos { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e4); }
+.selos li { display: flex; gap: var(--e3); color: var(--t3); margin: 0; }
+.selos i { font-style: normal; font-size: 1.25rem; line-height: 1.2; }
+.selos p { margin: var(--e1) 0 0; font-size: 0.8125rem; line-height: 1.5; color: var(--t2); }
+.selos .ganho strong { color: var(--t1); }
+.selos .ganho i { color: var(--ouro); }
+@media (max-width: 640px) { .perfil-numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); } .perfil .selos { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .hoje-status { font-size: 0.875rem; gap: 0 var(--e3); } .hoje-status .titulo { font-size: inherit; } }
