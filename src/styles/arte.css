@@ -384,7 +384,9 @@ header::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; b
 .inicio-topo { display: flex; align-items: center; gap: var(--e5); min-height: 48px; margin-bottom: var(--e3); }
 .inicio-num { display: inline-flex; align-items: center; gap: var(--e2); min-height: 44px; color: var(--t1); font-weight: 700; font-size: 1.125rem; text-decoration: none; }
 .inicio-num.apagado { color: var(--t3); }
-.inicio-num.apagado .chama { filter: grayscale(1) brightness(0.6); }
+.inicio-num.apagado .chama { animation: none; }
+.inicio-num.apagado .fogo { display: none; }
+.braseiro .fogo { transform-box: fill-box; transform-origin: 50% 100%; animation: tremer 0.7s steps(3) infinite alternate; }
 .inicio-missao { display: inline-flex; align-items: center; gap: var(--e2); min-height: 44px; margin-left: auto; color: var(--t1); text-decoration: none; font-size: 0.9375rem; }
 .inicio-missao .bau { width: 32px; height: 28px; }
 .inicio-missao strong { color: var(--ouro); }
@@ -395,12 +397,9 @@ header::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; b
 .faixa .doom-chamada { width: 44px; border-width: 2px; }
 .faixa small { font-size: 0.75rem; color: var(--t2); }
 .faixa h1 { font: 700 1.125rem/1.3 'Orbitron', 'Inter', sans-serif; color: var(--ouro); margin: 0; }
-.curva { position: relative; margin-top: var(--e3); aspect-ratio: 360 / 516; }
+.curva { position: relative; margin-top: var(--e3); aspect-ratio: 360 / 700; }
 .mapa-fundo { display: block; width: 100%; height: 100%; }
 .mapa-fundo image { image-rendering: pixelated; }
-.mapa-borda { fill: none; stroke: #0a120e; stroke-opacity: 0.75; stroke-width: 34; stroke-linejoin: round; }
-.mapa-estrada { fill: none; stroke: #4a4536; stroke-width: 26; stroke-linejoin: round; }
-.mapa-pedras { fill: none; stroke: #8a8668; stroke-width: 4; stroke-dasharray: 8 10; }
 .curva ol { list-style: none; margin: 0; padding: 0; }
 .curva li { position: absolute; width: 0; height: 0; margin: 0; }
 /* marcos: escudos sobre a estrada */
@@ -416,7 +415,8 @@ header::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; b
 .no.atual { color: #10130a; }
 .no.atual .no-botao { width: 62px; height: 70px; background: #fff6a0; animation: farol 1.8s steps(2) infinite; }
 .no.atual .no-botao::before { background: #d0c416; }
-.no.atual { top: -34px; }
+.no.atual { top: -34px; scroll-margin-bottom: 96px; }
+.curva li:has(> .atual) { z-index: 1; }
 .no-nome:not(.sr-only) { position: absolute; top: 8px; left: calc(50% + 38px); width: max-content; max-width: 124px; padding: var(--e1) var(--e3); background: #f4ecc0; border: 2px solid #857c0a; color: #1d1a05; font-weight: 700; pointer-events: auto; }
 .no.esquerda .no-nome:not(.sr-only) { left: auto; right: calc(50% + 38px); }
 .no.portao .no-botao { width: 62px; height: 66px; }
@@ -424,15 +424,30 @@ header::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; b
 @keyframes farol { 50% { filter: drop-shadow(0 0 10px #f4e66a); } }
 @media (prefers-reduced-motion: reduce) { .no.atual .no-botao { animation: none; } }
 .mapa-guarda { position: absolute; --px: 1px; transform: translate(-50%, -70%) scale(0.65); }
-.inicio-trilhas { display: flex; align-items: center; justify-content: center; min-height: 44px; color: var(--t2); font-size: 0.9375rem; }
-@media (max-width: 768px) { .sem-lateral main { padding-top: var(--e2); } .inicio + footer { margin-top: 0; padding-block: var(--e3); } .curva { margin-inline: calc(-1 * var(--e6)); } }
+/* no mapa, o título e os números ficam sobre o céu */
+.inicio { position: relative; }
+.inicio .inicio-topo { position: absolute; z-index: 2; inset: var(--e2) var(--e3) auto; margin: 0; pointer-events: none; text-shadow: 0 2px 4px #000; }
+.inicio .inicio-topo > * { pointer-events: auto; }
+.inicio .faixa { position: absolute; z-index: 2; top: 60px; left: var(--e3); right: var(--e3); }
+.inicio .curva { margin-top: 0; }
+.doom-fala { position: absolute; z-index: 1; top: 19%; left: 50%; translate: -50% 0; width: max-content; max-width: 250px; margin: 0; padding: var(--e2) var(--e3); background: #f4ecc0; color: #10130a; border: 2px solid #857c0a; font-size: 0.8125rem; font-weight: 700; line-height: 1.35; text-align: center; }
+.doom-fala::after { content: ''; position: absolute; top: 100%; left: 50%; translate: -50% 0; border: 8px solid transparent; border-top-color: #857c0a; }
+.inicio-trilhas { display: flex; align-items: center; justify-content: center; min-height: 44px; background: #0d1f15; border-block: 2px solid #857c0a; color: #f4ecc0; font-size: 0.875rem; font-weight: 700; text-decoration: none; }
+.inicio-trilhas:hover { background: #122a1c; }
+/* no início o rodapé é só o aviso legal, baixo e sem moldura */
+.sem-lateral .inicio + footer, .inicio + footer { margin: 0 auto; padding: var(--e3) var(--e4); border: 0; background: none; text-align: center; }
+.inicio + footer p { margin: 0; font-family: 'Inter', sans-serif; font-size: 0.6875rem; line-height: 1.5; opacity: 0.8; }
+.inicio .faixa small { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 1.4; }
+@media (max-width: 768px) { .sem-lateral main { padding-top: var(--e2); padding-bottom: 0; } .curva, .inicio-trilhas { margin-inline: calc(-1 * var(--e6)); } }
 /* computador: o mapa deitado ocupa a largura toda, com placa e números sobre o céu */
 .sem-lateral main:has(.inicio.largo) { max-width: 100%; padding: 0; }
 .inicio.largo { max-width: none; position: relative; }
 .largo .curva { margin: 0; aspect-ratio: 1280 / 640; }
 .largo .inicio-topo { position: absolute; z-index: 2; inset: var(--e4) var(--e6) auto; margin: 0; pointer-events: none; }
 .largo .inicio-topo > * { pointer-events: auto; }
-.largo .faixa { position: absolute; z-index: 2; top: var(--e4); left: 50%; translate: -50% 0; width: 380px; }
+.largo.inicio .faixa { top: var(--e4); left: 50%; right: auto; translate: -50% 0; width: 380px; }
+.largo .doom-fala { top: 15%; left: 78.9%; }
+.largo .inicio-trilhas { position: absolute; z-index: 2; right: var(--e5); bottom: var(--e4); padding: 0 var(--e5); border: 2px solid #857c0a; border-radius: 4px; }
 
 /* ---------- Bruxaria no mapa e glossário selado ---------- */
 .mapa-chamar { display: block; padding: 0; border: 0; background: none; cursor: pointer; animation: surge 0.4s steps(4); }
@@ -449,15 +464,13 @@ header::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; b
 .glossario tr.selado a { display: flex; align-items: center; min-height: 44px; color: var(--t2); }
 
 /* ---------- Cenários animados ---------- */
-.feitico-castelo .orbe { width: 14%; pointer-events: none; }
-.largo .feitico-castelo .orbe { width: 6%; }
 .anima { transform-box: fill-box; transform-origin: center; }
 .brilha { animation: brilha 3.6s steps(3) infinite alternate; }
 .pisca { animation: brilha 4.2s steps(2) infinite alternate; }
 .boia { animation: boia 9s steps(12) infinite alternate; }
 .balanca { transform-origin: 50% 100%; animation: balanca 3.8s steps(4) infinite alternate; }
 .tremula { transform-origin: 0 50%; animation: tremula 1.6s steps(3) infinite alternate; }
-.chama { transform-origin: 50% 100%; animation: tremer 0.7s steps(3) infinite alternate; }
+.chama:not(.braseiro) { transform-origin: 50% 100%; animation: tremer 0.7s steps(3) infinite alternate; }
 .gira { animation: gira 8s steps(32) infinite; }
 .fumaca { animation: fumaca 3s steps(6) infinite; }
 .marcha { animation: marcha 1.4s steps(2) infinite; }
@@ -492,3 +505,15 @@ header::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; b
 .nuvem { animation: nuvem 46s linear infinite alternate; }
 @keyframes nuvem { from { transform: translateX(-40px); } to { transform: translateX(60px); } }
 .quadros { animation: none !important; } }
+
+/* cada página tem um lugar de Latvéria no alto */
+.paisagem { position: relative; height: 150px; margin-bottom: var(--e4); border-block: 2px solid #857c0a; overflow: hidden; }
+.paisagem > img { display: block; width: 100%; max-width: none; height: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; object-fit: cover; image-rendering: pixelated; }
+.paisagem > div { position: absolute; inset: auto 0 0; display: flex; align-items: flex-end; gap: var(--e3); padding: var(--e5) var(--e4) var(--e3); background: linear-gradient(transparent, rgba(3, 9, 6, 0.94) 60%); text-shadow: 0 2px 4px #000; }
+.paisagem h1, .paisagem h2 { margin: 0; }
+.paisagem p { margin: 0; font-size: 0.8125rem; color: var(--t2); }
+@media (min-width: 769px) { .paisagem { height: 220px; border: 2px solid #857c0a; border-radius: 4px; } }
+.perfil .paisagem .doom-chamada { width: 72px; }
+.salas .module-card { min-height: 92px; background-image: linear-gradient(90deg, rgba(7, 16, 12, 0.95) 40%, rgba(7, 16, 12, 0.05) 85%), var(--lugar); background-size: cover, 190% auto; background-position: center, 6% 66%; image-rendering: pixelated; }
+.salas .sala-tempo { color: #eafff0; text-shadow: 0 1px 3px #000, 0 0 6px #000; }
+.sala-lugar { display: block; font-size: 0.75rem; color: #d9d2a0; }

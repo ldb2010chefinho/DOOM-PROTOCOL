@@ -5,6 +5,7 @@ import { obterConteudo } from '../lib/conteudo';
 import { licoesDe } from '../data/licoes';
 import { modulo } from '../lib/ordem';
 import { useProgresso } from '../hooks/useProgresso';
+import Paisagem from '../components/Paisagem';
 
 // Onde cada termo é estudado: uma lição, ou o módulo inteiro
 const ONDE: Record<string, string> = {
@@ -31,7 +32,9 @@ export default function Glossario() {
 
   return (
     <section className="section" id="resumo">
-      <div className="section-header"><h2>{RESUMO.titulo}</h2></div>
+      <Paisagem cena={21} foco="12% 60%">
+        <div><h2>{RESUMO.titulo}</h2><p>Biblioteca de feitiçaria</p></div>
+      </Paisagem>
       <p className="glossario-conta"><strong>{abertos} de {lista.length}</strong> termos desbloqueados. Cada um abre quando você estuda o assunto.</p>
       <div className="trilha-barra glossario-barra" aria-hidden="true"><i style={{ width: `${(abertos / lista.length) * 100}%` }} /></div>
       <div className="card">

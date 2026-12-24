@@ -9,6 +9,7 @@ import { DoomChamada, Guardiao } from '../components/Arte';
 import { Bau } from '../components/Recompensa';
 import Mapa, { A, L, LA, LL, LUGARES, postos, postosLargos } from '../components/Mapa';
 import { useLargo } from '../lib/partes';
+import { fala } from '../lib/falas';
 import { IconeChama, IconeFranco } from '../components/Icones';
 
 /** A cada visita a tela muda um pouco: robô, castelo enfeitiçado ou o Doom fazendo magia na janela. A primeira é a mais calma. */
@@ -25,7 +26,8 @@ function proximaCena() {
 // Desenho dos marcos feitos e da prova
 const TRACOS = {
   feito: 'M5 12.5l4.5 4.5L19 7.5',
-  prova: 'M12 3l8 3v6c0 4.5-3.5 7.5-8 9-4.5-1.5-8-4.5-8-9V6zM8.5 12l2.5 2.5 4.5-5',
+  // a prova é uma audiência com o Doom: uma coroa, não um combate
+  prova: 'M5 19h14M5 15L4 7l5 4 3-6 3 6 5-4-1 8z',
 };
 // O mapa de Latvéria com o módulo da vez: a estrada sobe até o castelo. O resto do curso fica em Trilhas
 export default function Home() {
@@ -45,7 +47,7 @@ export default function Home() {
   useEffect(() => {
     const t = setTimeout(() => {
       const r = atual.current?.getBoundingClientRect();
-      if (r && r.bottom > window.innerHeight - 90) atual.current!.scrollIntoView({ block: 'center' });
+      if (r && r.bottom > window.innerHeight - 90) atual.current!.scrollIntoView({ block: 'nearest' });
     }, 30);
     return () => clearTimeout(t);
   }, []);
@@ -97,22 +99,23 @@ export default function Home() {
         </Link>
 
         <div className="curva">
-          <Mapa estagio={estagio} pontos={pontos} largo={largo} magia={chamou} />
-          {cena === 1 && <div className="feitico-castelo" aria-hidden="true">{[-1, 0, 1].map((d, n) => <i key={d} className="orbe" style={{ left: `${((pontos[pontos.length - 1][0] + d * (largo ? 185 : 122)) / larg) * 100}%`, top: `${((pontos[pontos.length - 1][1] - (largo ? 250 : 156) - (n === 1 ? 34 : 0)) / alt) * 100}%` }} />)}</div>}
+          <Mapa estagio={estagio} largo={largo} magia={chamou} />
+          <p className="doom-fala"><span className="sr-only">Doom diz: </span>{fala(mod, Math.max(0, vez), vez >= 0 && !passos[vez].licao, !proximo)}</p>
           <ol>
             {passos.map((p, i) => {
               const pronto = feito(p, aprovados, licoes);
               const agora = i === vez;
               const [x, y] = pontos[i];
+              const nome = p.licao ? p.titulo : 'Audiência com Doom';
               return (
                 <li key={p.id} style={{ left: `${(x / larg) * 100}%`, top: `${(y / alt) * 100}%` }}>
-                  <Link ref={agora ? atual : undefined} to={p.rota} title={p.titulo} className={'no' + (pronto ? ' feita' : agora ? ' atual' : '') + (p.licao ? '' : ' portao') + (x > larg / 2 ? ' esquerda' : '')} aria-current={agora ? 'step' : undefined}>
+                  <Link ref={agora ? atual : undefined} to={p.rota} title={nome} className={'no' + (pronto ? ' feita' : agora ? ' atual' : '') + (p.licao ? '' : ' portao') + ((agora && !largo && i + 1 < pontos.length && pontos[i + 1][0] > x && x > larg * 0.4 ? true : x > larg / 2) ? ' esquerda' : '')} aria-current={agora ? 'step' : undefined}>
                     <span className="no-botao">
                       {pronto || !p.licao
                         ? <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden="true"><path d={pronto ? TRACOS.feito : TRACOS.prova} /></svg>
                         : <b aria-hidden="true">{i + 1}</b>}
                     </span>
-                    <span className={agora ? 'no-nome' : 'no-nome sr-only'}>{p.titulo}</span>
+                    <span className={agora ? 'no-nome' : 'no-nome sr-only'}>{nome}</span>
                     <span className="sr-only">{pronto ? ' (feita)' : agora ? ' (atual)' : ''}</span>
                   </Link>
                 </li>
@@ -123,7 +126,7 @@ export default function Home() {
             <div className="mapa-guarda" style={largo
               // no mapa largo há espaço: ele fica ao lado do marco, do lado sem placa
               ? { left: `${((guarda[0] + (guarda[0] > LL / 2 ? 78 : -78)) / LL) * 100}%`, top: `${((guarda[1] - 10) / LA) * 100}%` }
-              : { left: `${guarda[0] < L / 2 ? 90 : 10}%`, top: `${(Math.max(guarda[1], 300) / A) * 100}%` }}>
+              : { left: `${guarda[0] < L / 2 ? 90 : 10}%`, top: `${(Math.max(guarda[1], 420) / A) * 100}%` }}>
               <button type="button" className="mapa-chamar" onClick={() => setChamou((c) => !c)} aria-pressed={chamou} aria-label="Chamar o Doom">
                 <Guardiao tipo="automato" />
               </button>
