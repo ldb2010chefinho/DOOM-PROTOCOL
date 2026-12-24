@@ -265,7 +265,7 @@ ELENCO = [
     [['pinheiro-escuro', 'pinheiro', 'pinheiro-escuro', 'pedra'], ['pinheiro-escuro', 'pinheiro-escuro', 'cipreste', 'pedra'], ['pinheiro-escuro', 'ruina', 'pinheiro-escuro', 'pedra'], ['pinheiro', 'pinheiro-escuro', 'pedra', 'pedra']],
     [['pinheiro-escuro', 'pedra', 'pinheiro-neve'], ['pinheiro-neve', 'pinheiro-neve', 'pedra'], ['pinheiro-neve', 'ruina', 'pedra'], ['pinheiro-neve', 'pedra', 'pedra']],
     [['predio0', 'muro', 'lampiao', 'predio1'], ['predio1', 'predio0', 'casa-verde', 'lampiao'], ['predio0', 'tenda-verde', 'guardiao', 'lampiao'], ['predio1', 'predio0', 'lampiao']],
-    [['muro', 'muro', 'lampiao', 'cipreste'], ['guardiao', 'guardiao', 'lampiao', 'muro'], ['sebe', 'sebe', 'cipreste', 'lampiao'], ['ruina', 'muro', 'lampiao', 'pedra']],
+    [['muro', 'muro', 'lampiao', 'cipreste'], ['guardiao', 'muro', 'cipreste', 'sebe'], ['sebe', 'sebe', 'cipreste', 'lampiao'], ['ruina', 'muro', 'lampiao', 'pedra']],
 ]
 LUZES = {'casa': [(-.27, -.16, 13, '#ffd978')], 'casa-verde': [(-.27, -.16, 13, '#ffd978')], 'tenda': [(0, -.3, 15, '#ffb45a')], 'lampiao': [(0, -.75, 17, '#ffd978')],
          'predio0': [(0, -.35, 16, '#ffd978')], 'predio1': [(0, -.45, 16, '#ffd978')], 'ruina': [(0, -.55, 14, '#4dff63')], 'moinho': [(0, -.4, 10, '#ffd978')]}
@@ -300,15 +300,21 @@ def cena_fora(i, o):
     cola(img, PECAS['castelo'], gx, pe, escala, sombra=False, luar=False)
     for dx, dy, raio in [(-61, -46, 14), (61, -46, 14), (-20, -16, 16), (20, -16, 16), (0, -62, 30)]:
         luz(img, gx + dx * escala, pe + dy * escala, raio * escala, '#4dff63' if dy > -20 else '#ffd978', .25)
+    luz(img, gx, pe - 14 * escala, 15 * escala, '#ffd978', .9)
     estrada(img, o, i)
+    for lado in (-1, 1):
+        cola(img, PECAS['guardiao'], gx + lado * 27 * escala, pe + 4, .75 if o == 'p' else 1, espelha=lado > 0)
     r = random.Random(i * 97 + len(o))
-    nomes = ELENCO[regiao][vez]
+    nomes, robos = ELENCO[regiao][vez], 0
     for k, (x, y) in enumerate(vagas(o, i * 5 + 2, 24 if o == 'p' else 58)):
         nome = nomes[r.randrange(len(nomes))]
         prof = (y - hz) / (h - hz)
         esc = round((.55 + prof * .7) * 4) / 4
-        if nome == 'guardiao':
-            esc = max(.75, esc)
+        if nome == 'guardiao':   # poucos, para não virar multidão
+            robos += 1
+            if robos > (4 if o == 'p' else 8):
+                continue
+            esc = max(.75, min(1, esc))
         cola(img, PECAS[nome], x, y, esc, nevoa=c['ar'], t=max(0, .45 - prof), espelha=r.random() < .5 and nome not in ('moinho',))
         sw, sh = PECAS[nome].width * esc, PECAS[nome].height * esc
         for dx, dy, raio, cor in LUZES.get(nome, []):
