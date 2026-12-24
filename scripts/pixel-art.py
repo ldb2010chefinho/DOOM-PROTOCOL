@@ -403,18 +403,12 @@ if __name__ == '__main__':
     for nome, im in figuras.items():
         im.save(SAIDA / f'{nome}.png', optimize=True)
         print(nome, im.width // Q, 'x', im.height)  # medidas usadas em src/components/Arte.tsx
-    # ícones do app instalado: a cabeça do autômato, com margem para o recorte do celular
+    # ícones do app instalado: o rosto recortado do desenho do Doom, só ampliado (64 x 3 e 64 x 8)
     publico = SAIDA.parents[2] / 'public'
     publico.mkdir(exist_ok=True)
-    corpo = Image.new('RGBA', (LARG, ALT), (0, 0, 0, 0))
-    automato(corpo, 0)
-    cabeca = corpo.crop((CX - 40, 18, CX + 40, 98))
+    rosto = Image.open(SAIDA / 'cena-doom.png').convert('RGB').crop((53, 13, 117, 77))
     for lado in (192, 512):
-        icone = Image.new('RGBA', (lado, lado), rgb('#06140f'))
-        escala = int(lado * .8) // 80
-        peca = cabeca.resize((80 * escala, 80 * escala), Image.NEAREST)
-        icone.alpha_composite(peca, ((lado - peca.width) // 2, (lado - peca.height) // 2))
-        icone.save(publico / f'icone-{lado}.png', optimize=True)
+        rosto.resize((lado, lado), Image.NEAREST).save(publico / f'doom-{lado}.png', optimize=True)
     for nome, im in trilhas().items():
         im.save(SAIDA / f'trilha-{nome}.png', optimize=True)
     plana = bandeira_plana()
