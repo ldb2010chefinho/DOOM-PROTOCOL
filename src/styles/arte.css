@@ -370,7 +370,9 @@ header::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; b
 .inicio-topo { display: flex; align-items: center; gap: var(--e5); min-height: 48px; margin-bottom: var(--e3); }
 .inicio-num { display: inline-flex; align-items: center; gap: var(--e2); min-height: 44px; color: var(--t1); font-weight: 700; font-size: 1.125rem; text-decoration: none; }
 .inicio-num.apagado { color: var(--t3); }
-.inicio-num.apagado .chama { filter: grayscale(1) brightness(0.6); }
+.inicio-num.apagado .chama { animation: none; }
+.inicio-num.apagado .fogo { display: none; }
+.braseiro .fogo { transform-box: fill-box; transform-origin: 50% 100%; animation: tremer 0.7s steps(3) infinite alternate; }
 .inicio-missao { display: inline-flex; align-items: center; gap: var(--e2); min-height: 44px; margin-left: auto; color: var(--t1); text-decoration: none; font-size: 0.9375rem; }
 .inicio-missao .bau { width: 32px; height: 28px; }
 .inicio-missao strong { color: var(--ouro); }
@@ -414,8 +416,8 @@ header::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; b
 .inicio .inicio-topo > * { pointer-events: auto; }
 .inicio .faixa { position: absolute; z-index: 2; top: 60px; left: var(--e3); right: var(--e3); }
 .inicio .curva { margin-top: 0; }
-.fala { position: absolute; z-index: 1; top: 19%; left: 50%; translate: -50% 0; width: max-content; max-width: 250px; margin: 0; padding: var(--e2) var(--e3); background: #f4ecc0; color: #10130a; border: 2px solid #857c0a; font-size: 0.8125rem; font-weight: 700; line-height: 1.35; text-align: center; }
-.fala::after { content: ''; position: absolute; top: 100%; left: 50%; translate: -50% 0; border: 8px solid transparent; border-top-color: #857c0a; }
+.doom-fala { position: absolute; z-index: 1; top: 19%; left: 50%; translate: -50% 0; width: max-content; max-width: 250px; margin: 0; padding: var(--e2) var(--e3); background: #f4ecc0; color: #10130a; border: 2px solid #857c0a; font-size: 0.8125rem; font-weight: 700; line-height: 1.35; text-align: center; }
+.doom-fala::after { content: ''; position: absolute; top: 100%; left: 50%; translate: -50% 0; border: 8px solid transparent; border-top-color: #857c0a; }
 .inicio-trilhas { display: flex; align-items: center; justify-content: center; min-height: 44px; background: #0d1f15; border-block: 2px solid #857c0a; color: #f4ecc0; font-size: 0.875rem; font-weight: 700; text-decoration: none; }
 .inicio-trilhas:hover { background: #122a1c; }
 /* no início o rodapé é só o aviso legal, baixo e sem moldura */
@@ -430,7 +432,7 @@ header::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; b
 .largo .inicio-topo { position: absolute; z-index: 2; inset: var(--e4) var(--e6) auto; margin: 0; pointer-events: none; }
 .largo .inicio-topo > * { pointer-events: auto; }
 .largo.inicio .faixa { top: var(--e4); left: 50%; right: auto; translate: -50% 0; width: 380px; }
-.largo .fala { top: 15%; left: 78.9%; }
+.largo .doom-fala { top: 15%; left: 78.9%; }
 .largo .inicio-trilhas { position: absolute; z-index: 2; right: var(--e5); bottom: var(--e4); padding: 0 var(--e5); border: 2px solid #857c0a; border-radius: 4px; }
 
 /* ---------- Bruxaria no mapa e glossário selado ---------- */
@@ -454,7 +456,7 @@ header::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; b
 .boia { animation: boia 9s steps(12) infinite alternate; }
 .balanca { transform-origin: 50% 100%; animation: balanca 3.8s steps(4) infinite alternate; }
 .tremula { transform-origin: 0 50%; animation: tremula 1.6s steps(3) infinite alternate; }
-.chama { transform-origin: 50% 100%; animation: tremer 0.7s steps(3) infinite alternate; }
+.chama:not(.braseiro) { transform-origin: 50% 100%; animation: tremer 0.7s steps(3) infinite alternate; }
 .gira { animation: gira 8s steps(32) infinite; }
 .fumaca { animation: fumaca 3s steps(6) infinite; }
 .marcha { animation: marcha 1.4s steps(2) infinite; }
@@ -489,3 +491,15 @@ header::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; b
 .nuvem { animation: nuvem 46s linear infinite alternate; }
 @keyframes nuvem { from { transform: translateX(-40px); } to { transform: translateX(60px); } }
 .quadros { animation: none !important; } }
+
+/* cada página tem um lugar de Latvéria no alto */
+.paisagem { position: relative; height: 150px; margin-bottom: var(--e4); border-block: 2px solid #857c0a; overflow: hidden; }
+.paisagem > img { display: block; width: 100%; max-width: none; height: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; object-fit: cover; image-rendering: pixelated; }
+.paisagem > div { position: absolute; inset: auto 0 0; display: flex; align-items: flex-end; gap: var(--e3); padding: var(--e5) var(--e4) var(--e3); background: linear-gradient(transparent, rgba(3, 9, 6, 0.94) 60%); text-shadow: 0 2px 4px #000; }
+.paisagem h1, .paisagem h2 { margin: 0; }
+.paisagem p { margin: 0; font-size: 0.8125rem; color: var(--t2); }
+@media (min-width: 769px) { .paisagem { height: 220px; border: 2px solid #857c0a; border-radius: 4px; } }
+.perfil .paisagem .doom-chamada { width: 72px; }
+.salas .module-card { min-height: 92px; background-image: linear-gradient(90deg, rgba(7, 16, 12, 0.95) 40%, rgba(7, 16, 12, 0.05) 85%), var(--lugar); background-size: cover, 190% auto; background-position: center, 6% 66%; image-rendering: pixelated; }
+.salas .sala-tempo { color: #eafff0; text-shadow: 0 1px 3px #000, 0 0 6px #000; }
+.sala-lugar { display: block; font-size: 0.75rem; color: #d9d2a0; }
