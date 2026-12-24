@@ -409,25 +409,18 @@ header::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; b
 @media (prefers-reduced-motion: reduce) { .no.atual .no-botao { animation: none; } }
 .mapa-guarda { position: absolute; --px: 1px; transform: translate(-50%, -70%) scale(0.65); }
 .inicio-trilhas { display: flex; align-items: center; justify-content: center; min-height: 44px; color: var(--t2); font-size: 0.9375rem; }
-.inicio-doom { display: none; }
 @media (max-width: 768px) { .sem-lateral main { padding-top: var(--e2); } .inicio + footer { margin-top: 0; padding-block: var(--e3); } .curva { margin-inline: calc(-1 * var(--e6)); } }
-@media (min-width: 1000px) {
-  .inicio { --px: 2px; max-width: 860px; display: grid; grid-template-columns: minmax(0, 440px) 336px; justify-content: space-between; gap: 0 var(--e8); }
-  .inicio-topo { grid-column: 1 / -1; }
-  .inicio-doom { display: block; position: sticky; top: 96px; align-self: start; }
-  .inicio-caminho { --px: 1px; }
-}
+/* computador: o mapa deitado ocupa a largura toda, com placa e números sobre o céu */
+.sem-lateral main:has(.inicio.largo) { max-width: 100%; padding: 0; }
+.inicio.largo { max-width: none; position: relative; }
+.largo .curva { margin: 0; aspect-ratio: 1280 / 640; }
+.largo .inicio-topo { position: absolute; z-index: 2; inset: var(--e4) var(--e6) auto; margin: 0; pointer-events: none; }
+.largo .inicio-topo > * { pointer-events: auto; }
+.largo .faixa { position: absolute; z-index: 2; top: var(--e4); left: 50%; translate: -50% 0; width: 380px; }
 
 /* ---------- Bruxaria no mapa e glossário selado ---------- */
 .mapa-chamar { display: block; padding: 0; border: 0; background: none; cursor: pointer; animation: surge 0.4s steps(4); }
-.aparicao { position: absolute; left: 15%; top: 17%; transform: translate(-50%, -50%) scale(0.55); animation: surge 0.4s steps(4); pointer-events: none; }
-.feitico-castelo .orbe { top: 14%; width: 14%; }
-.feitico-castelo .orbe:nth-child(1) { left: 36%; }
-.feitico-castelo .orbe:nth-child(2) { left: 50%; top: 9%; animation-delay: -0.4s; }
-.feitico-castelo .orbe:nth-child(3) { left: 64%; animation-delay: -0.9s; }
-.feitico-castelo .orbe { pointer-events: none; }
 @keyframes surge { from { filter: brightness(3); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .mapa-chamar, .aparicao { animation: none; } }
 .glossario-conta { color: var(--t2); margin: 0 0 var(--e2); }
 .glossario-conta strong { color: var(--ouro); }
 .glossario-barra { display: block; margin-bottom: var(--e4); }
@@ -438,3 +431,42 @@ header::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; b
 .glossario tr.selado td { color: var(--t3); }
 .glossario tr.selado i { color: var(--t3); }
 .glossario tr.selado a { display: flex; align-items: center; min-height: 44px; color: var(--t2); }
+
+/* ---------- Cenários animados ---------- */
+.feitico-castelo .orbe { width: 14%; pointer-events: none; }
+.largo .feitico-castelo .orbe { width: 6%; }
+.anima { transform-box: fill-box; transform-origin: center; }
+.brilha { animation: brilha 3.6s steps(3) infinite alternate; }
+.pisca { animation: brilha 4.2s steps(2) infinite alternate; }
+.boia { animation: boia 9s steps(12) infinite alternate; }
+.balanca { transform-origin: 50% 100%; animation: balanca 3.8s steps(4) infinite alternate; }
+.tremula { transform-origin: 0 50%; animation: tremula 1.6s steps(3) infinite alternate; }
+.chama { transform-origin: 50% 100%; animation: tremer 0.7s steps(3) infinite alternate; }
+.gira { animation: gira 8s steps(32) infinite; }
+.fumaca { animation: fumaca 3s steps(6) infinite; }
+.marcha { animation: marcha 1.4s steps(2) infinite; }
+.corre { animation: corre 2.4s steps(6) infinite alternate; }
+.cai { animation: cai 0.8s steps(6) infinite; }
+.vaga { animation: vaga 4s steps(16) infinite alternate; }
+.neva { animation: neva 8s linear infinite; }
+.voa { animation: voa 11s steps(60) infinite alternate; }
+.sobe { animation: sobe 3.5s steps(14) infinite; }
+@keyframes brilha { from { opacity: 0.35; } }
+@keyframes boia { to { transform: translateY(8px); } }
+@keyframes balanca { from { transform: skewX(-4deg); } to { transform: skewX(4deg); } }
+@keyframes tremula { to { transform: scaleX(0.82) skewY(4deg); } }
+@keyframes tremer { from { transform: scaleY(0.75); } }
+@keyframes gira { to { transform: rotate(360deg); } }
+@keyframes fumaca { to { transform: translate(8px, -20px); opacity: 0; } }
+@keyframes marcha { 50% { transform: translateY(-3px); } }
+@keyframes corre { to { transform: translateX(14px); } }
+@keyframes cai { to { transform: translateY(12px); opacity: 0.3; } }
+@keyframes vaga { 0% { opacity: 0.1; } 50% { opacity: 1; } 100% { transform: translate(14px, -18px); opacity: 0.2; } }
+@keyframes neva { from { transform: translate(0, -40px); } to { transform: translate(18px, 120px); opacity: 0; } }
+@keyframes voa { to { transform: translate(120px, -24px); } }
+@keyframes sobe { from { opacity: 1; } to { transform: translateY(-90px); opacity: 0; } }
+.quadros { animation: quadros 2.4s steps(8) infinite; }
+@keyframes quadros { to { transform: translateX(-1344px); } }
+.faisca { animation: faisca 1.2s steps(4) infinite; }
+@keyframes faisca { 50% { transform: translateY(-10px); opacity: 0.2; } }
+@media (prefers-reduced-motion: reduce) { .anima, .quadros { animation: none !important; } }

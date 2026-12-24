@@ -23,7 +23,7 @@ const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
   await Promise.all([
   parte('home',async p=>{
   await p.goto(U); await p.waitForTimeout(2800);
-  ok('home: Doom na tela de estudo', await p.evaluate(()=>document.querySelector('.inicio-doom img')?.naturalWidth>0));
+  ok('home: Doom na janela do castelo', (await p.locator('.doom-janela image').count())===1);
   await p.goto(U+'#/trilhas'); await p.waitForTimeout(500);
   ok('trilhas: 24 cards de módulo', (await p.locator('.module-card').count())===24);
   ok('trilhas: ilustrações das 4 trilhas carregadas', await p.evaluate(()=>[...document.querySelectorAll('.trilha img')].filter(i=>i.naturalWidth>0).length===4));
@@ -81,7 +81,7 @@ const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
   await abrir({},'glossario'); ok('glossário começa selado', (await p.locator('.glossario tr.selado').count())===21 && !/Remote Code/.test(await p.textContent('#resumo')));
   await abrir({licoes:{'01-1':true}},'glossario'); ok('a lição abre o termo dela', (await p.locator('.glossario tr.aberto').count())===1 && /Confidencialidade/.test(await p.textContent('#resumo')));
   await abrir({aprovados:{'07':true}},'glossario'); ok('a prova abre os termos do módulo', /Remote Code Execution/.test(await p.textContent('#resumo')) && (await p.locator('.glossario tr.aberto').count())===5);
-  await p.evaluate(()=>sessionStorage.clear()); await p.goto(U+'#/'); await p.waitForTimeout(500); await p.click('.mapa-chamar'); ok('tocar no robô chama o Doom', (await p.locator('.aparicao .doom-magia').count())===1);
+  await p.evaluate(()=>sessionStorage.clear()); await p.goto(U+'#/'); await p.waitForTimeout(500); await p.click('.mapa-chamar'); ok('tocar no robô chama o Doom', (await p.locator('.doom-magica').count())===1);
   }),
   parte('módulos',async(p,_r,ctx)=>{
   // todos os módulos: nº de cards e quiz batem com o original
