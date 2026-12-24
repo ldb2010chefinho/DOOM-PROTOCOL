@@ -5,10 +5,21 @@ import { feito, lugar, modulo, ORDEM, passosDe, proximoPasso } from '../lib/orde
 import { estadoAtual } from '../lib/recompensas';
 import { lerPremios } from '../lib/premios';
 import { useProgresso } from '../hooks/useProgresso';
-import { CenaDoom, DoomChamada, Guardiao } from '../components/Arte';
+import { CenaDoom, DoomChamada, DoomMagia, Guardiao } from '../components/Arte';
 import { Bau } from '../components/Recompensa';
 import Mapa, { A, L, postos } from '../components/Mapa';
 import { IconeChama, IconeFranco } from '../components/Icones';
+
+/** A cada visita a tela muda um pouco: robô, castelo enfeitiçado ou o Doom aparecendo. A primeira é a mais calma. */
+function proximaCena() {
+  try {
+    const n = Number(sessionStorage.getItem('doomProtocol.cena') ?? 0);
+    sessionStorage.setItem('doomProtocol.cena', String(n + 1));
+    return n % 3;
+  } catch {
+    return 0;
+  }
+}
 
 // Desenho dos marcos feitos e da prova
 const TRACOS = {
@@ -20,6 +31,14 @@ export default function Home() {
   const { aprovados, licoes } = useProgresso();
   const [diario] = useState(lerDiario);
   const atual = useRef<HTMLAnchorElement>(null);
+  const [cena] = useState(proximaCena);
+  const [chamou, setChamou] = useState(cena === 2);
+  // o Doom chamado pelo toque no robô vai embora sozinho
+  useEffect(() => {
+    if (!chamou) return;
+    const t = setTimeout(() => setChamou(false), 4000);
+    return () => clearTimeout(t);
+  }, [chamou]);
   useEffect(() => { document.title = 'DOOM PROTOCOL'; }, []);
   // no meio do módulo, já abre com o passo atual à vista
   useEffect(() => {
@@ -75,6 +94,7 @@ export default function Home() {
 
         <div className="curva">
           <Mapa pontos={pontos} />
+          {cena === 1 && <div className="feitico-castelo" aria-hidden="true"><i className="orbe" /><i className="orbe" /><i className="orbe" /></div>}
           <ol>
             {passos.map((p, i) => {
               const pronto = feito(p, aprovados, licoes);
@@ -95,16 +115,19 @@ export default function Home() {
               );
             })}
           </ol>
+          {chamou && <div className="aparicao"><DoomMagia /></div>}
           {guarda && (
             <div className="mapa-guarda" style={{ left: `${guarda[0] < L / 2 ? 90 : 10}%`, top: `${(Math.max(guarda[1], 260) / A) * 100}%` }}>
-              <Guardiao tipo="automato" />
+              <button type="button" className="mapa-chamar" onClick={() => setChamou((c) => !c)} aria-pressed={chamou} aria-label="Chamar o Doom">
+                <Guardiao tipo="automato" />
+              </button>
             </div>
           )}
         </div>
         <Link className="inicio-trilhas" to="/trilhas">Ver outros módulos</Link>
       </section>
 
-      <aside className="inicio-doom"><CenaDoom /></aside>
+      <aside className="inicio-doom">{cena ? <DoomMagia /> : <CenaDoom />}</aside>
     </div>
   );
 }

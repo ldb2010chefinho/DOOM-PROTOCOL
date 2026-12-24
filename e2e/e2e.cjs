@@ -76,6 +76,13 @@ const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
   await ls({aprovados:{'01':true,'02':true,'03':true,'04':true},licoes:{'01-1':true}}); await abrir('perfil');
   ok('perfil: quem já estudava recebe francos e selos', /130/.test(await p.textContent('.perfil-numeros')) && (await p.locator('.selos .ganho').count())===3 && (await p.locator('.selos li').count())===9);
   }),
+  parte('glossário',async p=>{
+  const abrir=async(o,r)=>{ await p.goto(U); await p.evaluate(o=>{localStorage.clear();for(const [k,v] of Object.entries(o)) localStorage.setItem('doomProtocol.'+k+'.v1',JSON.stringify(v));},o); await p.goto(U+'#/'+r); await p.reload(); await p.waitForTimeout(500); };
+  await abrir({},'glossario'); ok('glossário começa selado', (await p.locator('.glossario tr.selado').count())===21 && !/Remote Code/.test(await p.textContent('#resumo')));
+  await abrir({licoes:{'01-1':true}},'glossario'); ok('a lição abre o termo dela', (await p.locator('.glossario tr.aberto').count())===1 && /Confidencialidade/.test(await p.textContent('#resumo')));
+  await abrir({aprovados:{'07':true}},'glossario'); ok('a prova abre os termos do módulo', /Remote Code Execution/.test(await p.textContent('#resumo')) && (await p.locator('.glossario tr.aberto').count())===5);
+  await p.evaluate(()=>sessionStorage.clear()); await p.goto(U+'#/'); await p.waitForTimeout(500); await p.click('.mapa-chamar'); ok('tocar no robô chama o Doom', (await p.locator('.aparicao .doom-magia').count())===1);
+  }),
   parte('módulos',async(p,_r,ctx)=>{
   // todos os módulos: nº de cards e quiz batem com o original
   let bad=[];
@@ -203,8 +210,10 @@ const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
   ok('mobile: menu fechado de início', (await m.locator('.sidebar.open').count())===0);
   await m.click('.menu-toggle'); await m.waitForTimeout(300);
   ok('mobile: hambúrguer abre a sidebar', (await m.locator('.sidebar.open').count())===1);
-  await m.click('.sidebar-nav a:has-text("3 · Sistemas")'); await m.waitForTimeout(400);
-  ok('mobile: navegar fecha o menu', (await m.locator('.sidebar.open').count())===0 && m.url().endsWith('/modulo/03'));
+  await m.click('.sidebar-nav a:has-text("3 · Sistemas")');
+  // espera o que se quer ver, não um tempo fixo: com a máquina carregada 400 ms às vezes não bastavam
+  await m.waitForFunction(()=>location.hash==='#/modulo/03' && !document.querySelector('.sidebar.open'),null,{timeout:5000}).catch(()=>{});
+  ok('mobile: navegar fecha o menu', (await m.locator('.sidebar.open').count())===0 && m.url().endsWith('/modulo/03'), m.url());
   ok('nenhum código como 01L ou 14R na tela', !(await m.evaluate(()=>/\b\d\d[A-Z]\b/.test(document.body.innerText))));
   await m.goto(U); await m.waitForTimeout(500);
   const b=await m.evaluate(()=>{const r=document.querySelector('.no.atual').getBoundingClientRect(), n=document.querySelector('.barra-baixo').getBoundingClientRect();return {livre:r.bottom<n.top,itens:document.querySelectorAll('.barra-baixo a,.barra-baixo button').length};});
@@ -216,6 +225,7 @@ const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
   const visiveis=()=>m.evaluate(()=>[...document.querySelectorAll('main h3')].filter(h=>h.offsetParent).map(h=>h.textContent));
   const p1=await visiveis(); await m.click('.passador .btn-primary'); await m.waitForTimeout(300); const p2=await visiveis();
   ok('mobile: módulo mostra uma parte por vez', p1.length>=1 && p2.length>=1 && p1[0]!==p2[0] && /Parte 2 de/.test(await m.textContent('.parte-atual')), JSON.stringify([p1,p2]));
+  await m.waitForFunction(()=>scrollY===0,null,{timeout:5000}).catch(()=>{}); // a rolagem é suave
   ok('mobile: a nova parte começa no topo', (await m.evaluate(()=>scrollY))===0);
   await m.reload(); await m.waitForTimeout(400); ok('mobile: recarregar mantém a parte', (await visiveis())[0]===p2[0]);
   await m.click('.passador button:has-text("Anterior")'); await m.waitForTimeout(200); ok('mobile: Anterior volta', (await visiveis())[0]===p1[0]);
