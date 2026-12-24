@@ -42,6 +42,38 @@ const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
   await p.goto(U); await p.waitForTimeout(500);
   await p.screenshot({path:S+'/r_home.png'});
   }),
+  parte('recompensas',async p=>{
+  const ls=(o)=>p.evaluate(o=>{localStorage.clear();for(const [k,v] of Object.entries(o)) localStorage.setItem('doomProtocol.'+k+'.v1',JSON.stringify(v));},o);
+  const premios=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('doomProtocol.premios.v1')||'{}'));
+  const dia=n=>p.evaluate(n=>{const d=new Date();d.setDate(d.getDate()-n);return [d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-')},n);
+  const abrir=async r=>{ await p.goto(U+'#/'+r); await p.reload(); await p.waitForTimeout(500); };
+  // responde certo, olhando o enunciado
+  const certas=Object.fromEntries([...Object.values(quiz).flat()].map(x=>[x.q,x.options[x.correct]]));
+  await abrir(''); ok('iniciante não vê francos nem baú', (await p.locator('.hoje-francos,.missao-bau').count())===0);
+  await abrir('licao/01-1'); await p.click('.licao-acoes .btn-primary');
+  for(const alvo of ['Disponibilidade','Confidencialidade','Comparar o hash SHA-256']){ await p.locator('.quiz-option').filter({hasText:alvo}).click(); await p.click('.quiz-submit-btn'); }
+  const r=await p.textContent('.recompensa'); ok('primeira lição: +10 francos e o primeiro selo', /\+10 francos/.test(r)&&/Portões de Doomstadt/.test(r), r);
+  await abrir('licao/01-1'); await p.click('.licao-acoes .btn-primary');
+  for(let i=0;i<3;i++){ await p.locator('.quiz-option').first().click(); await p.click('.quiz-submit-btn'); }
+  ok('refazer a lição não paga de novo', (await p.locator('.recompensa').count())===0 && (await p.locator('.licao-placar').count())===1);
+  // baú: três tarefas do dia
+  const hoje=await dia(0), qs=quiz['01'].slice(0,3).map(x=>x.q);
+  await ls({licoes:{'01-1':true},diario:{dia:hoje,ids:qs,escolhas:[],checkpoint:true,ofensiva:6,ultimoCumprido:await dia(1)}});
+  await abrir(''); ok('baú aparece depois da primeira lição', /abrem o baú/.test(await p.textContent('.missao-bau')));
+  await p.click('.missao .quiz-submit-btn');
+  for(const q of qs){ await p.locator('.missao .quiz-option').filter({has:p.getByText(certas[q],{exact:true})}).click(); await p.locator('.missao .quiz-submit-btn').click(); }
+  const pr=await premios(); ok('missão completa abre o baú e o 7º dia dá uma folga', pr['bau:'+hoje]===25&&pr['missao:'+hoje]===10&&pr['folga-ganha:'+hoje]===1, JSON.stringify(pr));
+  ok('resultado soma 35 francos e o selo da sequência', /\+35 francos/.test(await p.textContent('.recompensa'))&&/Patrulha dos robôs/.test(await p.textContent('.recompensa')));
+  await p.reload(); await p.waitForTimeout(500); ok('Início mostra 45 francos', /45 francos/.test(await p.textContent('.hoje-francos')));
+  // folga segura um dia de falta, mas não dois
+  const diario=async n=>({dia:await dia(n),escolhas:[],checkpoint:false,ofensiva:9,ultimoCumprido:await dia(n)});
+  await ls({diario:await diario(2),premios:{'folga-ganha:2020-01-01':1}}); await abrir('');
+  ok('folga segura a sequência', /9 dias/.test(await p.textContent('.hoje-seq')) && (await premios())['folga-usada:'+await dia(1)]===-1);
+  await ls({diario:await diario(2)}); await abrir(''); ok('sem folga, a sequência zera', /0 dias/.test(await p.textContent('.hoje-seq')));
+  await ls({diario:await diario(3),premios:{'folga-ganha:2020-01-01':1}}); await abrir(''); ok('uma folga não cobre dois dias', /0 dias/.test(await p.textContent('.hoje-seq')) && Object.keys(await premios()).length===1);
+  await ls({aprovados:{'01':true,'02':true,'03':true,'04':true},licoes:{'01-1':true}}); await abrir('perfil');
+  ok('perfil: quem já estudava recebe francos e selos', /130/.test(await p.textContent('.perfil-numeros')) && (await p.locator('.selos .ganho').count())===3 && (await p.locator('.selos li').count())===9);
+  }),
   parte('módulos',async(p,_r,ctx)=>{
   // todos os módulos: nº de cards e quiz batem com o original
   let bad=[];

@@ -1,7 +1,7 @@
 import { useState, type ChangeEvent } from 'react';
 
 // O progresso vive só no navegador: isto leva para outro aparelho
-const CHAVES = ['progressoModulos', 'quizAnswers', 'aprovados', 'diario', 'maquina', 'licoes', 'revisao'].map((n) => `doomProtocol.${n}.v1`);
+const CHAVES = ['progressoModulos', 'quizAnswers', 'aprovados', 'diario', 'maquina', 'licoes', 'revisao', 'premios'].map((n) => `doomProtocol.${n}.v1`);
 
 export default function Backup() {
   const [aviso, setAviso] = useState('');

@@ -2,6 +2,7 @@ import { quizData, type Pergunta } from '../data/quiz';
 import { LICOES } from '../data/licoes';
 import { dataLocal } from './data';
 import { lerRevisao, TODAS } from './revisao';
+import { folgas, ganharFolga, premiar, VALOR } from './premios';
 
 // Missão diária: 3 perguntas por dia e uma sequência de dias seguidos.
 const CHAVE = 'doomProtocol.diario.v1';
@@ -24,6 +25,12 @@ export function lerDiario(): Diario {
     if (!Array.isArray(salvo.escolhas)) salvo.escolhas = [];
     // virou o dia: zera as tarefas, mantém a sequência
     if (salvo.dia !== hoje) Object.assign(salvo, { dia: hoje, ids: undefined, escolhas: [], checkpoint: false });
+    // faltou só ontem e tem folga guardada: ela segura a sequência
+    if (salvo.ofensiva > 0 && salvo.ultimoCumprido === dataLocal(2) && folgas() > 0) {
+      premiar({ ['folga-usada:' + dataLocal(1)]: -1 });
+      salvo.ultimoCumprido = dataLocal(1);
+      gravarDiario(salvo);
+    }
     if (salvo.ultimoCumprido !== hoje && salvo.ultimoCumprido !== dataLocal(1)) salvo.ofensiva = 0;
     return salvo;
   } catch {
@@ -44,11 +51,23 @@ function contarDia(d: Diario) {
   if (d.ultimoCumprido === d.dia) return;
   d.ofensiva += 1;
   d.ultimoCumprido = d.dia;
+  if (d.ofensiva % 7 === 0) ganharFolga();
+}
+
+export const ACERTOS_DA_MISSAO = 2;
+/** As três tarefas do dia feitas: o baú abre */
+function conferirBau(d: Diario) {
+  const acertos = d.escolhas.filter((e, i) => TODAS.find((p) => p.q === d.ids?.[i])?.correct === e).length;
+  if (d.checkpoint && d.escolhas.length >= PERGUNTAS_POR_DIA && acertos >= ACERTOS_DA_MISSAO) premiar({ ['bau:' + d.dia]: VALOR.bau });
 }
 
 export function responder(d: Diario, opcao: number): Diario {
   const novo = { ...d, escolhas: [...d.escolhas, opcao] };
-  if (novo.escolhas.length === PERGUNTAS_POR_DIA) contarDia(novo);
+  if (novo.escolhas.length === PERGUNTAS_POR_DIA) {
+    contarDia(novo);
+    premiar({ ['missao:' + novo.dia]: VALOR.missao });
+    conferirBau(novo);
+  }
   gravarDiario(novo);
   return novo;
 }
@@ -56,6 +75,7 @@ export function responder(d: Diario, opcao: number): Diario {
 export function registrarConclusao() {
   const d = { ...lerDiario(), checkpoint: true };
   contarDia(d);
+  conferirBau(d);
   gravarDiario(d);
 }
 

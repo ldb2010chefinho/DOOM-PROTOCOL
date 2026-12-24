@@ -7,6 +7,7 @@ import Caminho from '../components/Caminho';
 import Titulo from '../components/Titulo';
 import { CenaDoom, DoomChamada } from '../components/Arte';
 import { abrirMaquina } from '../components/Maquina';
+import { estadoAtual } from '../lib/recompensas';
 import MissaoDiaria from '../components/MissaoDiaria';
 
 // Tela de estudo: quem abre já é aluno, então mostra direto o que fazer agora
@@ -15,6 +16,7 @@ export default function Home() {
   const [diario, setDiario] = useState(lerDiario);
   useEffect(() => { document.title = 'DOOM PROTOCOL'; }, []);
 
+  const { francos } = estadoAtual(aprovados, licoes);
   const proximo = proximoPasso(aprovados, licoes);
   const passos = proximo ? passosDe(proximo.mod) : [];
   const feitos = passos.filter((p) => feito(p, aprovados, licoes)).length;
@@ -24,6 +26,7 @@ export default function Home() {
     <div className="hoje">
       <div className="hoje-status">
         <span className="hoje-seq">Sequência: {diario.ofensiva} {diario.ofensiva === 1 ? 'dia' : 'dias'}</span>
+        {francos > 0 && <Link className="hoje-francos" to="/perfil">{francos} francos</Link>}
         <Titulo prefixo="Nível: " />
       </div>
 
