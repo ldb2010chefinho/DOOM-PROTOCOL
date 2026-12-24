@@ -8,7 +8,10 @@ const DB = 'http://127.0.0.1:8085/v1/projects/demo-doom/databases/(default)/docu
 (async () => {
   const b = await chromium.launch(); const erros = [];
   const aparelho = async (w, quem, dados = {}) => {
-    const c = await b.newContext({ viewport: { width: w, height: 850 } }); const p = await c.newPage();
+    const c = await b.newContext({ viewport: { width: w, height: 850 } });
+    // a tela de chegada do dia já foi vista (o teste dela está em e2e.cjs)
+    await c.addInitScript(() => { const d = new Date(), z = (n) => String(n).padStart(2, '0'); localStorage.setItem('doomProtocol.chegada.v1', `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`); });
+    const p = await c.newPage();
     p.on('pageerror', (e) => erros.push(e.message));
     await p.goto(U); await p.evaluate(([d, q]) => { localStorage.setItem('emulador.quem', q); for (const [k, v] of Object.entries(d)) localStorage.setItem(k, v); }, [dados, quem]);
     await p.reload(); return p;
