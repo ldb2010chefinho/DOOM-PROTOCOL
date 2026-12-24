@@ -55,10 +55,18 @@ function contarDia(d: Diario) {
 }
 
 export const ACERTOS_DA_MISSAO = 2;
+export function tarefasDoDia(d: Diario) {
+  const respondidas = Math.min(d.escolhas.length, PERGUNTAS_POR_DIA);
+  const acertos = d.escolhas.filter((e, i) => TODAS.find((p) => p.q === d.ids?.[i])?.correct === e).length;
+  return [
+    { feita: respondidas >= PERGUNTAS_POR_DIA, texto: `Responder ${PERGUNTAS_POR_DIA} perguntas (${respondidas}/${PERGUNTAS_POR_DIA})` },
+    { feita: acertos >= ACERTOS_DA_MISSAO, texto: `Acertar pelo menos ${ACERTOS_DA_MISSAO} (${acertos}/${ACERTOS_DA_MISSAO})` },
+    { feita: d.checkpoint, texto: 'Concluir uma lição ou prova' },
+  ];
+}
 /** As três tarefas do dia feitas: o baú abre */
 function conferirBau(d: Diario) {
-  const acertos = d.escolhas.filter((e, i) => TODAS.find((p) => p.q === d.ids?.[i])?.correct === e).length;
-  if (d.checkpoint && d.escolhas.length >= PERGUNTAS_POR_DIA && acertos >= ACERTOS_DA_MISSAO) premiar({ ['bau:' + d.dia]: VALOR.bau });
+  if (tarefasDoDia(d).every((t) => t.feita)) premiar({ ['bau:' + d.dia]: VALOR.bau });
 }
 
 export function responder(d: Diario, opcao: number): Diario {

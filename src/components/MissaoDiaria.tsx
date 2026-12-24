@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ACERTOS_DA_MISSAO, missaoDoDia, responder, PERGUNTAS_POR_DIA, type Diario } from '../lib/diario';
+import { ACERTOS_DA_MISSAO, missaoDoDia, responder, tarefasDoDia, PERGUNTAS_POR_DIA, type Diario } from '../lib/diario';
 import { registrarResposta } from '../lib/revisao';
 import { useProgresso } from '../hooks/useProgresso';
 import { folgaDeOntem, lerPremios, VALOR } from '../lib/premios';
@@ -21,7 +21,6 @@ export default function MissaoDiaria({ diario, setDiario }: { diario: Diario; se
 
   const respondidas = diario.escolhas.length;
   const acertos = diario.escolhas.filter((e, i) => e === perguntas[i].correct).length;
-  const cumprida = respondidas >= PERGUNTAS_POR_DIA;
   const pergunta = perguntas[atual];
   const escolha = diario.escolhas[atual];
   const respondida = escolha !== undefined;
@@ -35,18 +34,14 @@ export default function MissaoDiaria({ diario, setDiario }: { diario: Diario; se
         ? folgaDeOntem() ? 'Você faltou ontem, mas uma folga guardada segurou sua sequência.' : diario.ofensiva > 0 ? `${diario.ofensiva === 1 ? 'Um dia' : diario.ofensiva + ' dias'} de treino em Latvéria. Vamos ao próximo?` : 'Três perguntas. Menos de 3 minutos. Vamos?'
         : 'Continue, falta pouco.';
 
-  const tarefas = [
-    { feita: cumprida, texto: `Responder ${PERGUNTAS_POR_DIA} perguntas (${Math.min(respondidas, PERGUNTAS_POR_DIA)}/${PERGUNTAS_POR_DIA})` },
-    { feita: acertos >= ACERTOS_DA_MISSAO, texto: `Acertar pelo menos ${ACERTOS_DA_MISSAO} (${acertos}/${ACERTOS_DA_MISSAO})` },
-    { feita: diario.checkpoint, texto: 'Concluir uma lição ou prova' },
-  ];
+  const tarefas = tarefasDoDia(diario);
 
   const feliz = acertos >= ACERTOS_DA_MISSAO;
 
   return (
     <section className="section missao" id="missao">
       <div className="section-header">
-        <h2>Missão de hoje</h2>
+        <h1>Missão de hoje</h1>
       </div>
 
       <div className="missao-corpo">

@@ -20,7 +20,7 @@ export default function Navegacao({ className }: { className: string }) {
   const marca = (ativo: boolean) => ({ className: ativo ? 'active' : '', 'aria-current': ativo ? ('page' as const) : undefined });
   return (
     <nav className={className} aria-label="Principal">
-      <Link to="/" {...marca(pathname === '/')}><Icone d={TRACOS.inicio} />Início</Link>
+      <Link to="/" {...marca(pathname === '/' || pathname === '/missao')}><Icone d={TRACOS.inicio} />Início</Link>
       <Link to="/trilhas" {...marca(emTrilha)}><Icone d={TRACOS.trilhas} />Trilhas</Link>
       <button type="button" onClick={abrirMaquina}><Icone d={TRACOS.maquina} />Máquina</button>
       <Link to="/glossario" {...marca(pathname === '/glossario')}><Icone d={TRACOS.glossario} />Glossário</Link>
