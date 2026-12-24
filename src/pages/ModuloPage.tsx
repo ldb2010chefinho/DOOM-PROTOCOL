@@ -10,6 +10,7 @@ import Quiz from '../components/Quiz';
 import Pager from '../components/Pager';
 import { IconeCheck } from '../components/Icones';
 import { abrirMaquina } from '../components/Maquina';
+import FaixaLugar from '../components/FaixaLugar';
 
 export default function ModuloPage() {
   const { num } = useParams();
@@ -54,7 +55,8 @@ export default function ModuloPage() {
 
   return (
     <>
-      <section className="section" id={`mod${modulo.num}`}>
+      <section className="section estudo" id={`mod${modulo.num}`}>
+        {(!celular || atual === 0) && <FaixaLugar mod={modulo.num} />}
         <p className="licao-onde"><Link to="/trilhas" state={{ trilha: trilha.id }}>{trilha.nome}</Link>: módulo {posicao} de {trilha.modulos.length}</p>
         <div className={'section-header' + (celular && atual > 0 ? ' compacto' : '')}>
           <h2>{modulo.tituloCompleto}</h2>

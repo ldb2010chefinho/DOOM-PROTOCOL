@@ -522,3 +522,11 @@ header::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; b
 .chegada-pontos i.agora { background: var(--ouro); }
 .chegada-ir { width: 100%; min-height: 48px; border: 0; border-bottom: 4px solid #857c0a; border-radius: 4px; background: #d0c416; color: #10130a; font: 700 1rem 'Inter', sans-serif; cursor: pointer; }
 .chegada-pular { min-height: 44px; border: 0; background: none; color: var(--t2); font: inherit; font-size: 0.875rem; text-decoration: underline; cursor: pointer; }
+
+/* páginas de estudo: moldura e cores do mapa, texto em fundo liso e nada se mexendo atrás */
+.faixa-lugar { position: relative; height: 76px; margin-bottom: var(--e4); border: 2px solid #857c0a; border-radius: 4px; overflow: hidden; }
+.faixa-lugar > img { display: block; width: 100%; max-width: none; height: 100%; margin: 0; border: 0; border-radius: 0; object-fit: cover; object-position: 30% 76%; image-rendering: pixelated; }
+.faixa-lugar span { position: absolute; left: 0; bottom: 0; padding: 2px var(--e3); background: #f4ecc0; color: #10130a; border-top: 2px solid #857c0a; border-right: 2px solid #857c0a; font-size: 0.75rem; font-weight: 700; }
+.estudo .licao-texto, .estudo .card, .estudo .concept-card { border-color: #2c4434; }
+.estudo .licao-texto { border-top: 3px solid #857c0a; background: #0a120e; }
+.estudo h2, .estudo .titulo-simples { color: #f4ecc0; }
