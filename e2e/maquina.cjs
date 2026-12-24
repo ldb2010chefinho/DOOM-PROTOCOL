@@ -9,7 +9,7 @@ async function testar(b, nome, width, height) {
   const ok = (t, c, x = '') => console.log((c ? 'PASS' : 'FAIL') + ` ${nome}: ${t} ${c ? '' : x}`);
   const linhas = () => p.textContent('.maquina-tela .xterm-rows');
   await p.goto(U);
-  await p.locator('button:has-text("Testar o terminal")').click();
+  await p.locator('button:has-text("Usar a máquina")').click();
   await p.waitForSelector('.maquina-luz.ligada', { timeout: 60000 });
   await p.waitForFunction(() => document.querySelector('.maquina-tela .xterm-rows').textContent.includes('$'), null, { timeout: 30000 });
   await p.locator('.maquina-tela .xterm-screen').click();
@@ -49,7 +49,7 @@ async function testar(b, nome, width, height) {
   await p.locator('.maquina-barra button:has-text("Fechar")').click();
   ok('máquina fecha', (await p.locator('.maquina.aberta').count()) === 0);
   await p.reload();
-  await p.locator('button:has-text("Testar o terminal")').click();
+  await p.locator('button:has-text("Usar a máquina")').click();
   ok('desafio resolvido continua salvo', (await p.locator('.desafio.feito').count()) === 1);
   console.log(`${nome}: erros de JS: ${erros.length ? erros.join(' | ') : 'nenhum'}`);
 }

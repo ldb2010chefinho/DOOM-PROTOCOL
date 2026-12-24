@@ -33,18 +33,17 @@ export default function MissaoDiaria({ diario, setDiario }: { diario: Diario; se
     { feita: diario.checkpoint, texto: 'Concluir uma lição ou prova' },
   ];
 
-  const feliz = acertou || (!pergunta && acertos >= 2);
+  const feliz = acertos >= 2;
 
   return (
     <section className="section missao" id="missao">
       <div className="section-header">
         <h2>Missão de hoje</h2>
-        <span className="section-tag gold">Sequência: {diario.ofensiva} {diario.ofensiva === 1 ? 'dia' : 'dias'}</span>
       </div>
 
       <div className="missao-corpo">
         <div className="missao-guardiao">
-          {feliz ? <Guardiao tipo="automato-festa" /> : <Guardiao tipo="automato" />}
+          {!pergunta && <Guardiao tipo={feliz ? 'automato-festa' : 'automato'} />}
           <p className="fala" aria-live="polite">{fala}</p>
         </div>
 

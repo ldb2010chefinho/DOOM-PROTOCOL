@@ -31,7 +31,7 @@ export default function ModuloPage() {
   return (
     <>
       <section className="section" id={`mod${modulo.num}`}>
-        <p className="licao-onde"><Link to="/" state={{ rolarPara: 'modulos' }}>{trilha.nome}</Link>: módulo {posicao} de {trilha.modulos.length}</p>
+        <p className="licao-onde"><Link to="/trilhas" state={{ trilha: trilha.id }}>{trilha.nome}</Link>: módulo {posicao} de {trilha.modulos.length}</p>
         <div className="section-header">
           <h2>{modulo.tituloCompleto}</h2>
           <span className={`section-tag ${modulo.classe}`.trim()}>{modulo.nivel}</span>
