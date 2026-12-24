@@ -16,8 +16,10 @@ def mistura(a, b, t):
 def nova(w, h):
     return Image.new('RGBA', (w, h), (0, 0, 0, 0))
 
+PECAS = {}  # desenhos guardados para montar as cenas
+
 def salvar(img, nome):
-    img.save(DESTINO / f'{nome}.png', optimize=True)
+    PECAS[nome] = img
 
 def degrade(img, y0, y1, cores):
     """degradê vertical com pontilhado, como nos jogos antigos"""
@@ -185,70 +187,6 @@ def castelo():
             if px[x, y][3] and (y - 103) / 9 > (BAYER[y % 4][x % 4] + 0.5) / 16 and not 70 < x < 100:
                 px[x, y] = (0, 0, 0, 0)
     salvar(img, 'castelo')
-
-# ---------------------------------------------------------------- fundos
-REGIOES = [
-    dict(ceu=['#0b1230', '#1b2a52', '#3a3f6e', '#8a5a6e'], serra=[('#2b3a5e', '#41537c'), ('#1c3a46', '#2b5560'), ('#12352a', '#1d4d3a')], chao=['#143a26', '#0d2a1b', '#081a11'], tufo=['#1f5a37', '#2b7548']),
-    dict(ceu=['#050d12', '#0a1c20', '#123530', '#2b5a44'], serra=[('#14332f', '#1f4a41'), ('#0d2721', '#15392e'), ('#071a15', '#0d2a20')], chao=['#0c2417', '#081a11', '#040f0a'], tufo=['#163f27', '#1f5535']),
-    dict(ceu=['#0a0f2a', '#1c2a50', '#3c5078', '#7d8fae'], serra=[('#4a5a82', '#6c7fa6'), ('#2c3f5c', '#43597a'), ('#1b2c38', '#29404c')], chao=['#26383f', '#1a2930', '#101b20'], tufo=['#3d5660', '#6d8a90'], neve='#dbe8ee'),
-    dict(ceu=['#0d0a22', '#241a40', '#4a2c55', '#8c4a55'], serra=[('#2e2748', '#453a66'), ('#1f2438', '#303754'), ('#141d28', '#202c3a')], chao=['#1c2a2c', '#131e20', '#0b1314'], tufo=['#2a3d3f', '#3b5250']),
-    dict(ceu=['#04060f', '#0c1428', '#1c2c48', '#34506a'], serra=[('#1c2c46', '#2a4060'), ('#121f30', '#1c2e44'), ('#0b141e', '#132030')], chao=['#182428', '#10191c', '#080e10'], tufo=['#243538', '#30464a']),
-]
-
-def fundo(n, c, w, h, hz, sufixo):
-    img = nova(w, h)
-    d = ImageDraw.Draw(img)
-    degrade(img, 0, hz, c['ceu'])
-    r = random.Random(n * 31 + w)
-    for _ in range(w * hz // 500):
-        x, y = r.randrange(w), r.randrange(int(hz * 0.6))
-        d.point((x, y), fill=rgb(r.choice(['#8fa6c8', '#cfe0f0', '#6f86aa'])))
-    for k, (cor, luz) in enumerate(c['serra']):
-        crista(d, w, hz - 14 + k * 7, [hz // 3, hz // 4, hz // 7][k], cor, luz, n * 7 + k, c.get('neve') if k < 2 else None, [26, 18, 9][k])
-    degrade(img, hz - 1, h, c['chao'])
-    d = ImageDraw.Draw(img)
-    for _ in range(w * (h - hz) // 90):  # tufos de mato, maiores perto de quem olha
-        y = r.randrange(hz + 2, h - 2)
-        x = r.randrange(w)
-        cor = rgb(r.choice(c['tufo']))
-        t = 1 + (y - hz) * 2 // (h - hz)
-        d.line([(x, y), (x, y - t)], fill=cor)
-        d.point((x - 1, y - t // 2), fill=cor)
-        d.point((x + 1, y - t // 2), fill=cor)
-    for _ in range(w // 6):  # névoa no pé da serra
-        x, y = r.randrange(w), hz + r.randrange(-3, 5)
-        d.line([(x, y), (x + r.randrange(6, 22), y)], fill=mistura(c['ceu'][-1], c['chao'][0], 0.5))
-    salvar(img.convert('RGB'), f'fundo{n}-{sufixo}')
-
-def salao(w, h, hz, sufixo):
-    """dentro do castelo: parede de pedra, pilastras, vitrais e piso em xadrez"""
-    img = nova(w, h)
-    d = ImageDraw.Draw(img)
-    degrade(img, 0, hz, ['#0d0b14', '#1c1a26', '#2a2632'])
-    pedras(img, (0, 0, w, hz), None, 3, 7, 16)
-    d = ImageDraw.Draw(img)
-    for f in (0.11, 0.89) if w < 300 else (0.07, 0.3, 0.55, 0.96):
-        x = int(w * f)
-        for folga, cor in [(3, PEDRA[4]), (1, PEDRA[0])]:
-            d.ellipse([x - 9 - folga, 24 - folga, x + 9 + folga, 42 + folga], fill=rgb(cor))
-            d.rectangle([x - 9 - folga, 33, x + 9 + folga, 68 + folga], fill=rgb(cor))
-        for j in range(25, 68):
-            for i in range(-8, 9):
-                if j > 33 or i * i + (j - 33) ** 2 < 81:
-                    d.point((x + i, j), fill=rgb(['#12305a', '#1c4a7a', '#1f6b3b', '#2b5c66'][(i + 8) // 5 % 4 if (j // 9) % 2 else (j // 9) % 4]))
-        d.line([(x, 25), (x, 68)], fill=rgb(PEDRA[0]))
-        for j in (38, 52):
-            d.line([(x - 9, j), (x + 9, j)], fill=rgb(PEDRA[0]))
-    d.rectangle([0, hz - 5, w, hz], fill=rgb(PEDRA[2]))
-    d.line([(0, hz - 5), (w, hz - 5)], fill=rgb(OURO2))
-    px = img.load()
-    meio = w / 2
-    for y in range(hz, h):
-        k = (y - hz + 6) / 26
-        for x in range(w):
-            claro = (int((x - meio) / (9 * k + 3) + 100) + int(math.log(y - hz + 6) * 5)) % 2
-            px[x, y] = rgb('#232830' if claro else '#161a21')
-    salvar(img.convert('RGB'), f'fundo5-{sufixo}')
 
 # ---------------------------------------------------------------- peças (o pé fica no meio da base)
 def peca(nome, w, h, desenho):
@@ -435,35 +373,5 @@ def nuvem(img, d):
         d.ellipse([cx - m, cy - m, cx + m, cy + m], fill=rgb('#9fb0d8', 46))
     d.rectangle([8, 13, 56, 17], fill=rgb('#9fb0d8', 46))
 
-def gerar():
-    DESTINO.mkdir(parents=True, exist_ok=True)
-    castelo()
-    for n, c in enumerate(REGIOES):
-        fundo(n, c, 180, 258, 86, 'p')
-        fundo(n, c, 640, 320, 165, 'l')
-    salao(180, 258, 86, 'p')
-    salao(640, 320, 165, 'l')
-    peca('pinheiro', 23, 36, pinheiro(['#0f3322', '#1b5436', '#287048']))
-    peca('pinheiro-escuro', 23, 36, pinheiro(['#081c13', '#0f3322', '#18492f']))
-    peca('pinheiro-neve', 23, 36, pinheiro(['#1d4238', '#2f5f52', '#dbe8ee']))
-    peca('casa', 44, 36, casa(['#6b5c48', '#a8977a', '#c4b291'], ['#3a1614', '#6b2420', '#8c332c', '#b04a3c']))
-    peca('casa-verde', 44, 36, casa(['#5a5f58', '#8d948a', '#a9b0a4'], TELHA[:4]))
-    peca('moinho', 40, 48, moinho)
-    peca('pas', 47, 47, pas)
-    peca('tenda', 36, 28, tenda('#c0392b'))
-    peca('tenda-verde', 36, 28, tenda('#287048'))
-    peca('ruina', 30, 50, ruina)
-    peca('pico', 53, 36, pico)
-    for i, alto in enumerate([34, 44]):
-        peca(f'predio{i}', 32, 62, predio(alto, 40 + i))
-    peca('muro', 48, 30, muro)
-    peca('coluna', 24, 68, coluna)
-    peca('estante', 40, 50, estante)
-    peca('bancada', 40, 38, bancada)
-    peca('sebe', 40, 23, sebe)
-    peca('trono', 72, 84, trono)
-    peca('lua', 36, 36, lua(False))
-    peca('lua-cheia', 36, 36, lua(True))
-    peca('nuvem', 64, 24, nuvem)
 
-gerar()
+exec((Path(__file__).parent / 'cenas.py').read_text())
