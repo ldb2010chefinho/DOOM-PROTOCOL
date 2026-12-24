@@ -7,18 +7,15 @@ import { lerPremios } from '../lib/premios';
 import { useProgresso } from '../hooks/useProgresso';
 import { CenaDoom, DoomChamada, Guardiao } from '../components/Arte';
 import { Bau } from '../components/Recompensa';
+import Mapa, { A, L, postos } from '../components/Mapa';
 import { IconeChama, IconeFranco } from '../components/Icones';
 
-// Desenho do botão de cada passo
+// Desenho dos marcos feitos e da prova
 const TRACOS = {
   feito: 'M5 12.5l4.5 4.5L19 7.5',
-  licao: 'M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zm0 0V19',
   prova: 'M12 3l8 3v6c0 4.5-3.5 7.5-8 9-4.5-1.5-8-4.5-8-9V6zM8.5 12l2.5 2.5 4.5-5',
 };
-// quanto cada passo sai do centro: é o que faz a curva do caminho
-const CURVA = [0, -52, -76, -52, 0, 52, 76, 52];
-
-// Só o caminho do módulo da vez; o resto do curso fica em Trilhas
+// O mapa de Latvéria com o módulo da vez: a estrada sobe até o castelo. O resto do curso fica em Trilhas
 export default function Home() {
   const { aprovados, licoes } = useProgresso();
   const [diario] = useState(lerDiario);
@@ -38,6 +35,10 @@ export default function Home() {
   const proximo = proximoPasso(aprovados, licoes);
   const mod = proximo?.mod ?? ORDEM[ORDEM.length - 1];
   const passos = passosDe(mod);
+  const pontos = postos(passos.length);
+  const vez = passos.findIndex((p) => p.id === proximo?.id);
+  // o guardião fica do outro lado da estrada, na altura do marco da vez
+  const guarda = vez < 0 ? null : pontos[vez];
   const { trilha, posicao } = lugar(mod);
   const tarefas = tarefasDoDia(diario).filter((t) => t.feita).length;
 
@@ -73,15 +74,19 @@ export default function Home() {
         </Link>
 
         <div className="curva">
+          <Mapa pontos={pontos} />
           <ol>
             {passos.map((p, i) => {
               const pronto = feito(p, aprovados, licoes);
-              const agora = p.id === proximo?.id;
+              const agora = i === vez;
+              const [x, y] = pontos[i];
               return (
-                <li key={p.id} style={{ transform: `translateX(${CURVA[i % CURVA.length]}px)` }}>
-                  <Link ref={agora ? atual : undefined} to={p.rota} title={p.titulo} className={'no' + (pronto ? ' feita' : agora ? ' atual' : '')} aria-current={agora ? 'step' : undefined}>
+                <li key={p.id} style={{ left: `${(x / L) * 100}%`, top: `${(y / A) * 100}%` }}>
+                  <Link ref={agora ? atual : undefined} to={p.rota} title={p.titulo} className={'no' + (pronto ? ' feita' : agora ? ' atual' : '') + (p.licao ? '' : ' portao') + (x > L / 2 ? ' esquerda' : '')} aria-current={agora ? 'step' : undefined}>
                     <span className="no-botao">
-                      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={pronto ? TRACOS.feito : p.licao ? TRACOS.licao : TRACOS.prova} /></svg>
+                      {pronto || !p.licao
+                        ? <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden="true"><path d={pronto ? TRACOS.feito : TRACOS.prova} /></svg>
+                        : <b aria-hidden="true">{i + 1}</b>}
                     </span>
                     <span className={agora ? 'no-nome' : 'no-nome sr-only'}>{p.titulo}</span>
                     <span className="sr-only">{pronto ? ' (feita)' : agora ? ' (atual)' : ''}</span>
@@ -90,7 +95,11 @@ export default function Home() {
               );
             })}
           </ol>
-          {passos.length > 3 && <Guardiao tipo="automato" />}
+          {guarda && (
+            <div className="mapa-guarda" style={{ left: `${guarda[0] < L / 2 ? 90 : 10}%`, top: `${(Math.max(guarda[1], 260) / A) * 100}%` }}>
+              <Guardiao tipo="automato" />
+            </div>
+          )}
         </div>
         <Link className="inicio-trilhas" to="/trilhas">Ver outros módulos</Link>
       </section>
