@@ -31,3 +31,10 @@ export const useCelular = () => useSyncExternalStore(
   (f) => { consulta.addEventListener('change', f); return () => consulta.removeEventListener('change', f); },
   () => consulta.matches,
 );
+
+/** Computador: telas largas, onde o mapa fica deitado */
+const larga = window.matchMedia('(min-width: 1000px)');
+export const useLargo = () => useSyncExternalStore(
+  (f) => { larga.addEventListener('change', f); return () => larga.removeEventListener('change', f); },
+  () => larga.matches,
+);

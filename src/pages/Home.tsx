@@ -5,12 +5,13 @@ import { feito, lugar, modulo, ORDEM, passosDe, proximoPasso } from '../lib/orde
 import { estadoAtual } from '../lib/recompensas';
 import { lerPremios } from '../lib/premios';
 import { useProgresso } from '../hooks/useProgresso';
-import { CenaDoom, DoomChamada, DoomMagia, Guardiao } from '../components/Arte';
+import { DoomChamada, Guardiao } from '../components/Arte';
 import { Bau } from '../components/Recompensa';
-import Mapa, { A, L, postos } from '../components/Mapa';
+import Mapa, { A, L, LA, LL, LUGARES, postos, postosLargos } from '../components/Mapa';
+import { useLargo } from '../lib/partes';
 import { IconeChama, IconeFranco } from '../components/Icones';
 
-/** A cada visita a tela muda um pouco: robô, castelo enfeitiçado ou o Doom aparecendo. A primeira é a mais calma. */
+/** A cada visita a tela muda um pouco: robô, castelo enfeitiçado ou o Doom fazendo magia na janela. A primeira é a mais calma. */
 function proximaCena() {
   try {
     const n = Number(sessionStorage.getItem('doomProtocol.cena') ?? 0);
@@ -33,7 +34,7 @@ export default function Home() {
   const atual = useRef<HTMLAnchorElement>(null);
   const [cena] = useState(proximaCena);
   const [chamou, setChamou] = useState(cena === 2);
-  // o Doom chamado pelo toque no robô vai embora sozinho
+  // a magia chamada pelo toque no robô passa sozinha
   useEffect(() => {
     if (!chamou) return;
     const t = setTimeout(() => setChamou(false), 4000);
@@ -54,15 +55,18 @@ export default function Home() {
   const proximo = proximoPasso(aprovados, licoes);
   const mod = proximo?.mod ?? ORDEM[ORDEM.length - 1];
   const passos = passosDe(mod);
-  const pontos = postos(passos.length);
+  const largo = useLargo();
+  const pontos = largo ? postosLargos(passos.length) : postos(passos.length);
+  const [larg, alt] = largo ? [LL, LA] : [L, A];
   const vez = passos.findIndex((p) => p.id === proximo?.id);
   // o guardião fica do outro lado da estrada, na altura do marco da vez
   const guarda = vez < 0 ? null : pontos[vez];
-  const { trilha, posicao } = lugar(mod);
+  const { posicao } = lugar(mod);
+  const estagio = Math.max(0, ORDEM.indexOf(mod)); // um cenário por módulo, na ordem das trilhas
   const tarefas = tarefasDoDia(diario).filter((t) => t.feita).length;
 
   return (
-    <div className="inicio">
+    <div className={largo ? 'inicio largo' : 'inicio'}>
       <div className="inicio-topo">
         <Link to="/perfil" className={'inicio-num hoje-seq' + (diario.ofensiva ? '' : ' apagado')}>
           <IconeChama /><span aria-hidden="true">{diario.ofensiva}</span>
@@ -85,7 +89,7 @@ export default function Home() {
         <Link className="faixa" to={`/modulo/${mod}`}>
           <DoomChamada />
           <div>
-            <small>{proximo ? `${trilha.nome}, módulo ${posicao}` : 'Todas as provas concluídas'}</small>
+            <small>{proximo ? `Módulo ${posicao}: ${LUGARES[estagio]}` : 'Todas as provas concluídas'}</small>
             <h1>{modulo(mod).curto}</h1>
           </div>
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9" /></svg>
@@ -93,16 +97,16 @@ export default function Home() {
         </Link>
 
         <div className="curva">
-          <Mapa pontos={pontos} />
-          {cena === 1 && <div className="feitico-castelo" aria-hidden="true"><i className="orbe" /><i className="orbe" /><i className="orbe" /></div>}
+          <Mapa estagio={estagio} pontos={pontos} largo={largo} magia={chamou} />
+          {cena === 1 && <div className="feitico-castelo" aria-hidden="true">{[-13, 0, 13].map((d, n) => <i key={d} className="orbe" style={{ left: `${(pontos[pontos.length - 1][0] / larg) * 100 + d * (largo ? 0.5 : 1)}%`, top: `${((pontos[pontos.length - 1][1] - (largo ? 190 : 110) - (n === 1 ? 30 : 0)) / alt) * 100}%` }} />)}</div>}
           <ol>
             {passos.map((p, i) => {
               const pronto = feito(p, aprovados, licoes);
               const agora = i === vez;
               const [x, y] = pontos[i];
               return (
-                <li key={p.id} style={{ left: `${(x / L) * 100}%`, top: `${(y / A) * 100}%` }}>
-                  <Link ref={agora ? atual : undefined} to={p.rota} title={p.titulo} className={'no' + (pronto ? ' feita' : agora ? ' atual' : '') + (p.licao ? '' : ' portao') + (x > L / 2 ? ' esquerda' : '')} aria-current={agora ? 'step' : undefined}>
+                <li key={p.id} style={{ left: `${(x / larg) * 100}%`, top: `${(y / alt) * 100}%` }}>
+                  <Link ref={agora ? atual : undefined} to={p.rota} title={p.titulo} className={'no' + (pronto ? ' feita' : agora ? ' atual' : '') + (p.licao ? '' : ' portao') + (x > larg / 2 ? ' esquerda' : '')} aria-current={agora ? 'step' : undefined}>
                     <span className="no-botao">
                       {pronto || !p.licao
                         ? <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden="true"><path d={pronto ? TRACOS.feito : TRACOS.prova} /></svg>
@@ -115,9 +119,11 @@ export default function Home() {
               );
             })}
           </ol>
-          {chamou && <div className="aparicao"><DoomMagia /></div>}
           {guarda && (
-            <div className="mapa-guarda" style={{ left: `${guarda[0] < L / 2 ? 90 : 10}%`, top: `${(Math.max(guarda[1], 260) / A) * 100}%` }}>
+            <div className="mapa-guarda" style={largo
+              // no mapa largo há espaço: ele fica ao lado do marco, do lado sem placa
+              ? { left: `${((guarda[0] + (guarda[0] > LL / 2 ? 78 : -78)) / LL) * 100}%`, top: `${((guarda[1] - 10) / LA) * 100}%` }
+              : { left: `${guarda[0] < L / 2 ? 90 : 10}%`, top: `${(Math.max(guarda[1], 260) / A) * 100}%` }}>
               <button type="button" className="mapa-chamar" onClick={() => setChamou((c) => !c)} aria-pressed={chamou} aria-label="Chamar o Doom">
                 <Guardiao tipo="automato" />
               </button>
@@ -126,8 +132,6 @@ export default function Home() {
         </div>
         <Link className="inicio-trilhas" to="/trilhas">Ver outros módulos</Link>
       </section>
-
-      <aside className="inicio-doom">{cena ? <DoomMagia /> : <CenaDoom />}</aside>
     </div>
   );
 }
