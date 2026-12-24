@@ -8,6 +8,7 @@ import { abrirMaquina } from '../components/Maquina';
 import { Guardiao } from '../components/Arte';
 import Recompensa, { useAntes } from '../components/Recompensa';
 import Perguntas, { Revisar } from '../components/Perguntas';
+import FaixaLugar from '../components/FaixaLugar';
 
 export default function LicaoPage() {
   const { id } = useParams();
@@ -38,7 +39,8 @@ function Conteudo({ licao }: { licao: Licao }) {
   }
 
   return (
-    <section className="section licao">
+    <section className="section licao estudo">
+      {etapa !== 'perguntas' && <FaixaLugar mod={licao.mod} />}
       <p className="licao-onde"><Link to={`/modulo/${licao.mod}`}>{modulo(licao.mod).curto}</Link>: lição {irmas.indexOf(licao) + 1} de {irmas.length}, cerca de {licao.min} min</p>
       <h2 className="titulo-simples">{licao.titulo}</h2>
 
