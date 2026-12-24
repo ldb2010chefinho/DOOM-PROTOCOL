@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { lerDiario, tarefasDoDia } from '../lib/diario';
 import { feito, lugar, modulo, ORDEM, passosDe, proximoPasso } from '../lib/ordem';
-import { estadoAtual } from '../lib/recompensas';
+import { estadoAtual, SELOS, temSelo } from '../lib/recompensas';
+import Chegada from '../components/Chegada';
 import { lerPremios } from '../lib/premios';
 import { useProgresso } from '../hooks/useProgresso';
 import { DoomChamada, Guardiao } from '../components/Arte';
@@ -52,7 +53,8 @@ export default function Home() {
     return () => clearTimeout(t);
   }, []);
 
-  const { francos } = estadoAtual(aprovados, licoes);
+  const estado = estadoAtual(aprovados, licoes);
+  const { francos } = estado;
   const comecou = [licoes, aprovados].some((r) => Object.values(r).some(Boolean));
   const proximo = proximoPasso(aprovados, licoes);
   const mod = proximo?.mod ?? ORDEM[ORDEM.length - 1];
@@ -69,6 +71,7 @@ export default function Home() {
 
   return (
     <div className={largo ? 'inicio largo' : 'inicio'}>
+      <Chegada dia={diario.dia} comecou={comecou} ofensiva={diario.ofensiva} proximo={proximo} selo={SELOS.find((s) => !temSelo(s, estado))} />
       <div className="inicio-topo">
         <Link to="/perfil" className={'inicio-num hoje-seq' + (diario.ofensiva ? '' : ' apagado')}>
           <IconeChama /><span aria-hidden="true">{diario.ofensiva}</span>

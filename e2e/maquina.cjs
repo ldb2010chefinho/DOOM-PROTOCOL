@@ -4,6 +4,8 @@ const U = process.env.E2E_URL || 'http://localhost:4173/DOOM-PROTOCOL/';
 
 async function testar(b, nome, width, height) {
   const p = await b.newPage({ viewport: { width, height } });
+  // a tela de chegada do dia já foi vista (o teste dela está em e2e.cjs)
+  await p.addInitScript(() => { const d = new Date(), z = (n) => String(n).padStart(2, '0'); localStorage.setItem('doomProtocol.chegada.v1', `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`); });
   const erros = [];
   p.on('pageerror', (e) => erros.push(e.message));
   const ok = (t, c, x = '') => console.log((c ? 'PASS' : 'FAIL') + ` ${nome}: ${t} ${c ? '' : x}`);
