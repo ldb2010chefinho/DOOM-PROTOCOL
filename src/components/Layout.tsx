@@ -8,17 +8,21 @@ import BackToTop from './BackToTop';
 import Busca from './Busca';
 import Maquina from './Maquina';
 
+// telas do app, sem a lista lateral de módulos (que serve para navegar dentro do curso)
+const TELAS = ['/', '/trilhas', '/perfil'];
+
 export default function Layout() {
   const [menuAberto, setMenuAberto] = useState(false);
   const [buscaAberta, setBuscaAberta] = useState(false);
   const location = useLocation();
+  const emTela = TELAS.includes(location.pathname);
 
   // Ao trocar de página: fecha o menu (celular) e volta ao topo,
-  // a menos que a navegação peça para rolar até um ponto específico.
+  // a menos que a busca peça para abrir em um cartão específico.
   useEffect(() => {
     setMenuAberto(false);
-    const state = location.state as { rolarPara?: string; card?: number } | null;
-    if (!state?.rolarPara && state?.card === undefined) window.scrollTo({ top: 0 });
+    const state = location.state as { card?: number } | null;
+    if (state?.card === undefined) window.scrollTo({ top: 0 });
   }, [location.key, location.state]);
 
   // Atalho Ctrl+K / Cmd+K
@@ -42,14 +46,14 @@ export default function Layout() {
         onAlternarMenu={() => setMenuAberto((v) => !v)}
         onAbrirBusca={() => setBuscaAberta(true)}
       />
-      <div className={'container' + (location.pathname === '/' ? ' sem-lateral' : '')}>
+      <div className={'container' + (emTela ? ' sem-lateral' : '')}>
         {/* O overlay fica DENTRO do container: ali ele empilha abaixo da sidebar.
             Fora, o z-index do container o deixava por cima do menu e bloqueava os cliques. */}
         <div className={'sidebar-overlay' + (menuAberto ? ' open' : '')} onClick={() => setMenuAberto(false)} />
         <Sidebar aberta={menuAberto} />
         <main>
           <Outlet />
-          <Footer />
+          <Footer curto={emTela} />
         </main>
       </div>
 
