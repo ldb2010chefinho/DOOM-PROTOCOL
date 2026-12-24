@@ -29,6 +29,7 @@ const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
   ok('trilhas: ilustrações das 4 trilhas carregadas', await p.evaluate(()=>[...document.querySelectorAll('.trilha img')].filter(i=>i.naturalWidth>0).length===4));
   await p.goto(U+'#/'); await p.waitForTimeout(400);
   // missão diária: 3 perguntas, sequência de 1 dia e nada se perde ao recarregar
+  await p.click('.missao .quiz-submit-btn');
   for(let i=0;i<3;i++){ await p.locator('.missao .quiz-option').first().click(); await p.locator('.missao .quiz-submit-btn').click(); }
   ok('missão diária: cumprida e sequência de 1 dia', /Sequência: 1 dia/.test(await p.textContent('.hoje-seq')) && /3\/3/.test(await p.textContent('.tarefas')));
   await p.reload(); await p.waitForTimeout(800);
@@ -175,6 +176,21 @@ const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
   const b=await m.evaluate(()=>{const r=document.querySelector('.agora .btn-primary').getBoundingClientRect(), n=document.querySelector('.barra-baixo').getBoundingClientRect();return {livre:r.bottom<n.top,itens:document.querySelectorAll('.barra-baixo a,.barra-baixo button').length};});
   ok('mobile: barra com 5 destinos não cobre o botão principal', b.livre && b.itens===5, JSON.stringify(b));
   await m.screenshot({path:S+'/r_mobile.png'});
+  // celular: módulo em partes, com anterior e próxima, e prova direta
+  ok('mobile: Início quase sem rolagem', (await m.evaluate(()=>document.documentElement.scrollHeight))<1100, String(await m.evaluate(()=>document.documentElement.scrollHeight)));
+  await m.goto(U+'#/modulo/01'); await m.waitForTimeout(400);
+  const visiveis=()=>m.evaluate(()=>[...document.querySelectorAll('main h3')].filter(h=>h.offsetParent).map(h=>h.textContent));
+  const p1=await visiveis(); await m.click('.passador .btn-primary'); await m.waitForTimeout(300); const p2=await visiveis();
+  ok('mobile: módulo mostra uma parte por vez', p1.length>=1 && p2.length>=1 && p1[0]!==p2[0] && /Parte 2 de/.test(await m.textContent('.parte-atual')), JSON.stringify([p1,p2]));
+  ok('mobile: a nova parte começa no topo', (await m.evaluate(()=>scrollY))===0);
+  await m.reload(); await m.waitForTimeout(400); ok('mobile: recarregar mantém a parte', (await visiveis())[0]===p2[0]);
+  await m.click('.passador button:has-text("Anterior")'); await m.waitForTimeout(200); ok('mobile: Anterior volta', (await visiveis())[0]===p1[0]);
+  await m.goto(U+'#/modulo/01?parte=prova'); await m.waitForTimeout(400);
+  ok('mobile: a prova abre direto', await m.locator('.quiz-card .quiz-option').first().isVisible() && (await visiveis()).length===1);
+  await m.click('.search-trigger'); await m.keyboard.type('triad'); await m.waitForTimeout(300); await m.keyboard.press('Enter'); await m.waitForTimeout(900);
+  ok('mobile: a busca abre a parte certa', await m.evaluate(()=>!![...document.querySelectorAll('main .card')].find(c=>c.offsetParent&&/tr[ií]ad/i.test(c.textContent))), m.url());
+  await m.goto(U+'#/licao/01-1'); await m.waitForTimeout(400);
+  ok('mobile: botão da lição sempre à vista', await m.evaluate(()=>{const r=document.querySelector('.licao-principal .btn-primary').getBoundingClientRect();return r.bottom<=innerHeight&&r.top>0}));
   const largos=[]; for(const w of [375,769,1024,1151]){ await m.setViewportSize({width:w,height:800}); await m.waitForTimeout(80); if(await m.evaluate(()=>document.querySelector('header').scrollWidth>innerWidth)) largos.push(w); }
   ok('cabeçalho cabe do celular ao computador', largos.length===0, JSON.stringify(largos));
   }),

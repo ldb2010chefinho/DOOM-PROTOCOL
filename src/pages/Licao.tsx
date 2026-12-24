@@ -44,7 +44,7 @@ function Conteudo({ licao }: { licao: Licao }) {
         <>
           <div className="card licao-texto" dangerouslySetInnerHTML={{ __html: licao.html }} />
           <div className="licao-acoes">
-            <button type="button" className="btn-primary" onClick={() => setEtapa('perguntas')}>Responder {licao.perguntas.length} perguntas</button>
+            <div className="licao-principal"><button type="button" className="btn-primary" onClick={() => setEtapa('perguntas')}>Responder {licao.perguntas.length} perguntas</button></div>
             {licao.maquina && <button type="button" className="btn-quiet link-botao" onClick={abrirMaquina}>Abrir máquina</button>}
             <Link className="link-botao licao-link" to={`/modulo/${licao.mod}`}>Ler o módulo completo</Link>
           </div>
@@ -65,7 +65,7 @@ function Conteudo({ licao }: { licao: Licao }) {
           <Guardiao tipo="automato-festa" />
           <p className="licao-placar"><strong>Lição concluída.</strong> Você acertou {acertos} de {licao.perguntas.length}.</p>
           <Revisar perguntas={licao.perguntas} marcadas={marcadas} />
-          {proximo && <Link className="btn-primary quiz-proxima" to={proximo.rota}>Próxima lição: {proximo.titulo}</Link>}
+          {proximo && <div className="licao-principal"><Link className="btn-primary quiz-proxima" to={proximo.rota}>Próxima lição: {proximo.titulo}</Link></div>}
           <Link className="link-botao licao-link" to="/">Voltar ao início</Link>
         </div>
       )}
