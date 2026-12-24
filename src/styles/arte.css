@@ -421,7 +421,7 @@ header::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; b
 .no:focus-visible .no-botao { filter: brightness(1.5); }
 @keyframes farol { 50% { filter: drop-shadow(0 0 10px #f4e66a); } }
 @media (prefers-reduced-motion: reduce) { .no.atual .no-botao { animation: none; } }
-.mapa-guarda { position: absolute; --px: 1px; transform: translate(-50%, -70%) scale(0.65); pointer-events: none; }
+.mapa-guarda { position: absolute; --px: 1px; transform: translate(-50%, -70%) scale(0.65); }
 .inicio-trilhas { display: flex; align-items: center; justify-content: center; min-height: 44px; color: var(--t2); font-size: 0.9375rem; }
 .inicio-doom { display: none; }
 @media (max-width: 768px) { .sem-lateral main { padding-top: var(--e2); } .inicio + footer { margin-top: 0; padding-block: var(--e3); } .curva { margin-inline: calc(-1 * var(--e6)); } }
@@ -431,3 +431,24 @@ header::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; b
   .inicio-doom { display: block; position: sticky; top: 96px; align-self: start; }
   .inicio-caminho { --px: 1px; }
 }
+
+/* ---------- Bruxaria no mapa e glossário selado ---------- */
+.mapa-chamar { display: block; padding: 0; border: 0; background: none; cursor: pointer; animation: surge 0.4s steps(4); }
+.aparicao { position: absolute; left: 15%; top: 17%; transform: translate(-50%, -50%) scale(0.55); animation: surge 0.4s steps(4); pointer-events: none; }
+.feitico-castelo .orbe { top: 14%; width: 14%; }
+.feitico-castelo .orbe:nth-child(1) { left: 36%; }
+.feitico-castelo .orbe:nth-child(2) { left: 50%; top: 9%; animation-delay: -0.4s; }
+.feitico-castelo .orbe:nth-child(3) { left: 64%; animation-delay: -0.9s; }
+.feitico-castelo .orbe { pointer-events: none; }
+@keyframes surge { from { filter: brightness(3); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .mapa-chamar, .aparicao { animation: none; } }
+.glossario-conta { color: var(--t2); margin: 0 0 var(--e2); }
+.glossario-conta strong { color: var(--ouro); }
+.glossario-barra { display: block; margin-bottom: var(--e4); }
+.card:has(.glossario) { padding: var(--e2); }
+.card .table-wrap:has(.glossario) { margin: 0; }
+.glossario td:first-child { white-space: nowrap; }
+.glossario td i { font-style: normal; color: var(--ouro); }
+.glossario tr.selado td { color: var(--t3); }
+.glossario tr.selado i { color: var(--t3); }
+.glossario tr.selado a { display: flex; align-items: center; min-height: 44px; color: var(--t2); }
