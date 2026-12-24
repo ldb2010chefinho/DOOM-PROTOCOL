@@ -23,7 +23,7 @@ export function passosDe(num: string): Passo[] {
   if (!licoes.length) return [{ ...prova, titulo: modulo(num).titulo }];
   return [
     ...licoes.map((l) => ({ id: l.id, mod: num, titulo: l.titulo, rota: `/licao/${l.id}`, licao: true })),
-    { ...prova, titulo: `Prova: ${modulo(num).curto}` },
+    { ...prova, rota: `/modulo/${num}?parte=prova`, titulo: `Prova: ${modulo(num).curto}` },
   ];
 }
 

@@ -334,3 +334,44 @@ header::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; b
 .perfil-trilhas li { display: grid; grid-template-columns: 1fr auto; gap: var(--e1); }
 .perfil-trilhas .trilha-barra { grid-column: 1 / -1; }
 .agora .doom-chamada, .perfil .doom-chamada { animation: none; }
+
+/* ---------- Menos rolagem no celular ---------- */
+[hidden] { display: none !important; }
+.quiz-nav { display: flex; gap: var(--e3); align-items: stretch; }
+.quiz-anterior, .passador button { min-height: 44px; padding: 0 var(--e4); border: 1px solid var(--linha); border-radius: 6px; background: none; color: var(--t1); font: inherit; cursor: pointer; }
+.quiz-anterior { margin-top: var(--e4); }
+.passador button:disabled { opacity: 0.4; cursor: default; }
+.parte-atual { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--e2) var(--e3); margin-bottom: var(--e4); color: var(--t2); font-size: 0.875rem; }
+.parte-atual select { min-height: 44px; min-width: 0; padding: 0 var(--e3); border: 1px solid var(--linha); border-radius: 6px; background: var(--doom-bg-secondary); color: var(--t1); font: inherit; font-size: 1rem; text-overflow: ellipsis; }
+.parte-atual .trilha-barra { grid-column: 1 / -1; }
+@media (max-width: 768px) {
+  .barra-baixo.escondida { display: none; }
+  .estudando .section { padding-top: 0; padding-bottom: 0; }
+  .estudando .section-header.compacto > :not(h2) { display: none; }
+  .estudando .section-header.compacto { border: 0; margin-bottom: var(--e2); padding-bottom: 0; }
+  .estudando .section-header.compacto::after { display: none; }
+  .estudando .section-header.compacto h2 { font-size: 1rem; }
+  .estudando main { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+  /* botões ao alcance do polegar, sempre no mesmo lugar */
+  .passador, .licao .quiz-nav, .licao-principal { position: fixed; inset: auto 0 0; z-index: 900; display: flex; gap: var(--e3); padding: var(--e3) var(--e4) calc(var(--e3) + env(safe-area-inset-bottom)); background: #08100b; border-top: 2px solid #1f5c35; }
+  .passador > *, .licao .quiz-nav > *, .licao-principal > * { flex: 1; justify-content: center; margin: 0; min-height: 48px; }
+  .passador .btn-primary { border: 0; background: var(--ouro); color: #10130a; }
+  .passador a, .licao-principal a { display: flex; align-items: center; text-align: center; }
+  .hoje-caminho { display: none; } /* o caminho completo está em Trilhas */
+  .trilha { display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: center; padding: var(--e3); gap: var(--e2); }
+  .trilha img { width: 48px; height: 30px; margin: 0; }
+  .trilha strong, .trilha > span { margin: 0; }
+  .trilha strong { font-size: 0.875rem; }
+  .trilha > span:not(.trilha-barra) { display: none; }
+  .trilha-barra { grid-column: 1 / -1; }
+}
+@media (max-width: 768px) {
+  .estudando main { padding-top: var(--e3); }
+  .estudando footer { margin-top: var(--e4); padding: var(--e3); }
+  .estudando .card { padding: var(--e4); }
+  .licao .quiz-nav .quiz-submit-btn { font: 600 1rem 'Inter', sans-serif; letter-spacing: 0; }
+  .licao-texto > :first-child { margin-top: 0; }
+  .hoje .fala { padding: 0; border: 0; background: none; color: var(--t2); }
+  .hoje .tarefas { margin-bottom: var(--e2); padding: 0; }
+  .hoje + footer, .sem-lateral footer { margin-top: 0; padding-block: var(--e3); }
+}

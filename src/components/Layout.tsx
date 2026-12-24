@@ -16,6 +16,7 @@ export default function Layout() {
   const [buscaAberta, setBuscaAberta] = useState(false);
   const location = useLocation();
   const emTela = TELAS.includes(location.pathname);
+  const estudando = /^\/(licao|modulo)\//.test(location.pathname); // no celular, os botões da lição ficam no lugar da barra
 
   // Ao trocar de página: fecha o menu (celular) e volta ao topo,
   // a menos que a busca peça para abrir em um cartão específico.
@@ -46,19 +47,19 @@ export default function Layout() {
         onAlternarMenu={() => setMenuAberto((v) => !v)}
         onAbrirBusca={() => setBuscaAberta(true)}
       />
-      <div className={'container' + (emTela ? ' sem-lateral' : '')}>
+      <div className={'container' + (emTela ? ' sem-lateral' : '') + (estudando ? ' estudando' : '')}>
         {/* O overlay fica DENTRO do container: ali ele empilha abaixo da sidebar.
             Fora, o z-index do container o deixava por cima do menu e bloqueava os cliques. */}
         <div className={'sidebar-overlay' + (menuAberto ? ' open' : '')} onClick={() => setMenuAberto(false)} />
         <Sidebar aberta={menuAberto} />
         <main>
           <Outlet />
-          <Footer curto={emTela} />
+          <Footer curto={emTela || estudando} />
         </main>
       </div>
 
       <Busca aberta={buscaAberta} onFechar={fecharBusca} />
-      {!menuAberto && <Navegacao className="barra-baixo" />}
+      {!menuAberto && <Navegacao className={'barra-baixo' + (estudando ? ' escondida' : '')} />}
       <BackToTop />
       <Maquina />
     </>

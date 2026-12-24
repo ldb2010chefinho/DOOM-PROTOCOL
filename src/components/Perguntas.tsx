@@ -47,9 +47,12 @@ export default function Perguntas({ perguntas, marcadas, responder, terminar }: 
           {escolha !== null && <><strong>{escolha === p.correct ? 'Certo! ' : 'Ainda não. '}</strong>{p.explain}</>}
         </div>
       </div>
-      <button type="button" className="quiz-submit-btn" disabled={escolha === null} onClick={() => (ultima ? terminar() : setAtual(atual + 1))}>
-        {ultima ? 'Ver resultado' : 'Próxima pergunta'}
-      </button>
+      <div className="quiz-nav">
+        {atual > 0 && <button type="button" className="quiz-anterior" onClick={() => setAtual(atual - 1)}>Anterior</button>}
+        <button type="button" className="quiz-submit-btn" disabled={escolha === null} onClick={() => (ultima ? terminar() : setAtual(atual + 1))}>
+          {ultima ? 'Ver resultado' : 'Próxima pergunta'}
+        </button>
+      </div>
     </>
   );
 }
