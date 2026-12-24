@@ -12,7 +12,10 @@ const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
   const nums=Object.keys(quiz);
   // cada parte tem navegador limpo (contexto próprio), então todas rodam ao mesmo tempo
   const parte=async(nome,fn)=>{
-    const ctx=await b.newContext({viewport:{width:1280,height:900}}); const p=await ctx.newPage();
+    const ctx=await b.newContext({viewport:{width:1280,height:900}});
+    // a tela de chegada do dia já foi vista: o teste dela limpa a marca
+    if(nome!=='chegada') await ctx.addInitScript(()=>{const d=new Date(), z=n=>String(n).padStart(2,'0'); localStorage.setItem('doomProtocol.chegada.v1', `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`);});
+    const p=await ctx.newPage();
     p.on('pageerror',e=>errs.push('PAGEERR '+e.message)); p.on('console',m=>{ if(m.type()==='error'&&!/ERR_|net::|Failed to load resource/.test(m.text())) errs.push('CONSOLE '+m.text()); });
     // as alternativas são embaralhadas: clica pelo texto. erradas = quantas responder errado
     const um=async alvo=>{ await p.locator('.quiz-card .quiz-option').filter({has:p.getByText(alvo,{exact:true})}).click(); await p.click('.quiz-card .quiz-submit-btn'); };
@@ -21,6 +24,17 @@ const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
     try { await fn(p,responder,ctx); } catch(e){ ok('parte '+nome+' terminou',false,e.message.slice(0,300)); process.exitCode=1; }
     await ctx.close(); };
   await Promise.all([
+  parte('chegada',async p=>{
+  await p.goto(U); await p.waitForTimeout(900);
+  ok('primeira visita: apresentação em 3 passos', (await p.locator('dialog.chegada[open] .chegada-pontos i').count())===3);
+  await p.click('.chegada-ir'); await p.click('.chegada-ir'); await p.click('.chegada-ir');
+  ok('começar fecha a apresentação', (await p.locator('dialog.chegada[open]').count())===0);
+  await p.reload(); await p.waitForTimeout(900);
+  ok('no mesmo dia a chegada não repete', (await p.locator('dialog.chegada').count())===0);
+  await p.evaluate(()=>localStorage.setItem('doomProtocol.chegada.v1','2000-01-01')); await p.reload(); await p.waitForTimeout(900);
+  ok('outro dia: resumo curto com o próximo passo', (await p.textContent('dialog.chegada[open]')).includes('Os três pilares'));
+  await p.keyboard.press('Escape'); ok('Esc fecha o resumo', (await p.locator('dialog.chegada[open]').count())===0);
+  }),
   parte('home',async p=>{
   await p.goto(U); await p.waitForTimeout(2800);
   ok('home: Doom na janela do castelo', (await p.locator('.doom-janela image').count())===1);

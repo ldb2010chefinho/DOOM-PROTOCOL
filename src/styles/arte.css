@@ -503,3 +503,22 @@ header::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; b
 .salas .module-card { min-height: 92px; background-image: linear-gradient(90deg, rgba(7, 16, 12, 0.95) 40%, rgba(7, 16, 12, 0.05) 85%), var(--lugar); background-size: cover, 190% auto; background-position: center, 6% 66%; image-rendering: pixelated; }
 .salas .sala-tempo { color: #eafff0; text-shadow: 0 1px 3px #000, 0 0 6px #000; }
 .sala-lugar { display: block; font-size: 0.75rem; color: #d9d2a0; }
+
+/* tela de chegada */
+.chegada { width: min(92vw, 400px); max-height: 92dvh; margin: auto; padding: 0; border: 2px solid #857c0a; border-radius: 6px; background: #07100c; color: var(--t1); box-shadow: 0 0 0 4px #07150f, 0 18px 50px #000c; }
+.chegada::backdrop { background: rgba(2, 6, 4, 0.82); }
+.chegada[open] { animation: surge 0.4s steps(4); }
+.chegada > img { display: block; width: 100%; max-width: none; height: 150px; margin: 0; border: 0; border-radius: 0; object-fit: cover; image-rendering: pixelated; }
+.chegada-corpo { display: flex; flex-direction: column; align-items: center; gap: var(--e3); padding: 0 var(--e5) var(--e4); text-align: center; }
+.chegada .doom-chamada { width: 72px; margin-top: -36px; position: relative; }
+.chegada h2 { margin: 0; font: 700 1.2rem/1.35 'Orbitron', 'Inter', sans-serif; color: var(--ouro); }
+.chegada p { margin: 0; font-size: 0.9375rem; line-height: 1.5; color: var(--t2); }
+.chegada dl { width: 100%; margin: 0; display: grid; gap: var(--e2); text-align: left; }
+.chegada dl div { padding: var(--e2) var(--e3); border: 1px solid #2c4434; border-radius: 4px; background: #0d1f15; }
+.chegada dt { font-size: 0.75rem; color: var(--t3); }
+.chegada dd { margin: 0; font-weight: 700; }
+.chegada-pontos { display: flex; gap: var(--e2); }
+.chegada-pontos i { width: 8px; height: 8px; background: #2c4434; }
+.chegada-pontos i.agora { background: var(--ouro); }
+.chegada-ir { width: 100%; min-height: 48px; border: 0; border-bottom: 4px solid #857c0a; border-radius: 4px; background: #d0c416; color: #10130a; font: 700 1rem 'Inter', sans-serif; cursor: pointer; }
+.chegada-pular { min-height: 44px; border: 0; background: none; color: var(--t2); font: inherit; font-size: 0.875rem; text-decoration: underline; cursor: pointer; }
