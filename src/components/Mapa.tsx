@@ -18,6 +18,8 @@ type Ponto = [number, number];
 // cada pixel das pinturas vale 2 unidades do mapa
 const ARTE = import.meta.glob('../assets/pixel/cenario/*.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
 const url = (nome: string) => ARTE[`../assets/pixel/cenario/${nome}.png`];
+/** a pintura deitada de um módulo, para as outras páginas */
+export const pintura = (i: number) => url(`cena${i}-l`);
 
 /** a mesma curva que o desenho usa (Catmull-Rom), em unidades do mapa */
 function curva(pts: number[][]): Ponto[] {

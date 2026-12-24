@@ -100,7 +100,7 @@ export default function Home() {
 
         <div className="curva">
           <Mapa estagio={estagio} largo={largo} magia={chamou} />
-          <p className="fala"><span className="sr-only">Doom diz: </span>{fala(mod, Math.max(0, vez), vez >= 0 && !passos[vez].licao, !proximo)}</p>
+          <p className="doom-fala"><span className="sr-only">Doom diz: </span>{fala(mod, Math.max(0, vez), vez >= 0 && !passos[vez].licao, !proximo)}</p>
           <ol>
             {passos.map((p, i) => {
               const pronto = feito(p, aprovados, licoes);

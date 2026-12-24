@@ -7,6 +7,7 @@ import { PASSOS } from '../lib/ordem';
 import { useProgresso } from '../hooks/useProgresso';
 import Backup from '../components/Backup';
 import Titulo from '../components/Titulo';
+import Paisagem from '../components/Paisagem';
 import { DoomChamada } from '../components/Arte';
 
 export default function Perfil() {
@@ -29,13 +30,13 @@ export default function Perfil() {
 
   return (
     <section className="section perfil">
-      <div className="perfil-topo">
+      <Paisagem cena={23} foco="79% 62%">
         <DoomChamada />
         <div>
           <h1 className="titulo-simples">Seu perfil</h1>
           <Titulo prefixo="Nível: " />
         </div>
-      </div>
+      </Paisagem>
 
       <dl className="perfil-numeros">
         {numeros.map((n) => <div key={n.nome}><dt>{n.nome}</dt><dd>{n.valor}</dd></div>)}
