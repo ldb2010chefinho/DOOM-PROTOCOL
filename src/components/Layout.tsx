@@ -9,7 +9,7 @@ import Busca from './Busca';
 import Maquina from './Maquina';
 
 // telas do app, sem a lista lateral de módulos (que serve para navegar dentro do curso)
-const TELAS = ['/', '/trilhas', '/perfil', '/conta'];
+const TELAS = ['/', '/trilhas', '/missao', '/perfil', '/conta'];
 
 export default function Layout() {
   const [menuAberto, setMenuAberto] = useState(false);

@@ -155,10 +155,6 @@ pre::before { right: 76px; }
 
 /* ---------- Primeira visita e painel de quem volta ---------- */
 .link-botao { background: none; border: 0; border-bottom: 1px solid var(--linha); cursor: pointer; font-family: inherit; min-height: 44px; }
-@media (max-width: 860px) {
-}
-@media (max-width: 640px) {
-}
 
 /* ---------- Título do aluno (toque para entender) ---------- */
 .titulo { position: relative; }
@@ -299,41 +295,16 @@ header::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; b
 .conta-apagar { min-height: 44px; margin-top: var(--e3); padding: 0 var(--e4); border: 1px solid #a33a32; border-radius: 6px; background: none; color: #f0908a; font: inherit; cursor: pointer; }
 .btn-primary:disabled { opacity: 0.6; cursor: wait; }
 @media (max-width: 640px) { .conta-entrada { flex-direction: column; align-items: flex-start; } }
-/* ---------- Início: o que fazer agora ---------- */
-.hoje { display: grid; gap: var(--e6); padding: var(--e3) 0 var(--e6); }
-.hoje > *, .hoje .section { margin: 0; min-width: 0; }
-.hoje .section { padding: 0; }
-.hoje-status { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--e3); }
-.hoje-seq { display: inline-flex; align-items: center; min-height: 44px; color: var(--ouro); font-weight: 600; }
-.agora { display: flex; gap: var(--e6); align-items: center; padding: var(--e4); border: 1px solid var(--ouro-suave); border-radius: 12px; background: var(--doom-bg-secondary); --px: 1px; }
-.agora-doom .doom-chamada { display: none; }
-.agora-texto { flex: 1; min-width: 0; }
-.agora h1 { font: 700 1.75rem/1.25 'Inter', sans-serif; color: var(--t1); margin: var(--e1) 0 var(--e4); text-wrap: balance; }
-.agora-onde { color: var(--t2); font-size: 0.875rem; margin: var(--e2) 0 0; }
-.agora-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e3) var(--e6); margin-top: var(--e5); }
-.hoje-caminho h2, .hoje .missao h2 { font: 600 1.125rem/1.4 'Inter', sans-serif; color: var(--t1); margin: 0; }
-.hoje .missao h2::before { display: none; }
-.hoje .missao .section-header { border: 0; padding: 0; margin: 0 0 var(--e3); }
-.hoje .missao .section-header::after { display: none; }
-.hoje .missao-card { padding: var(--e4); }
+/* ---------- Missão ---------- */
+.missao-tela .section { margin: 0; min-width: 0; }
+.missao-tela .section { padding: 0; }
+.missao-tela h1 { font: 600 1.125rem/1.4 'Inter', sans-serif; color: var(--t1); margin: 0; }
+.missao-tela h1::before { display: none; }
+.missao-tela .section-header { border: 0; padding: 0; margin: 0 0 var(--e3); }
+.missao-tela .section-header::after { display: none; }
+.missao-tela .missao-card { padding: var(--e4); }
 .missao-corpo { display: grid; gap: var(--e3); --px: 1px; }
 .missao-guardiao { display: grid; gap: var(--e3); }
-.hoje-caminho .caminho { margin-left: var(--e2); }
-@media (min-width: 1000px) {
-  .hoje { grid-template-columns: minmax(0, 1fr) 380px; grid-template-areas: 'status status' 'agora missao' 'caminho missao'; grid-template-rows: auto auto 1fr; align-items: start; gap: var(--e6) var(--e8); }
-  .hoje-status { grid-area: status; }
-  .agora { grid-area: agora; padding: var(--e6); }
-  .hoje .missao { grid-area: missao; }
-  .hoje-caminho { grid-area: caminho; }
-}
-@media (max-width: 640px) {
-  .hoje { gap: var(--e5); padding-top: 0; }
-  .agora { gap: var(--e4); align-items: flex-start; }
-  .agora-doom .cena-doom { display: none; }
-  .agora-doom .doom-chamada { display: block; width: 64px; }
-  .agora h1 { font-size: 1.375rem; }
-  .agora-acoes .btn-primary { flex: 1 1 100%; justify-content: center; }
-}
 
 /* ---------- Perfil ---------- */
 .perfil { max-width: 760px; margin-inline: auto; }
@@ -347,7 +318,7 @@ header::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; b
 .perfil .perfil-trilhas { list-style: none; padding: 0; display: grid; gap: var(--e3); }
 .perfil-trilhas li { display: grid; grid-template-columns: 1fr auto; gap: var(--e1); }
 .perfil-trilhas .trilha-barra { grid-column: 1 / -1; }
-.agora .doom-chamada, .perfil .doom-chamada { animation: none; }
+.faixa .doom-chamada, .perfil .doom-chamada { animation: none; }
 
 /* ---------- Menos rolagem no celular ---------- */
 [hidden] { display: none !important; }
@@ -371,7 +342,6 @@ header::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; b
   .passador > *, .licao .quiz-nav > *, .licao-principal > * { flex: 1; justify-content: center; margin: 0; min-height: 48px; }
   .passador .btn-primary { border: 0; background: var(--ouro); color: #10130a; }
   .passador a, .licao-principal a { display: flex; align-items: center; text-align: center; }
-  .hoje-caminho { display: none; } /* o caminho completo está em Trilhas */
   .trilha { display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: center; padding: var(--e3); gap: var(--e2); }
   .trilha img { width: 48px; height: 30px; margin: 0; }
   .trilha strong, .trilha > span { margin: 0; }
@@ -385,9 +355,9 @@ header::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; b
   .estudando .card { padding: var(--e4); }
   .licao .quiz-nav .quiz-submit-btn { font: 600 1rem 'Inter', sans-serif; letter-spacing: 0; }
   .licao-texto > :first-child { margin-top: 0; }
-  .hoje .fala { padding: 0; border: 0; background: none; color: var(--t2); }
-  .hoje .tarefas { margin-bottom: var(--e2); padding: 0; }
-  .hoje + footer, .sem-lateral footer { margin-top: 0; padding-block: var(--e3); }
+  .missao-tela .fala { padding: 0; border: 0; background: none; color: var(--t2); }
+  .missao-tela .tarefas { margin-bottom: var(--e2); padding: 0; }
+  .sem-lateral footer { margin-top: 0; padding-block: var(--e3); }
 }
 
 /* ---------- Recompensas ---------- */
@@ -398,7 +368,6 @@ header::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; b
 .bau { flex-shrink: 0; }
 .missao-bau { display: flex; align-items: center; gap: var(--e3); margin: 0 0 var(--e4); color: var(--t2); font-size: 0.875rem; line-height: 1.5; }
 .missao-card .recompensa { margin-top: var(--e4); }
-.hoje-francos { display: inline-flex; align-items: center; min-height: 44px; color: var(--t1); text-decoration: none; }
 .perfil-folgas { color: var(--t2); font-size: 0.875rem; margin: 0 0 var(--e6); }
 .perfil .selos { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e4); }
 .selos li { display: flex; gap: var(--e3); color: var(--t3); margin: 0; }
@@ -407,4 +376,43 @@ header::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; b
 .selos .ganho strong { color: var(--t1); }
 .selos .ganho i { color: var(--ouro); }
 @media (max-width: 640px) { .perfil-numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); } .perfil .selos { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 640px) { .hoje-status { font-size: 0.875rem; gap: 0 var(--e3); } .hoje-status .titulo { font-size: inherit; } }
+
+/* ---------- Início: o caminho ---------- */
+.missao-tela { max-width: 640px; margin-inline: auto; padding: var(--e4) 0; }
+.missao-tela h1 { font-size: 1.5rem; }
+.inicio { --px: 1px; max-width: 480px; margin-inline: auto; }
+.inicio-topo { display: flex; align-items: center; gap: var(--e5); min-height: 48px; margin-bottom: var(--e3); }
+.inicio-num { display: inline-flex; align-items: center; gap: var(--e2); min-height: 44px; color: var(--t1); font-weight: 700; font-size: 1.125rem; text-decoration: none; }
+.inicio-num.apagado { color: var(--t3); }
+.inicio-num.apagado .chama { filter: grayscale(1) brightness(0.6); }
+.inicio-missao { display: inline-flex; align-items: center; gap: var(--e2); min-height: 44px; margin-left: auto; color: var(--t1); text-decoration: none; font-size: 0.9375rem; }
+.inicio-missao .bau { width: 32px; height: 28px; }
+.inicio-missao strong { color: var(--ouro); }
+.faixa { display: flex; align-items: center; gap: var(--e4); padding: var(--e3) var(--e4); border-radius: 14px; background: #1f5c35; box-shadow: 0 5px 0 #113820; color: #fff; text-decoration: none; }
+.faixa:hover { background: #246a3e; }
+.faixa:active { transform: translateY(3px); box-shadow: 0 2px 0 #113820; }
+.faixa > div:not(.sprite) { flex: 1; min-width: 0; }
+.faixa .doom-chamada { width: 56px; border-width: 2px; }
+.faixa small { font-size: 0.8125rem; color: #d3ecd9; }
+.faixa h1 { font: 700 1.375rem/1.25 'Inter', sans-serif; color: #fff; margin: 0; }
+.curva { position: relative; padding: var(--e6) 0 var(--e3); }
+.curva ol { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e4); justify-items: center; }
+.curva .guardiao { position: absolute; right: 8px; top: 96px; margin: 0; pointer-events: none; }
+.no { display: grid; justify-items: center; gap: var(--e3); width: 150px; color: var(--t2); text-decoration: none; text-align: center; font-size: 0.875rem; line-height: 1.3; border-radius: 12px; }
+.no-botao { display: grid; place-items: center; width: 68px; height: 60px; border-radius: 50%; background: #3a4450; color: #a9b4c0; box-shadow: 0 7px 0 #232a33; transition: transform 0.1s, box-shadow 0.1s; }
+.no:hover .no-botao { filter: brightness(1.12); }
+.no:active .no-botao { transform: translateY(5px); box-shadow: 0 2px 0 #232a33; }
+.no.feita .no-botao { background: #2f8a4e; color: #fff; box-shadow: 0 7px 0 #1a5230; }
+.no.feita { color: var(--t1); }
+.no.atual { color: var(--ouro); font-weight: 700; font-size: 1rem; }
+.no.atual .no-botao { background: var(--ouro); color: #10130a; box-shadow: 0 7px 0 #857c0a, 0 3px 0 7px var(--doom-bg-primary, #030a07), 0 3px 0 12px rgba(208, 196, 22, 0.35); margin-bottom: var(--e2); }
+.inicio-trilhas { display: flex; align-items: center; justify-content: center; min-height: 44px; color: var(--t2); font-size: 0.9375rem; }
+.inicio-doom { display: none; }
+@media (max-width: 768px) { .sem-lateral main { padding-top: var(--e2); } .inicio + footer { margin-top: 0; padding-block: var(--e3); } }
+@media (min-width: 1000px) {
+  .inicio { --px: 2px; max-width: 900px; display: grid; grid-template-columns: minmax(0, 480px) 336px; justify-content: space-between; gap: 0 var(--e8); }
+  .inicio-topo { grid-column: 1 / -1; }
+  .inicio-doom { display: block; position: sticky; top: 96px; align-self: start; }
+  .inicio-caminho { --px: 1px; }
+  .curva .guardiao { right: 48px; }
+}

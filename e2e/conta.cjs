@@ -35,7 +35,7 @@ const DB = 'http://127.0.0.1:8085/v1/projects/demo-doom/databases/(default)/docu
   ok('lição concluída no celular', await tem(cel, 'licoes', '01-2'), await ler(cel, 'licoes'));
   await cel.waitForTimeout(6500);
   await pc.goto(U + '#/'); ok('e aparece no PC', await tem(pc, 'licoes', '01-2'), await ler(pc, 'licoes'));
-  ok('a tela do PC mostra a lição feita', await espera(pc, () => !!document.querySelector('.caminho li.feita a[href$="/licao/01-2"]')));
+  ok('a tela do PC mostra a lição feita', await espera(pc, () => !!document.querySelector('.curva a.feita[href$="/licao/01-2"]')));
 
   // sem internet: nada se perde e sobe depois
   await cel.context().setOffline(true);

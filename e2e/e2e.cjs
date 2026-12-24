@@ -23,15 +23,16 @@ const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
   await Promise.all([
   parte('home',async p=>{
   await p.goto(U); await p.waitForTimeout(2800);
-  ok('home: Doom na tela de estudo', await p.evaluate(()=>document.querySelector('.agora .cena-doom img')?.naturalWidth>0));
+  ok('home: Doom na tela de estudo', await p.evaluate(()=>document.querySelector('.inicio-doom img')?.naturalWidth>0));
   await p.goto(U+'#/trilhas'); await p.waitForTimeout(500);
   ok('trilhas: 24 cards de módulo', (await p.locator('.module-card').count())===24);
   ok('trilhas: ilustrações das 4 trilhas carregadas', await p.evaluate(()=>[...document.querySelectorAll('.trilha img')].filter(i=>i.naturalWidth>0).length===4));
   await p.goto(U+'#/'); await p.waitForTimeout(400);
   // missão diária: 3 perguntas, sequência de 1 dia e nada se perde ao recarregar
+  await p.goto(U+'#/missao'); await p.waitForTimeout(300);
   await p.click('.missao .quiz-submit-btn');
   for(let i=0;i<3;i++){ await p.locator('.missao .quiz-option').first().click(); await p.locator('.missao .quiz-submit-btn').click(); }
-  ok('missão diária: cumprida e sequência de 1 dia', /Sequência: 1 dia/.test(await p.textContent('.hoje-seq')) && /3\/3/.test(await p.textContent('.tarefas')));
+  ok('missão diária: cumprida e sequência de 1 dia', /3\/3/.test(await p.textContent('.tarefas')) && await p.evaluate(()=>JSON.parse(localStorage.getItem('doomProtocol.diario.v1')).ofensiva===1));
   await p.reload(); await p.waitForTimeout(800);
   ok('missão diária: persiste após recarregar', /de 3 hoje/.test(await p.textContent('.missao-card')));
   await p.evaluate(()=>localStorage.clear()); await p.reload(); await p.waitForTimeout(800);
@@ -49,7 +50,7 @@ const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
   const abrir=async r=>{ await p.goto(U+'#/'+r); await p.reload(); await p.waitForTimeout(500); };
   // responde certo, olhando o enunciado
   const certas=Object.fromEntries([...Object.values(quiz).flat()].map(x=>[x.q,x.options[x.correct]]));
-  await abrir(''); ok('iniciante não vê francos nem baú', (await p.locator('.hoje-francos,.missao-bau').count())===0);
+  await abrir(''); ok('iniciante não vê francos nem baú', (await p.locator('.hoje-francos,.missao-bau,.inicio-missao').count())===0);
   await abrir('licao/01-1'); await p.click('.licao-acoes .btn-primary');
   for(const alvo of ['Disponibilidade','Confidencialidade','Comparar o hash SHA-256']){ await p.locator('.quiz-option').filter({hasText:alvo}).click(); await p.click('.quiz-submit-btn'); }
   const r=await p.textContent('.recompensa'); ok('primeira lição: +10 francos e o primeiro selo', /\+10 francos/.test(r)&&/Portões de Doomstadt/.test(r), r);
@@ -59,12 +60,13 @@ const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
   // baú: três tarefas do dia
   const hoje=await dia(0), qs=quiz['01'].slice(0,3).map(x=>x.q);
   await ls({licoes:{'01-1':true},diario:{dia:hoje,ids:qs,escolhas:[],checkpoint:true,ofensiva:6,ultimoCumprido:await dia(1)}});
-  await abrir(''); ok('baú aparece depois da primeira lição', /abrem o baú/.test(await p.textContent('.missao-bau')));
+  await abrir(''); ok('Início mostra a missão 1/3', /1\/3/.test(await p.textContent('.inicio-missao')));
+  await p.click('.inicio-missao'); await p.waitForTimeout(300); ok('baú aparece depois da primeira lição', /abrem o baú/.test(await p.textContent('.missao-bau')));
   await p.click('.missao .quiz-submit-btn');
   for(const q of qs){ await p.locator('.missao .quiz-option').filter({has:p.getByText(certas[q],{exact:true})}).click(); await p.locator('.missao .quiz-submit-btn').click(); }
   const pr=await premios(); ok('missão completa abre o baú e o 7º dia dá uma folga', pr['bau:'+hoje]===25&&pr['missao:'+hoje]===10&&pr['folga-ganha:'+hoje]===1, JSON.stringify(pr));
   ok('resultado soma 35 francos e o selo da sequência', /\+35 francos/.test(await p.textContent('.recompensa'))&&/Patrulha dos robôs/.test(await p.textContent('.recompensa')));
-  await p.reload(); await p.waitForTimeout(500); ok('Início mostra 45 francos', /45 francos/.test(await p.textContent('.hoje-francos')));
+  await abrir(''); ok('Início mostra 45 francos', /45 francos/.test(await p.textContent('.hoje-francos')));
   // folga segura um dia de falta, mas não dois
   const diario=async n=>({dia:await dia(n),escolhas:[],checkpoint:false,ofensiva:9,ultimoCumprido:await dia(n)});
   await ls({diario:await diario(2),premios:{'folga-ganha:2020-01-01':1}}); await abrir('');
@@ -103,8 +105,8 @@ const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
   parte('quiz e busca',async(p,responder)=>{
   // navegação + quiz
   await p.goto(U); await p.waitForTimeout(500);
-  ok('primeira visita já mostra a lição 1, sem propaganda', (await p.textContent('.agora h1'))==='Os três pilares' && !/começar do zero|de graça/i.test(await p.textContent('main')));
-  await p.click('.agora .btn-primary'); await p.waitForTimeout(400);
+  ok('primeira visita já mostra a lição 1, sem propaganda', (await p.textContent('.no.atual .no-nome'))==='Os três pilares' && !/começar do zero|de graça/i.test(await p.textContent('main')));
+  await p.click('.no.atual'); await p.waitForTimeout(400);
   ok('o botão principal abre a primeira lição', p.url().endsWith('#/licao/01-1'));
   await p.click('.licao-acoes .btn-primary');
   // erra a primeira de propósito e acerta o resto
@@ -117,7 +119,7 @@ const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
   ok('erro entra na revisão', await p.evaluate(()=>Object.keys(JSON.parse(localStorage.getItem('doomProtocol.revisao.v1'))).length===1));
   await p.click('.quiz-proxima'); ok('próxima é a lição 2', p.url().endsWith('#/licao/01-2'));
   await p.goto(U); await p.waitForTimeout(600);
-  ok('início: lição 2 é a próxima, caminho marcado', /LGPD/.test(await p.textContent('.agora h1')) && (await p.locator('.caminho li.feita').count())===1 && (await p.locator('.caminho li.atual').count())===1);
+  ok('início: lição 2 é a próxima, caminho marcado', /LGPD/.test(await p.textContent('.no.atual')) && (await p.locator('.no.feita').count())===1 && (await p.locator('.no').count())===6);
   await p.goto(U+'#/perfil'); await p.waitForTimeout(400);
   ok('perfil conta a lição feita', /1\/82/.test(await p.textContent('.perfil-numeros')));
   const [baixado]=await Promise.all([p.waitForEvent('download'), p.click('.backup button')]);
@@ -140,7 +142,7 @@ const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
   ok('botão "Próxima lição"', /Próxima lição: LGPD|Próxima lição: As peças/.test(await p.textContent('.quiz-proxima')));
   await p.click('.quiz-proxima'); ok('leva ao próximo passo sem passar pelo 01L', /#\/licao\/02-1$/.test(p.url()), p.url());
   await p.goto(U); await p.waitForTimeout(500);
-  ok('quem volta vê o próximo passo', /LGPD|As peças/.test(await p.textContent('.agora h1')));
+  ok('quem volta vê o próximo passo', /LGPD|As peças/.test(await p.textContent('.no.atual')));
   await p.goto(U+'#/modulo/01'); await p.waitForTimeout(400);
   ok('botão do módulo mostra Lido', /Lido/.test(await p.textContent('.mark-complete-btn')));
   const ls=await p.evaluate(()=>[localStorage.getItem('doomProtocol.progressoModulos.v1'),localStorage.getItem('doomProtocol.quizAnswers.v1')]);
@@ -205,7 +207,7 @@ const U=process.env.E2E_URL||'http://localhost:4173/DOOM-PROTOCOL/';
   ok('mobile: navegar fecha o menu', (await m.locator('.sidebar.open').count())===0 && m.url().endsWith('/modulo/03'));
   ok('nenhum código como 01L ou 14R na tela', !(await m.evaluate(()=>/\b\d\d[A-Z]\b/.test(document.body.innerText))));
   await m.goto(U); await m.waitForTimeout(500);
-  const b=await m.evaluate(()=>{const r=document.querySelector('.agora .btn-primary').getBoundingClientRect(), n=document.querySelector('.barra-baixo').getBoundingClientRect();return {livre:r.bottom<n.top,itens:document.querySelectorAll('.barra-baixo a,.barra-baixo button').length};});
+  const b=await m.evaluate(()=>{const r=document.querySelector('.no.atual').getBoundingClientRect(), n=document.querySelector('.barra-baixo').getBoundingClientRect();return {livre:r.bottom<n.top,itens:document.querySelectorAll('.barra-baixo a,.barra-baixo button').length};});
   ok('mobile: barra com 5 destinos não cobre o botão principal', b.livre && b.itens===5, JSON.stringify(b));
   await m.screenshot({path:S+'/r_mobile.png'});
   // celular: módulo em partes, com anterior e próxima, e prova direta

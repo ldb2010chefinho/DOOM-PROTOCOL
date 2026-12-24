@@ -4,6 +4,7 @@ import Layout from './components/Layout';
 import Home from './pages/Home';
 import Trilhas from './pages/Trilhas';
 import Perfil from './pages/Perfil';
+import Missao from './pages/Missao';
 import ModuloPage from './pages/ModuloPage';
 import Glossario from './pages/Glossario';
 import Licao from './pages/Licao';
@@ -19,6 +20,7 @@ export default function App() {
         <Route element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="trilhas" element={<Trilhas />} />
+          <Route path="missao" element={<Missao />} />
           <Route path="perfil" element={<Perfil />} />
           <Route path="glossario" element={<Glossario />} />
           {TEM_CONTA && <Route path="conta" element={<Conta />} />}
