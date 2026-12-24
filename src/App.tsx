@@ -2,6 +2,8 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { ProgressoProvider } from './hooks/useProgresso';
 import Layout from './components/Layout';
 import Home from './pages/Home';
+import Trilhas from './pages/Trilhas';
+import Perfil from './pages/Perfil';
 import ModuloPage from './pages/ModuloPage';
 import Glossario from './pages/Glossario';
 import Licao from './pages/Licao';
@@ -16,6 +18,8 @@ export default function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
+          <Route path="trilhas" element={<Trilhas />} />
+          <Route path="perfil" element={<Perfil />} />
           <Route path="glossario" element={<Glossario />} />
           {TEM_CONTA && <Route path="conta" element={<Conta />} />}
           <Route path="licao/:id" element={<Licao />} />

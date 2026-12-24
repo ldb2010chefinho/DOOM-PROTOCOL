@@ -18,6 +18,7 @@ ok('aparelho novo recebe tudo', 'aprovados', undefined, undefined, { '01': true 
 ok('desafios da máquina continuam lista', 'maquina', undefined, ['x'], ['y'], ['x', 'y']);
 ok('quiz: fica o mais respondido', 'quizAnswers', undefined, { '01': [1, null] }, { '01': [1, 2] }, { '01': [1, 2] });
 ok('revisão: acerto aqui tira da fila', 'revisao', { q: { n: 2, dia: '2026-01-01' } }, undefined, { q: { n: 2, dia: '2026-01-01' } }, undefined);
+ok('prêmios dos dois aparelhos se somam sem duplicar', 'premios', undefined, { 'bau:1': 25, 'selo:a': 0 }, { 'bau:1': 25, 'bau:2': 25 }, { 'bau:1': 25, 'bau:2': 25, 'selo:a': 0 });
 const d = (dia, ofensiva, escolhas = [], checkpoint = false) => ({ dia, escolhas, checkpoint, ofensiva, ultimoCumprido: dia });
 ok('sequência: PC 3 dias + celular no 4º = 4', 'diario', undefined, d('2026-03-03', 3), d('2026-03-04', 1), d('2026-03-04', 4));
 ok('sequência: dias repetidos não contam em dobro', 'diario', undefined, d('2026-03-04', 4), d('2026-03-04', 2), d('2026-03-04', 4));

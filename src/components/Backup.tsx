@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { TEM_CONTA, useConta } from '../lib/nuvem';
 
 // O progresso vive só no navegador: isto leva para outro aparelho
-const CHAVES = ['progressoModulos', 'quizAnswers', 'aprovados', 'diario', 'maquina', 'licoes', 'revisao'].map((n) => `doomProtocol.${n}.v1`);
+const CHAVES = ['progressoModulos', 'quizAnswers', 'aprovados', 'diario', 'maquina', 'licoes', 'revisao', 'premios'].map((n) => `doomProtocol.${n}.v1`);
 
 export default function Backup() {
   const { estado } = useConta();
@@ -41,6 +41,7 @@ export default function Backup() {
   return (
     <section className="backup">
       {estado !== 'dentro' && <p>Seu progresso fica salvo só neste aparelho.{TEM_CONTA && <> <Link to="/conta">Entre com o Google</Link> para usar em outros.</>}</p>}
+      {estado === 'dentro' && <p><Link to="/conta">Ver sua conta Google</Link></p>}
       <button type="button" onClick={exportar}>Exportar progresso</button>
       <label>Importar progresso<input type="file" accept="application/json,.json" onChange={importar} /></label>
       <p role="alert">{aviso}</p>

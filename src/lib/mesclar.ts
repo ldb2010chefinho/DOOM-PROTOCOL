@@ -2,7 +2,7 @@
 // `base` é o último estado em que aparelho e nuvem estavam iguais: comparando com ela
 // dá para saber de que lado veio cada mudança (inclusive o que foi desmarcado ou apagado).
 
-export const CAMPOS = ['progressoModulos', 'quizAnswers', 'aprovados', 'diario', 'maquina', 'licoes', 'revisao'] as const;
+export const CAMPOS = ['progressoModulos', 'quizAnswers', 'aprovados', 'diario', 'maquina', 'licoes', 'revisao', 'premios'] as const;
 export type Campo = (typeof CAMPOS)[number];
 export type Pacote = Partial<Record<Campo, string>>; // cada campo guarda o mesmo JSON do localStorage
 

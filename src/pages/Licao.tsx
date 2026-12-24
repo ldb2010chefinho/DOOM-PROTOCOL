@@ -6,6 +6,7 @@ import { registrarConclusao } from '../lib/diario';
 import { modulo, proximoPasso } from '../lib/ordem';
 import { abrirMaquina } from '../components/Maquina';
 import { Guardiao } from '../components/Arte';
+import Recompensa, { useAntes } from '../components/Recompensa';
 import Perguntas, { Revisar } from '../components/Perguntas';
 
 export default function LicaoPage() {
@@ -17,6 +18,7 @@ export default function LicaoPage() {
 
 function Conteudo({ licao }: { licao: Licao }) {
   const { aprovados, licoes, concluirLicao } = useProgresso();
+  const antes = useAntes();
   const [etapa, setEtapa] = useState<'ler' | 'perguntas' | 'fim'>('ler');
   const [marcadas, setMarcadas] = useState<(number | null)[]>(() => licao.perguntas.map(() => null));
   const irmas = licoesDe(licao.mod);
@@ -44,7 +46,7 @@ function Conteudo({ licao }: { licao: Licao }) {
         <>
           <div className="card licao-texto" dangerouslySetInnerHTML={{ __html: licao.html }} />
           <div className="licao-acoes">
-            <button type="button" className="btn-primary" onClick={() => setEtapa('perguntas')}>Responder {licao.perguntas.length} perguntas</button>
+            <div className="licao-principal"><button type="button" className="btn-primary" onClick={() => setEtapa('perguntas')}>Responder {licao.perguntas.length} perguntas</button></div>
             {licao.maquina && <button type="button" className="btn-quiet link-botao" onClick={abrirMaquina}>Abrir máquina</button>}
             <Link className="link-botao licao-link" to={`/modulo/${licao.mod}`}>Ler o módulo completo</Link>
           </div>
@@ -64,8 +66,9 @@ function Conteudo({ licao }: { licao: Licao }) {
         <div className="quiz-fim" role="status">
           <Guardiao tipo="automato-festa" />
           <p className="licao-placar"><strong>Lição concluída.</strong> Você acertou {acertos} de {licao.perguntas.length}.</p>
+          <Recompensa antes={antes} />
           <Revisar perguntas={licao.perguntas} marcadas={marcadas} />
-          {proximo && <Link className="btn-primary quiz-proxima" to={proximo.rota}>Próxima lição: {proximo.titulo}</Link>}
+          {proximo && <div className="licao-principal"><Link className="btn-primary quiz-proxima" to={proximo.rota}>Próxima lição: {proximo.titulo}</Link></div>}
           <Link className="link-botao licao-link" to="/">Voltar ao início</Link>
         </div>
       )}

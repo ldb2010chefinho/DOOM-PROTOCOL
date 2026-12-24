@@ -6,7 +6,6 @@ export default function Pager({ num }: { num: string }) {
   const i = ORDEM.indexOf(num);
   const anterior = i > 0 ? modulo(ORDEM[i - 1]) : undefined;
   const proximo = ORDEM[i + 1] ? modulo(ORDEM[i + 1]) : undefined;
-  const aoIndice = { rolarPara: 'modulos' };
 
   return (
     <nav className="pager" aria-label="Navegação entre módulos">
@@ -15,7 +14,7 @@ export default function Pager({ num }: { num: string }) {
           <small>← Anterior</small>{anterior.titulo}
         </Link>
       ) : (
-        <Link className="pager-link" to="/" state={aoIndice}>
+        <Link className="pager-link" to="/trilhas">
           <small>← Voltar</small>Trilhas
         </Link>
       )}
@@ -24,7 +23,7 @@ export default function Pager({ num }: { num: string }) {
           <small>Próximo →</small>{proximo.titulo}
         </Link>
       ) : (
-        <Link className="pager-link next" to="/" state={aoIndice}>
+        <Link className="pager-link next" to="/trilhas">
           <small>Fim →</small>Trilhas
         </Link>
       )}

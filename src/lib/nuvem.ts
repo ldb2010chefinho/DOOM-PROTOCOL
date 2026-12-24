@@ -51,7 +51,7 @@ let uid: string | null = null;
 let fila: Promise<unknown> = Promise.resolve();
 let enviado = '';
 
-const naHome = () => /^#?\/?(conta)?$/.test(window.location.hash);
+const naHome = () => /^#?\/?(conta|perfil|trilhas)?$/.test(window.location.hash);
 
 /** Combina aparelho e nuvem. O que veio de fora só entra na tela inicial ou na conta, para não interromper uma lição. */
 function combinar(): Promise<boolean> {

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react';
 import hljs from '../lib/highlight';
+import { agrupar } from '../lib/partes';
 import { ativarReveal } from '../lib/reveal';
 
 interface Props {
@@ -8,11 +9,13 @@ interface Props {
   destacarCard?: number;
   /** muda a cada navegação, para repetir o destaque */
   chaveNavegacao?: string;
+  /** no celular: mostra só esta parte, sem o índice */
+  parte?: number;
 }
 
 // Renderiza o conteúdo dos módulos (HTML em src/content) e liga os "extras":
 // realce de código, botão de copiar e animação de entrada.
-export default function ConteudoHtml({ html, destacarCard, chaveNavegacao }: Props) {
+export default function ConteudoHtml({ html, destacarCard, chaveNavegacao, parte }: Props) {
   const raiz = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -63,6 +66,11 @@ export default function ConteudoHtml({ html, destacarCard, chaveNavegacao }: Pro
     return ativarReveal(el, '.card, .table-wrap');
   }, [html]);
 
+  useEffect(() => {
+    if (!raiz.current) return;
+    agrupar([...raiz.current.children]).forEach((g, i) => g.forEach((el) => { (el as HTMLElement).hidden = parte !== undefined && i !== parte; }));
+  }, [html, parte]);
+
   // Vindo da busca: rola até o card e faz ele piscar
   useEffect(() => {
     if (destacarCard === undefined) return;
@@ -81,7 +89,7 @@ export default function ConteudoHtml({ html, destacarCard, chaveNavegacao }: Pro
 
   return (
     <>
-      {secoes.length > 2 && (
+      {parte === undefined && secoes.length > 2 && (
         <nav className="indice" aria-label="Neste módulo">
           <ul>
             {secoes.map((t, i) => (

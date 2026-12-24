@@ -3,6 +3,7 @@ import { TOTAL_MODULOS } from '../data/modulos';
 import { obterRank, type Rank } from '../lib/ranks';
 import { quizData } from '../data/quiz';
 import { CHAVE_REVISAO } from '../lib/revisao';
+import { CHAVE_PREMIOS } from '../lib/premios';
 
 // Mesmas chaves do site antigo: quem já tinha progresso salvo não perde nada.
 const CHAVE_PROGRESSO = 'doomProtocol.progressoModulos.v1';
@@ -140,7 +141,7 @@ export function ProgressoProvider({ children }: { children: ReactNode }) {
     setAprovados({});
     setLicoes({});
     gravar(CHAVE_LICOES, {});
-    try { localStorage.removeItem(CHAVE_REVISAO); } catch { /* nada a apagar */ }
+    try { localStorage.removeItem(CHAVE_REVISAO); localStorage.removeItem(CHAVE_PREMIOS); } catch { /* nada a apagar */ }
   }, []);
 
   const valor: ProgressoContexto = {

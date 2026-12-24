@@ -10,10 +10,10 @@ service cloud.firestore {
       }
       allow get, delete: if dono();
       allow create, update: if dono()
-        && request.resource.data.keys().hasOnly(['progressoModulos', 'quizAnswers', 'aprovados', 'diario', 'maquina', 'licoes', 'revisao', 'atualizado'])
+        && request.resource.data.keys().hasOnly(['progressoModulos', 'quizAnswers', 'aprovados', 'diario', 'maquina', 'licoes', 'revisao', 'premios', 'atualizado'])
         && request.resource.data.atualizado == request.time
         && texto('progressoModulos') && texto('quizAnswers') && texto('aprovados') && texto('diario')
-        && texto('maquina') && texto('licoes') && texto('revisao');
+        && texto('maquina') && texto('licoes') && texto('revisao') && texto('premios');
     }
   }
 }
