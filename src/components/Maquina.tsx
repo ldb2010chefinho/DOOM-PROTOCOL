@@ -5,6 +5,10 @@ import '@xterm/xterm/css/xterm.css';
 import type { V86 } from 'v86';
 import { VALOR } from '../lib/premios';
 import { DESAFIOS, type Desafio } from '../data/desafios';
+import { pintura } from './Mapa';
+import { Guardiao } from './Arte';
+
+const LABORATORIO = 22; // a pintura do laboratório do castelo
 
 const CHAVE = 'doomProtocol.maquina.v1';
 // teclas que o teclado do celular não tem
@@ -154,9 +158,9 @@ export default function Maquina() {
 
   return (
     <div ref={janela} className={'maquina aba-' + aba + (aberta ? ' aberta' : '')} role="dialog" aria-modal="true" aria-label="Máquina virtual">
-      <div className="maquina-barra">
+      <div className="maquina-barra" style={{ backgroundImage: `linear-gradient(90deg, rgba(7, 16, 12, 0.92) 35%, rgba(7, 16, 12, 0.55)), url(${pintura(LABORATORIO)})` }}>
         <span className={'maquina-luz ' + estado} aria-hidden="true" />
-        <strong>Sua máquina</strong>
+        <strong>Laboratório<span className="so-largo"> do castelo</span></strong>
         <span className="maquina-estado" role="status">
           {estado === 'ligando' ? 'ligando' : estado === 'ligada' ? 'ligada' : 'não carregou. Verifique a internet e reinicie'}
         </span>
@@ -171,7 +175,16 @@ export default function Maquina() {
       <div className="maquina-corpo">
         <div className="maquina-tela" ref={tela} key={rodada} />
         <ul className="desafios">
-          <li className="desafios-topo">Desafios: {resolvidos.length}/{DESAFIOS.length}. A máquina é só sua e roda no navegador.</li>
+          <li className="desafios-topo">
+            <img src={pintura(LABORATORIO)} alt="" />
+            <div>
+              <Guardiao tipo="automato" />
+              <p><strong>{resolvidos.length === DESAFIOS.length ? 'Todos resolvidos. Latvéria agradece.' : 'Aqui você pode errar. Treine.'}</strong>
+              A máquina é só sua e roda no navegador.</p>
+            </div>
+            <span>Desafios: {resolvidos.length}/{DESAFIOS.length}</span>
+            <span className="trilha-barra" aria-hidden="true"><i style={{ width: `${(resolvidos.length / DESAFIOS.length) * 100}%` }} /></span>
+          </li>
           {DESAFIOS.map((d) => <Cartao key={d.id} d={d} feito={resolvidos.includes(d.id)} aoAcertar={() => acertar(d.id)} />)}
         </ul>
       </div>
